@@ -1,1946 +1,2179 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Максим & Алина — От первой записки на уроке до главного «Да»</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение на свадьбу — Аркан Судьбы | Александр и Василиса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald-deep: #041510;
+    --emerald-dark: #072219;
+    --emerald-mid: #0d3b2c;
+    --emerald-light: #165943;
+    --gold-bright: #f7e08b;
+    --gold-primary: #d4af37;
+    --gold-antique: #aa8220;
+    --gold-dark: #6e5010;
+    --burgundy: #4a0e1c;
+    --burgundy-glow: #7a1830;
+    --obsidian: #070908;
+    --parchment: #f5ebd6;
+    --text-light: #f3ead8;
+    --text-muted: #c2b89f;
+  }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    <!-- Кириллические шрифты Google Fonts: классическая антиква, рукописный почерк для школьных записок и гротеск -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--emerald-deep);
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        inkDeep: '#07121e',
-                        inkTwilight: '#0d2233',
-                        sageEmerald: '#0e352e',
-                        sageLight: '#184e43',
-                        goldAntique: '#b0821c',
-                        goldMain: '#d9b34c',
-                        goldBright: '#f7de8b',
-                        goldCream: '#fdf5d7',
-                        powderBurgundy: '#5c1927',
-                        burgundyDark: '#360c15',
-                        paperCream: '#faf3e3',
-                        paperLine: '#b8cde0',
-                        nightBlack: '#070a0e',
-                    },
-                    fontFamily: {
-                        playfair: ['"Playfair Display"', 'serif'],
-                        cormorant: ['"Cormorant Garamond"', 'serif'],
-                        caveat: ['"Caveat"', 'cursive'],
-                        sans: ['"Montserrat"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 20%, #0b2d22 0%, #041510 55%, #020a08 100%);
+    min-height: 100vh;
+    position: relative;
+  }
 
-    <style>
-        :root {
-            --card-bg: radial-gradient(circle at 50% 0%, #133b38 0%, #091b26 70%, #050e17 100%);
-        }
+  /* Animated Canvas Background */
+  #magic-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
 
-        * {
-            box-sizing: border-box;
-        }
+  /* Subtle Vignette & Mystical Mist Overlay */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 45%, rgba(1, 8, 6, 0.78) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
 
-        body {
-            background-color: #07121e;
-            color: #f7eedc;
-            font-family: 'Cormorant Garamond', serif;
-            overflow-x: hidden;
-            margin: 0;
-            padding: 0;
-        }
+  /* Ambient Sound Toggle */
+  .sound-toggle {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(7, 34, 25, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+  }
+  .sound-toggle:hover {
+    transform: scale(1.08);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 24px rgba(247, 224, 139, 0.45);
+  }
 
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050d16;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #b0821c, #f7de8b, #b0821c);
-            border-radius: 4px;
-        }
+  /* Gold Shimmer Typography */
+  .gold-foil {
+    background: linear-gradient(
+      120deg,
+      #aa8220 0%,
+      #d4af37 22%,
+      #fff0b3 45%,
+      #d4af37 68%,
+      #8f6b14 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 6s linear infinite;
+    text-shadow: 0 2px 18px rgba(212, 175, 55, 0.22);
+  }
 
-        /* Мерцающая золотая типографика */
-        .gold-foil-text {
-            background: linear-gradient(
-                110deg,
-                #b0821c 0%,
-                #d9b34c 20%,
-                #fdf5d7 42%,
-                #f7de8b 52%,
-                #d9b34c 68%,
-                #b0821c 86%,
-                #f7de8b 100%
-            );
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: goldShimmer 6.5s linear infinite;
-            text-shadow: 0 2px 18px rgba(217, 179, 76, 0.25);
-        }
+  @keyframes goldShine {
+    0% { background-position: 0% center; }
+    100% { background-position: 220% center; }
+  }
 
-        @keyframes goldShimmer {
-            0% { background-position: 0% center; }
-            100% { background-position: 250% center; }
-        }
+  .display-font {
+    font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+    letter-spacing: 0.08em;
+  }
 
-        /* Сказочная карточка-закладка из школьного дневника */
-        .diary-bookmark-card {
-            background: var(--card-bg);
-            border: 1.5px solid rgba(217, 179, 76, 0.65);
-            box-shadow:
-                0 22px 50px rgba(0, 0, 0, 0.8),
-                inset 0 0 24px rgba(217, 179, 76, 0.14),
-                0 0 18px rgba(217, 179, 76, 0.18);
-            position: relative;
-            transition: transform 0.25s ease-out, box-shadow 0.4s ease;
-        }
+  /* Layout Container */
+  main {
+    position: relative;
+    z-index: 2;
+  }
 
-        .diary-bookmark-card::before {
-            content: '';
-            position: absolute;
-            inset: 8px;
-            border: 1px solid rgba(247, 222, 139, 0.35);
-            border-radius: inherit;
-            pointer-events: none;
-        }
+  section {
+    padding: 96px 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    position: relative;
+  }
 
-        /* Тетрадный лист в клетку для секретных школьных записок */
-        .notebook-grid-paper {
-            background-color: #fbf5e6;
-            background-image:
-                linear-gradient(to right, rgba(132, 169, 201, 0.28) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(132, 169, 201, 0.28) 1px, transparent 1px);
-            background-size: 20px 20px;
-            color: #1c2b3a;
-            box-shadow:
-                0 18px 40px rgba(0, 0, 0, 0.7),
-                inset 0 0 25px rgba(176, 130, 28, 0.18);
-            border: 1.5px solid #d9b34c;
-            position: relative;
-        }
+  /* Ornate Section Header */
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-arcana {
+    display: inline-block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+    margin-bottom: 10px;
+    opacity: 0.9;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .ornate-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto;
+    max-width: 340px;
+  }
+  .ornate-divider::before,
+  .ornate-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  }
+  .ornate-divider span {
+    color: var(--gold-bright);
+    font-size: 1.1rem;
+  }
 
-        /* Красное поле тетради */
-        .notebook-grid-paper::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 28px;
-            width: 1px;
-            background-color: rgba(196, 77, 94, 0.42);
-            pointer-events: none;
-        }
+  /* Reveal Animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px) scale(0.98);
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 
-        /* Блик при наведении на карточку */
-        .card-glare {
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(253, 245, 215, 0.26) 0%,
-                rgba(217, 179, 76, 0.08) 38%,
-                transparent 72%
-            );
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-            z-index: 20;
-        }
+  /* =========================================================
+     1. HERO SECTION (FIRST SCREEN)
+  ========================================================= */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
 
-        .tilt-card:hover .card-glare {
-            opacity: 1;
-        }
+  /* Rotating Astrolabe / Zodiac Ring behind Hero Cards */
+  .astrolabe {
+    position: absolute;
+    width: min(640px, 92vw);
+    height: min(640px, 92vw);
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.08), 0 0 60px rgba(212, 175, 55, 0.08);
+    animation: spinSlow 65s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .astrolabe::before {
+    content: '';
+    position: absolute;
+    inset: 28px;
+    border-radius: 50%;
+    border: 1px dashed rgba(212, 175, 55, 0.28);
+    animation: spinReverse 45s linear infinite;
+  }
+  .astrolabe::after {
+    content: '✦   ☽   ✧   ☀   ✦   ☾   ✧   ✵';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(247, 224, 139, 0.55);
+    letter-spacing: 14px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
 
-        /* 3D-переворот карточек воспоминаний */
-        .flip-container {
-            perspective: 1400px;
-        }
-        .flip-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-container.is-flipped .flip-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-front, .flip-back {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1.25rem;
-        }
-        .flip-back {
-            transform: rotateY(180deg);
-        }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
 
-        /* Анимация появления закладок на первом экране */
-        @keyframes slideBookmarkLeft {
-            0% {
-                opacity: 0;
-                transform: translate(-70px, 50px) rotate(-20deg) scale(0.88);
-            }
-            100% {
-                opacity: 1;
-                transform: translate(0, 0) rotate(-6deg) scale(1);
-            }
-        }
+  .hero-subtitle-top {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.42em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeDown 1.2s ease forwards 0.2s;
+  }
 
-        @keyframes slideBookmarkRight {
-            0% {
-                opacity: 0;
-                transform: translate(70px, 50px) rotate(20deg) scale(0.88);
-            }
-            100% {
-                opacity: 1;
-                transform: translate(0, 0) rotate(6deg) scale(1);
-            }
-        }
+  /* Hero Tarot Cards Fan */
+  .hero-cards-stage {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    height: 295px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+  }
 
-        @keyframes floatBookmarkLeft {
-            0%, 100% { transform: translateY(0px) rotate(-6deg); }
-            50% { transform: translateY(-9px) rotate(-4.5deg); }
-        }
+  .hero-tarot-card {
+    position: absolute;
+    width: 185px;
+    height: 280px;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #0b3326 0%, #051912 60%, #1d0910 100%);
+    border: 2px solid var(--gold-primary);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.75),
+      0 0 25px rgba(212, 175, 55, 0.28),
+      inset 0 0 18px rgba(212, 175, 55, 0.25);
+    padding: 9px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
 
-        @keyframes floatBookmarkRight {
-            0%, 100% { transform: translateY(0px) rotate(6deg); }
-            50% { transform: translateY(-9px) rotate(4.5deg); }
-        }
+  .hero-tarot-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(247, 224, 139, 0.45);
+    border-radius: 9px;
+    pointer-events: none;
+  }
 
-        .hero-bookmark-left {
-            animation:
-                slideBookmarkLeft 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                floatBookmarkLeft 5.8s ease-in-out 1.3s infinite;
-        }
+  /* Shimmer sweep across hero cards */
+  .hero-tarot-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 70%;
+    height: 200%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 244, 194, 0.28),
+      transparent
+    );
+    transform: rotate(25deg);
+    animation: cardSweep 5.5s ease-in-out infinite;
+    pointer-events: none;
+  }
 
-        .hero-bookmark-right {
-            animation:
-                slideBookmarkRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards,
-                floatBookmarkRight 5.8s ease-in-out 1.48s infinite;
-            opacity: 0;
-        }
+  @keyframes cardSweep {
+    0%, 55% { left: -120%; }
+    100% { left: 160%; }
+  }
 
-        /* Полёт бумажного самолётика по дуге на первом экране */
-        @keyframes planeFlyArc {
-            0% {
-                transform: translate(-12vw, 35px) rotate(12deg) scale(0.85);
-                opacity: 0;
-            }
-            15% {
-                opacity: 1;
-            }
-            50% {
-                transform: translate(45vw, -25px) rotate(-6deg) scale(1.05);
-            }
-            85% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate(108vw, -65px) rotate(-18deg) scale(0.9);
-                opacity: 0;
-            }
-        }
+  .hero-card-king {
+    opacity: 0;
+    transform: translate(-120px, 40px) rotate(-25deg) scale(0.8);
+    animation: dealKing 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.45s;
+    z-index: 2;
+  }
 
-        .hero-paper-plane {
-            animation: planeFlyArc 12s ease-in-out infinite;
-        }
+  .hero-card-queen {
+    opacity: 0;
+    transform: translate(120px, 40px) rotate(25deg) scale(0.8);
+    animation: dealQueen 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.75s;
+    z-index: 3;
+  }
 
-        /* Волшебная кнопка */
-        .magic-btn {
-            background: linear-gradient(135deg, #12403a 0%, #091d2b 100%);
-            border: 1.5px solid #d9b34c;
-            box-shadow: 0 0 22px rgba(217, 179, 76, 0.35), inset 0 0 12px rgba(247, 222, 139, 0.2);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.35s ease;
-        }
+  @keyframes dealKing {
+    to {
+      opacity: 1;
+      transform: translate(-58px, 4px) rotate(-11deg) scale(1);
+    }
+  }
+  @keyframes dealQueen {
+    to {
+      opacity: 1;
+      transform: translate(58px, -4px) rotate(11deg) scale(1);
+    }
+  }
 
-        .magic-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(253, 245, 215, 0.42), transparent);
-            transition: left 0.6s ease;
-        }
+  .hero-cards-stage:hover .hero-card-king {
+    transform: translate(-78px, -4px) rotate(-15deg) scale(1.04);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 35px rgba(247, 224, 139, 0.48);
+  }
+  .hero-cards-stage:hover .hero-card-queen {
+    transform: translate(78px, -8px) rotate(15deg) scale(1.04);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 35px rgba(247, 224, 139, 0.48);
+  }
 
-        .magic-btn:hover::before {
-            left: 100%;
-        }
+  .card-inner-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px;
+    position: relative;
+    z-index: 1;
+  }
 
-        .magic-btn:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 0 32px rgba(247, 222, 139, 0.65), inset 0 0 18px rgba(247, 222, 139, 0.35);
-            border-color: #fdf5d7;
-        }
+  .card-numeral {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.72rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.2em;
+  }
 
-        /* Плавное проявление при скролле */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+  .card-label-bottom {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
 
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+  .hero-title {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards 1.1s;
+  }
 
-        /* Перекидная карточка таймера с линией сгиба посередине */
-        .flip-clock-card {
-            background: linear-gradient(180deg, #102b3c 0%, #0a1d2b 49%, #06121c 51%, #0d2534 100%);
-            border: 1.5px solid rgba(217, 179, 76, 0.65);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(217, 179, 76, 0.12);
-            position: relative;
-        }
-        .flip-clock-card::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 50%;
-            height: 1px;
-            background: rgba(217, 179, 76, 0.35);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-        }
+  .hero-names {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-style: italic;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 34px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards 1.35s;
+  }
 
-        /* Сургучная школьно-свадебная печать */
-        .wax-seal {
-            background: radial-gradient(circle at 35% 35%, #94263b 0%, #5c1927 65%, #2e0911 100%);
-            box-shadow:
-                0 6px 18px rgba(0, 0, 0, 0.7),
-                inset 0 2px 6px rgba(255, 185, 198, 0.35),
-                inset 0 -4px 8px rgba(20, 4, 8, 0.8);
-            border: 2px solid rgba(217, 179, 76, 0.55);
-        }
+  .magic-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 38px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #051711;
+    background: linear-gradient(135deg, #f9e596 0%, #d4af37 50%, #b58922 100%);
+    border: 1px solid #fff2bd;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.5),
+      0 0 25px rgba(212, 175, 55, 0.45);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards 1.6s;
+    overflow: hidden;
+  }
 
-        /* Пульсация золотого сердца в финале */
-        @keyframes heartBeatWarm {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(247, 222, 139, 0.75)); }
-            15% { transform: scale(1.16); filter: drop-shadow(0 0 30px rgba(253, 245, 215, 0.95)); }
-            30% { transform: scale(1.04); }
-            45% { transform: scale(1.12); filter: drop-shadow(0 0 24px rgba(247, 222, 139, 0.9)); }
-        }
+  .magic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transition: left 0.65s ease;
+  }
 
-        .heart-pulse {
-            animation: heartBeatWarm 2.8s infinite ease-in-out;
-        }
-    </style>
+  .magic-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      0 16px 38px rgba(0, 0, 0, 0.65),
+      0 0 40px rgba(247, 224, 139, 0.75);
+  }
+  .magic-btn:hover::before {
+    left: 100%;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================================================
+     2. OUR STORY (INTERACTIVE FLIPPABLE TAROT CARDS)
+  ========================================================= */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 340px) 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  @media (max-width: 920px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+  }
+
+  /* 3D Interactive Tarot Card */
+  .tarot-flip-wrapper {
+    width: 265px;
+    height: 410px;
+    perspective: 1400px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .tarot-flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tarot-flip-wrapper.flipped .tarot-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .tarot-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 14px;
+    background: linear-gradient(160deg, #0b3427 0%, #041610 65%, #1f080f 100%);
+    border: 2px solid var(--gold-primary);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.7),
+      0 0 24px rgba(212, 175, 55, 0.22),
+      inset 0 0 22px rgba(212, 175, 55, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .tarot-face::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(247, 224, 139, 0.45);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  /* Dynamic Glare on Hover */
+  .tarot-glare {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 245, 195, 0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .tarot-flip-wrapper:hover .tarot-glare {
+    opacity: 1;
+  }
+
+  .tarot-back {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle at center, #2d0b16 0%, #071d16 70%, #040f0c 100%);
+    padding: 28px 22px;
+    text-align: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .card-hint {
+    font-size: 0.78rem;
+    color: var(--gold-bright);
+    opacity: 0.75;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .story-scroll {
+    background: linear-gradient(180deg, rgba(10, 42, 32, 0.72) 0%, rgba(5, 22, 16, 0.88) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 20px;
+    padding: 36px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(8px);
+    position: relative;
+  }
+
+  .story-scroll p {
+    font-size: 1.22rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 18px;
+  }
+  .story-scroll p:last-child {
+    margin-bottom: 0;
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+
+  /* =========================================================
+     3. DATE, PLACE & INTERACTIVE COUNTDOWN
+  ========================================================= */
+  .oracle-panel {
+    background: linear-gradient(145deg, rgba(11, 44, 34, 0.8), rgba(5, 20, 15, 0.92));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 24px;
+    padding: 48px 32px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(212, 175, 55, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .oracle-date-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 38px;
+  }
+
+  .oracle-stat {
+    padding: 12px 24px;
+    border-right: 1px solid rgba(212, 175, 55, 0.25);
+  }
+  .oracle-stat:last-child {
+    border-right: none;
+  }
+  @media (max-width: 700px) {
+    .oracle-stat {
+      border-right: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      width: 100%;
+    }
+    .oracle-stat:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .oracle-stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--gold-primary);
+    margin-bottom: 6px;
+  }
+  .oracle-stat-value {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(75px, 130px));
+    justify-content: center;
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .countdown-card {
+    background: linear-gradient(180deg, rgba(4, 18, 14, 0.95), rgba(14, 48, 37, 0.8));
+    border: 1px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 20px 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 0 14px rgba(212, 175, 55, 0.16);
+    position: relative;
+  }
+  .countdown-card::after {
+    content: '✦';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 0.65rem;
+    color: var(--gold-primary);
+    opacity: 0.6;
+  }
+  .countdown-num {
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.1;
+  }
+  .countdown-unit {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* =========================================================
+     4. TIMELINE (PROGRAM OF THE DAY)
+  ========================================================= */
+  .timeline {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 10px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, var(--gold-primary) 12%, var(--gold-primary) 88%, transparent);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+  }
+
+  .timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 36px);
+    position: relative;
+    margin-bottom: 42px;
+  }
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 36px);
+  }
+
+  .timeline-node {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    width: 38px;
+    height: 38px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--emerald-deep);
+    border: 2px solid var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-bright);
+    font-size: 1rem;
+    box-shadow: 0 0 18px rgba(247, 224, 139, 0.55);
+    z-index: 2;
+  }
+
+  .timeline-card {
+    background: linear-gradient(155deg, rgba(12, 46, 35, 0.82), rgba(5, 20, 15, 0.92));
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 16px;
+    padding: 22px 26px;
+    width: 100%;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+  .timeline-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-bright);
+  }
+  .timeline-time {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 4px;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .timeline-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 720px) {
+    .timeline::before {
+      left: 22px;
+    }
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+      padding-left: 62px;
+      padding-right: 0;
+      justify-content: flex-start;
+    }
+    .timeline-node {
+      left: 22px;
+    }
+  }
+
+  /* =========================================================
+     5. DRESS CODE
+  ========================================================= */
+  .palette-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  .swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+  }
+  .swatch-item:hover {
+    transform: translateY(-6px);
+  }
+
+  .swatch-gem {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-primary);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(255, 255, 255, 0.18);
+    position: relative;
+    transition: box-shadow 0.35s ease;
+  }
+  .swatch-item:hover .swatch-gem {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 24px rgba(247, 224, 139, 0.55);
+  }
+  .swatch-gem::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .swatch-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.92rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.08em;
+  }
+
+  .dress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  @media (max-width: 760px) {
+    .dress-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dress-card {
+    background: linear-gradient(160deg, rgba(11, 43, 33, 0.8), rgba(6, 20, 16, 0.92));
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 20px;
+    padding: 34px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dress-card h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.45rem;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dress-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dress-list li {
+    font-size: 1.14rem;
+    line-height: 1.55;
+    color: var(--text-light);
+    padding-left: 22px;
+    position: relative;
+  }
+  .dress-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold-primary);
+  }
+
+  /* =========================================================
+     6. VENUE (PLACE)
+  ========================================================= */
+  .venue-box {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    background: linear-gradient(150deg, rgba(10, 41, 31, 0.85), rgba(4, 17, 13, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  }
+  @media (max-width: 840px) {
+    .venue-box {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .venue-art {
+    min-height: 330px;
+    position: relative;
+    background: radial-gradient(circle at 50% 35%, #195e47 0%, #062118 65%, #03100c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .venue-info {
+    padding: 40px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .venue-info h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.75rem;
+    color: var(--gold-bright);
+  }
+  .venue-address {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+  .venue-note {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 1px solid var(--gold-primary);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-bright);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    width: fit-content;
+  }
+  .btn-outline-gold:hover {
+    background: var(--gold-primary);
+    color: #051610;
+    box-shadow: 0 0 26px rgba(212, 175, 55, 0.55);
+  }
+
+  /* =========================================================
+     7. RSVP FORM
+  ========================================================= */
+  .rsvp-card {
+    max-width: 660px;
+    margin: 0 auto;
+    background: linear-gradient(165deg, rgba(12, 45, 35, 0.85), rgba(5, 19, 14, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 24px;
+    padding: 44px 36px;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7), inset 0 0 35px rgba(212, 175, 55, 0.08);
+    position: relative;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(3, 15, 11, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .form-input:focus,
+  .form-textarea:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+  }
+
+  .radio-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 520px) {
+    .radio-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .radio-pill input {
+    display: none;
+  }
+  .radio-pill span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(3, 15, 11, 0.7);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+  .radio-pill input:checked + span {
+    border-color: var(--gold-bright);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(74, 14, 28, 0.45));
+    color: var(--gold-bright);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.28);
+    font-weight: 600;
+  }
+
+  .guest-counter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .counter-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-primary);
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--gold-bright);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .counter-btn:hover {
+    background: var(--gold-primary);
+    color: #051610;
+  }
+  .counter-val {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold-bright);
+    min-width: 32px;
+    text-align: center;
+  }
+
+  .rsvp-success {
+    display: none;
+    text-align: center;
+    padding: 24px 10px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .wax-seal {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #9e1f3d, #4a0e1c 75%);
+    border: 2px solid var(--gold-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--gold-bright);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 24px rgba(212, 175, 55, 0.4);
+  }
+
+  /* =========================================================
+     8. FINALE SCREEN
+  ========================================================= */
+  .finale {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 110px;
+    position: relative;
+  }
+
+  .finale-union-stage {
+    position: relative;
+    width: 340px;
+    height: 290px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .finale-halo {
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(247, 224, 139, 0.28) 0%, rgba(212, 175, 55, 0.06) 50%, transparent 72%);
+    animation: pulseHalo 4s ease-in-out infinite;
+  }
+
+  @keyframes pulseHalo {
+    0%, 100% { transform: scale(0.94); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .finale-card {
+    position: absolute;
+    width: 168px;
+    height: 254px;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #0c3629 0%, #051811 65%, #230911 100%);
+    border: 2px solid var(--gold-bright);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 28px rgba(247, 224, 139, 0.35);
+    padding: 8px;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .finale-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(247, 224, 139, 0.45);
+    border-radius: 9px;
+  }
+
+  .finale-card-left {
+    transform: translateX(-110px) rotate(-18deg);
+  }
+  .finale-card-right {
+    transform: translateX(110px) rotate(18deg);
+  }
+
+  .finale.united .finale-card-left {
+    transform: translateX(-34px) rotate(-5deg);
+  }
+  .finale.united .finale-card-right {
+    transform: translateX(34px) rotate(5deg);
+  }
+
+  .golden-heart-emblem {
+    position: relative;
+    z-index: 5;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #2a0a13, #061b14);
+    border: 2px solid var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px rgba(247, 224, 139, 0.85), inset 0 0 15px rgba(212, 175, 55, 0.5);
+    animation: heartBeat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    18% { transform: scale(1.14); }
+    34% { transform: scale(0.98); }
+    50% { transform: scale(1.09); }
+  }
+
+  .finale-quote {
+    font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .finale-sub {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: rgba(7, 34, 25, 0.95);
+    border: 1px solid var(--gold-bright);
+    color: var(--gold-bright);
+    padding: 12px 26px;
+    border-radius: 40px;
+    font-size: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 200;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
 </head>
-<body class="selection:bg-goldMain selection:text-inkDeep">
+<body>
 
-    <!-- Живой движущийся свадебный фон: звёздное небо, сумеречный градиент, бумажные самолётики и пылинки золота -->
-    <canvas id="schoolMagicCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+<canvas id="magic-canvas"></canvas>
+<div class="vignette"></div>
 
-    <!-- Верхняя панель навигации дневника и кнопка музыкальной шкатулки -->
-    <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        <!-- Золотая закладка-прогресс чтения -->
-        <div class="w-full h-1 bg-inkDeep/80">
-            <div id="diaryProgressBar" class="h-full w-0 bg-gradient-to-r from-goldAntique via-goldBright to-goldMain shadow-[0_0_10px_#f7de8b] transition-all duration-150"></div>
+<button class="sound-toggle" id="soundToggle" title="Волшебная мелодия">
+  <svg id="soundIconOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+    <line x1="23" y1="9" x2="17" y2="15"></line>
+    <line x1="17" y1="9" x2="23" y2="15"></line>
+  </svg>
+  <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  </svg>
+</button>
+
+<main>
+  <!-- =========================================================
+       1. ПЕРВЫЙ ЭКРАН
+  ========================================================= -->
+  <header class="hero" id="top">
+    <div class="astrolabe"></div>
+
+    <div class="hero-subtitle-top">✦ Книга Судеб • Старший Аркан Любви ✦</div>
+
+    <div class="hero-cards-stage" id="heroCards">
+      <!-- Карта Короля -->
+      <div class="hero-tarot-card hero-card-king">
+        <div class="card-inner-art">
+          <span class="card-numeral">IV • REX</span>
+          <svg width="110" height="165" viewBox="0 0 120 180" fill="none">
+            <defs>
+              <linearGradient id="goldGrad1" x1="0" y1="0" x2="120" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0b3"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8c6715"/>
+              </linearGradient>
+            </defs>
+            <!-- Лучи солнца -->
+            <circle cx="60" cy="46" r="24" stroke="url(#goldGrad1)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Корона -->
+            <path d="M36 42L42 24L52 34L60 18L68 34L78 24L84 42H36Z" stroke="url(#goldGrad1)" stroke-width="1.8" fill="rgba(212,175,55,0.18)"/>
+            <circle cx="60" cy="14" r="2.5" fill="#fff0b3"/>
+            <!-- Лик / Силуэт Короля -->
+            <circle cx="60" cy="60" r="14" stroke="url(#goldGrad1)" stroke-width="1.6"/>
+            <path d="M32 135C32 102 44 84 60 84C76 84 88 102 88 135" stroke="url(#goldGrad1)" stroke-width="1.8" fill="rgba(212,175,55,0.12)"/>
+            <!-- Меч и Звезда -->
+            <line x1="60" y1="92" x2="60" y2="158" stroke="url(#goldGrad1)" stroke-width="1.8"/>
+            <line x1="48" y1="106" x2="72" y2="106" stroke="url(#goldGrad1)" stroke-width="1.8"/>
+            <path d="M60 163L63 169L69 170L64 174L65 180L60 177L55 180L56 174L51 170L57 169L60 163Z" fill="url(#goldGrad1)"/>
+          </svg>
+          <span class="card-label-bottom">Король</span>
+        </div>
+      </div>
+
+      <!-- Карта Королевы -->
+      <div class="hero-tarot-card hero-card-queen">
+        <div class="card-inner-art">
+          <span class="card-numeral">III • REGINA</span>
+          <svg width="110" height="165" viewBox="0 0 120 180" fill="none">
+            <defs>
+              <linearGradient id="goldGrad2" x1="0" y1="0" x2="120" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0b3"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8c6715"/>
+              </linearGradient>
+            </defs>
+            <!-- Полумесяц над короной -->
+            <path d="M65 14C56 14 49 21 49 30C49 39 56 46 65 46C59 43 56 37 56 30C56 23 59 17 65 14Z" fill="url(#goldGrad2)"/>
+            <!-- Тиара -->
+            <path d="M38 46L46 31L54 40L60 26L66 40L74 31L82 46H38Z" stroke="url(#goldGrad2)" stroke-width="1.8" fill="rgba(212,175,55,0.18)"/>
+            <!-- Лик / Силуэт Королевы -->
+            <circle cx="60" cy="63" r="13.5" stroke="url(#goldGrad2)" stroke-width="1.6"/>
+            <path d="M30 138C33 103 45 85 60 85C75 85 87 103 90 138" stroke="url(#goldGrad2)" stroke-width="1.8" fill="rgba(212,175,55,0.12)"/>
+            <!-- Чаша / Звезда сердца -->
+            <path d="M48 112H72L68 128C66 133 54 133 52 128L48 112Z" stroke="url(#goldGrad2)" stroke-width="1.6" fill="rgba(212,175,55,0.2)"/>
+            <line x1="60" y1="132" x2="60" y2="148" stroke="url(#goldGrad2)" stroke-width="1.6"/>
+            <line x1="50" y1="148" x2="70" y2="148" stroke="url(#goldGrad2)" stroke-width="1.6"/>
+            <circle cx="60" cy="102" r="3" fill="#fff0b3"/>
+          </svg>
+          <span class="card-label-bottom">Королева</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="hero-title gold-foil">Приглашение на свадьбу</h1>
+    <div class="hero-names">Александр &amp; Василиса • 21 августа 2027</div>
+
+    <a href="#story" class="magic-btn" id="openInviteBtn">
+      <span>✦ Открыть приглашение ✦</span>
+    </a>
+  </header>
+
+  <!-- =========================================================
+       2. НАША ИСТОРИЯ
+  ========================================================= -->
+  <section id="story" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан I • Предначертание</span>
+      <h2 class="section-title gold-foil">Наша история</h2>
+      <div class="ornate-divider"><span>❖</span></div>
+    </div>
+
+    <div class="story-grid">
+      <!-- Интерактивная карта Короля -->
+      <div class="tarot-flip-wrapper" data-tilt>
+        <div class="tarot-flip-inner">
+          <div class="tarot-face">
+            <div class="tarot-glare"></div>
+            <span class="card-numeral">IV • КОРОЛЬ ИЗУМРУДОВ</span>
+            <svg width="145" height="220" viewBox="0 0 140 210" fill="none">
+              <circle cx="70" cy="68" r="46" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="4 4"/>
+              <path d="M42 54L50 32L61 45L70 24L79 45L90 32L98 54H42Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+              <circle cx="70" cy="76" r="17" stroke="#f7e08b" stroke-width="1.8"/>
+              <path d="M34 166C36 124 50 104 70 104C90 104 104 124 106 166" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.14)"/>
+              <path d="M70 114L74 124L84 128L74 132L70 142L66 132L56 128L66 124L70 114Z" fill="#f7e08b"/>
+              <line x1="70" y1="146" x2="70" y2="188" stroke="#d4af37" stroke-width="1.6"/>
+            </svg>
+            <div style="text-align:center;">
+              <div class="display-font" style="color:var(--gold-bright); font-size:1.15rem; font-weight:700;">Александр</div>
+              <div class="card-hint">Нажмите, чтобы открыть тайну</div>
+            </div>
+          </div>
+          <div class="tarot-face tarot-back">
+            <span class="card-numeral">✦ ОТКРОВЕНИЕ КОРОЛЯ ✦</span>
+            <p style="font-size:1.18rem; line-height:1.65; color:var(--text-light); font-style:italic;">
+              «Среди тысяч случайных дорог я искал ту единственную звезду, рядом с которой даже тишина звучит как музыка. В день нашей встречи колода судьбы сложилась навсегда».
+            </p>
+            <span class="card-hint">Вернуть карту ↻</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Романтичный свиток -->
+      <div class="story-scroll">
+        <div style="font-size:1.5rem; color:var(--gold-bright); margin-bottom:12px;">☽ ✦ ☾</div>
+        <p>
+          Говорят, у каждой души в бескрайней Вселенной есть своя карта-близнец. Долгие годы мы шли навстречу друг другу сквозь туманы городов, случайные повороты и шёпот ночных звёзд.
+        </p>
+        <p>
+          И однажды магия случилась: среди миллионов лиц мы узнали друг друга с первого взгляда. Не по воле жребия, а по велению сердца мы выбрали быть рядом — в радости, в тайне и в вечности.
+        </p>
+        <p>
+          Теперь мы открываем новую главу нашей сказки и зовём вас стать её свидетелями.
+        </p>
+      </div>
+
+      <!-- Интерактивная карта Королевы -->
+      <div class="tarot-flip-wrapper" data-tilt>
+        <div class="tarot-flip-inner">
+          <div class="tarot-face">
+            <div class="tarot-glare"></div>
+            <span class="card-numeral">III • КОРОЛЕВА ЗВЁЗД</span>
+            <svg width="145" height="220" viewBox="0 0 140 210" fill="none">
+              <circle cx="70" cy="68" r="46" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="4 4"/>
+              <path d="M76 18C65 18 57 26 57 37C57 48 65 56 76 56C69 52 65 45 65 37C65 29 69 22 76 18Z" fill="#f7e08b"/>
+              <path d="M44 58L53 40L62 50L70 34L78 50L87 40L96 58H44Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+              <circle cx="70" cy="79" r="16.5" stroke="#f7e08b" stroke-width="1.8"/>
+              <path d="M32 168C36 125 50 105 70 105C90 105 104 125 108 168" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.14)"/>
+              <path d="M70 120C70 120 56 111 56 122C56 131 70 140 70 140C70 140 84 131 84 122C84 111 70 120 70 120Z" fill="#f7e08b"/>
+            </svg>
+            <div style="text-align:center;">
+              <div class="display-font" style="color:var(--gold-bright); font-size:1.15rem; font-weight:700;">Василиса</div>
+              <div class="card-hint">Нажмите, чтобы открыть тайну</div>
+            </div>
+          </div>
+          <div class="tarot-face tarot-back">
+            <span class="card-numeral">✦ ОТКРОВЕНИЕ КОРОЛЕВЫ ✦</span>
+            <p style="font-size:1.18rem; line-height:1.65; color:var(--text-light); font-style:italic;">
+              «Мне не нужны были предсказания оракулов, чтобы понять: рядом с тобой любой вечер становится волшебством. Я выбираю тебя сегодня, завтра и во всех возможных мирах».
+            </p>
+            <span class="card-hint">Вернуть карту ↻</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ДАТА И МЕСТО + ОБРАТНЫЙ ОТСЧЁТ
+  ========================================================= -->
+  <section id="date" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан II • Час Волшебства</span>
+      <h2 class="section-title gold-foil">Дата и время</h2>
+      <div class="ornate-divider"><span>☀</span></div>
+    </div>
+
+    <div class="oracle-panel">
+      <div class="oracle-date-row">
+        <div class="oracle-stat">
+          <div class="oracle-stat-label">День таинства</div>
+          <div class="oracle-stat-value">21 Августа 2027</div>
+        </div>
+        <div class="oracle-stat">
+          <div class="oracle-stat-label">Сбор гостей</div>
+          <div class="oracle-stat-value">16:00</div>
+        </div>
+        <div class="oracle-stat">
+          <div class="oracle-stat-label">Место</div>
+          <div class="oracle-stat-value">Усадьба «Изумрудный замок»</div>
+        </div>
+      </div>
+
+      <p style="font-size:1.18rem; color:var(--text-muted); margin-bottom:8px;">
+        До момента, когда две карты соединятся в одну судьбу, осталось:
+      </p>
+
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-days">000</span>
+          <span class="countdown-unit">Дней</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-unit">Часов</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-mins">00</span>
+          <span class="countdown-unit">Минут</span>
+        </div>
+        <div class="countdown-card">
+          <span class="countdown-num" id="cd-secs">00</span>
+          <span class="countdown-unit">Секунд</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. ПРОГРАММА ДНЯ
+  ========================================================= -->
+  <section id="program" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан III • Хроника Вечера</span>
+      <h2 class="section-title gold-foil">Программа дня</h2>
+      <div class="ornate-divider"><span>✧</span></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-node">✦</div>
+        <div class="timeline-card">
+          <div class="timeline-time">16:00</div>
+          <div class="timeline-title">Сбор гостей</div>
+          <div class="timeline-desc">Игристое при свечах, предсказания от таролога, живая арфа и знакомство в изумрудном саду усадьбы.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node">♛</div>
+        <div class="timeline-card">
+          <div class="timeline-time">17:00</div>
+          <div class="timeline-title">Церемония</div>
+          <div class="timeline-desc">Торжественные клятвы под аркой из золотых звёзд и обмен кольцами под открытым небом.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node">🍷</div>
+        <div class="timeline-card">
+          <div class="timeline-time">18:00</div>
+          <div class="timeline-title">Праздничный ужин</div>
+          <div class="timeline-desc">Королевский пир в хрустальном зале, тёплые тосты и магия вечернего застолья.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node">☾</div>
+        <div class="timeline-card">
+          <div class="timeline-time">20:30</div>
+          <div class="timeline-title">Первый танец</div>
+          <div class="timeline-desc">Первый танец Короля и Королевы в сиянии золотых искр и лунного света.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node">✨</div>
+        <div class="timeline-card">
+          <div class="timeline-time">21:30</div>
+          <div class="timeline-title">Начало вечеринки</div>
+          <div class="timeline-desc">Танцы до полуночи, авторские эликсиры в баре, свадебный торт и ночной фейерверк.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. ДРЕСС-КОД
+  ========================================================= -->
+  <section id="dresscode" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан IV • Одеяния Двора</span>
+      <h2 class="section-title gold-foil">Дресс-код</h2>
+      <div class="ornate-divider"><span>❖</span></div>
+      <p style="max-width:640px; margin:18px auto 0; font-size:1.18rem; color:var(--text-muted);">
+        Мы будем счастливы, если ваши наряды поддержат мистическую палитру нашего вечера. Нажмите на оттенок, чтобы узнать его символ.
+      </p>
+    </div>
+
+    <div class="palette-row">
+      <div class="swatch-item" data-color-note="Изумрудный — цвет магии леса, глубины чувств и гармонии.">
+        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #1e7c5d, #062b1f);"></div>
+        <span class="swatch-name">Изумрудный</span>
+      </div>
+      <div class="swatch-item" data-color-note="Золотой — сияние звёзд, благородство и тепло солнечного света.">
+        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #fff0a8, #b88b1e);"></div>
+        <span class="swatch-name">Золотой</span>
+      </div>
+      <div class="swatch-item" data-color-note="Бордовый — бархатная страсть, королевское достоинство и тайна.">
+        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #8f1d38, #3b0814);"></div>
+        <span class="swatch-name">Бордовый</span>
+      </div>
+      <div class="swatch-item" data-color-note="Чёрный — бесконечность ночного неба, на котором ярче всего горят звёзды.">
+        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #2c302e, #050606);"></div>
+        <span class="swatch-name">Чёрный</span>
+      </div>
+    </div>
+
+    <div class="dress-grid">
+      <div class="dress-card">
+        <h3><span>♛</span> Для Дам</h3>
+        <ul class="dress-list">
+          <li>Вечерние платья в пол или элегантные миди из шёлка, бархата, атласа или шифона.</li>
+          <li>Благородные оттенки изумруда, спелого граната, ночного обсидиана и жидкого золота.</li>
+          <li>Украшения со звёздными и лунными мотивами, золотые серьги, изящные клатчи.</li>
+          <li>Примеры образов: бархатное платье-комбинация цвета бордо, изумрудное платье с открытыми плечами, чёрный костюм с золотой вышивкой.</li>
+        </ul>
+      </div>
+
+      <div class="dress-card">
+        <h3><span>♚</span> Для Кавалеров</h3>
+        <ul class="dress-list">
+          <li>Классические костюмы или смокинги в чёрном, глубоком изумрудном или тёмно-бордовом цвете.</li>
+          <li>Белоснежные или чёрные сорочки, дополненные шёлковым галстуком или бабочкой.</li>
+          <li>Акцентные детали: золотые запонки, бутоньерка, бархатный пиджак или карманный платок.</li>
+          <li>Примеры образов: чёрный смокинг с золотыми запонками, тёмно-изумрудный костюм-тройка, классический костюм с бордовым галстуком.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. МЕСТО ПРОВЕДЕНИЯ
+  ========================================================= -->
+  <section id="venue" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан V • Обитель Чудес</span>
+      <h2 class="section-title gold-foil">Место проведения</h2>
+      <div class="ornate-divider"><span>☽</span></div>
+    </div>
+
+    <div class="venue-box">
+      <!-- Авторская атмосферная иллюстрация площадки -->
+      <div class="venue-art">
+        <svg viewBox="0 0 500 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="moonGlow" cx="50%" cy="28%" r="45%">
+              <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95"/>
+              <stop offset="35%" stop-color="#d4af37" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#062118" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="castleWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#134e3b"/>
+              <stop offset="100%" stop-color="#041510"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="360" fill="#051c14"/>
+          <circle cx="250" cy="105" r="150" fill="url(#moonGlow)"/>
+          <!-- Луна -->
+          <circle cx="250" cy="95" r="38" fill="#f9e79f" opacity="0.92"/>
+          <circle cx="264" cy="87" r="33" fill="#0b3527"/>
+          <!-- Звёзды -->
+          <g fill="#fff0b3">
+            <circle cx="90" cy="60" r="2"/><circle cx="145" cy="40" r="1.5"/>
+            <circle cx="370" cy="52" r="2.2"/><circle cx="420" cy="88" r="1.5"/>
+            <circle cx="115" cy="125" r="1.5"/><circle cx="395" cy="135" r="2"/>
+          </g>
+          <!-- Силуэт замка / усадьбы -->
+          <path d="M120 310V195L145 160L170 195V310H120Z" fill="url(#castleWall)" stroke="#d4af37" stroke-width="1.3"/>
+          <path d="M330 310V195L355 160L380 195V310H330Z" fill="url(#castleWall)" stroke="#d4af37" stroke-width="1.3"/>
+          <path d="M170 310V175L250 120L330 175V310H170Z" fill="url(#castleWall)" stroke="#f7e08b" stroke-width="1.6"/>
+          <!-- Шпили -->
+          <line x1="145" y1="160" x2="145" y2="138" stroke="#f7e08b" stroke-width="1.5"/>
+          <line x1="355" y1="160" x2="355" y2="138" stroke="#f7e08b" stroke-width="1.5"/>
+          <line x1="250" y1="120" x2="250" y2="92" stroke="#f7e08b" stroke-width="1.8"/>
+          <!-- Светящиеся стрельчатые окна -->
+          <path d="M235 310V255C235 242 265 242 265 255V310H235Z" fill="#f7e08b" opacity="0.85"/>
+          <path d="M196 225V200C196 192 212 192 212 200V225H196Z" fill="#f7e08b" opacity="0.75"/>
+          <path d="M288 225V200C288 192 304 192 304 200V225H288Z" fill="#f7e08b" opacity="0.75"/>
+          <path d="M242 185V162C242 154 258 154 258 162V185H242Z" fill="#fff2bd" opacity="0.9"/>
+          <!-- Холмы и дорожка -->
+          <path d="M0 310Q130 285 250 310T500 310V360H0Z" fill="#03110c"/>
+          <path d="M242 310L215 360H285L258 310Z" fill="rgba(212,175,55,0.28)"/>
+        </svg>
+      </div>
+
+      <div class="venue-info">
+        <span class="section-arcana" style="margin-bottom:0;">Локация торжества</span>
+        <h3>Усадьба «Изумрудный замок»</h3>
+        <div class="venue-address">
+          Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»
+        </div>
+        <div class="venue-note">
+          Для гостей от метро «Парк Победы» в 14:45 отправится комфортабельный трансфер. На территории усадьбы предусмотрена охраняемая парковка.
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
+          <a href="https://yandex.ru/maps/?text=Рублёво-Успенское%20шоссе%2018%20км" target="_blank" rel="noopener" class="btn-outline-gold">
+            <span>✦ Построить маршрут</span>
+          </a>
+          <button type="button" class="btn-outline-gold" id="copyAddressBtn">
+            <span>Скопировать адрес</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP)
+  ========================================================= -->
+  <section id="rsvp" class="reveal">
+    <div class="section-header">
+      <span class="section-arcana">Аркан VI • Печать Согласия</span>
+      <h2 class="section-title gold-foil">Подтверждение присутствия</h2>
+      <div class="ornate-divider"><span>✦</span></div>
+      <p style="max-width:580px; margin:16px auto 0; font-size:1.15rem; color:var(--text-muted);">
+        Пожалуйста, впишите своё имя в книгу гостей до 1 августа 2027 года, чтобы мы приготовили для вас место за праздничным столом.
+      </p>
+    </div>
+
+    <div class="rsvp-card">
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="guestName">Ваше имя и фамилия</label>
+          <input class="form-input" type="text" id="guestName" required placeholder="Например: Елена Прекрасная">
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-            <!-- Текущая глава дневника -->
-            <div class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-inkDeep/85 border border-goldMain/45 backdrop-blur-md text-xs sm:text-sm tracking-widest uppercase text-goldBright font-cormorant flex items-center gap-2 shadow-lg">
-                <span class="text-goldMain">✦</span>
-                <span id="chapterTitle">Страница I · Обложка дневника</span>
-            </div>
-
-            <!-- Управление музыкой (Музыкальная шкатулка / фортепиано) -->
-            <button id="soundToggleBtn" onclick="toggleMusicBox()" title="Включить или выключить мелодию музыкальной шкатулки" class="pointer-events-auto p-2.5 sm:px-4 rounded-full bg-inkDeep/85 border border-goldMain/50 hover:border-goldBright text-goldBright backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-105 flex items-center gap-2 cursor-pointer">
-                <svg id="soundIconOff" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-                </svg>
-                <svg id="soundIconOn" class="w-5 h-5 hidden animate-pulse text-goldBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                </svg>
-                <span class="hidden sm:inline text-xs tracking-wider uppercase font-sans text-goldCream/90">Шкатулка</span>
-            </button>
+        <div class="form-group">
+          <label class="form-label">Придёте ли вы на наш праздник?</label>
+          <div class="radio-cards">
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="yes" checked>
+              <span>✦ С радостью приду</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="no">
+              <span>☾ К сожалению, не смогу</span>
+            </label>
+          </div>
         </div>
-    </header>
-
-    <!-- Боковая навигация по страницам дневника (на десктопе) -->
-    <nav aria-label="Навигация по дневнику" class="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3.5">
-        <a href="#section-1" data-nav="0" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">I. Обложка</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain bg-goldMain shadow-[0_0_8px_#f7de8b] transition-all"></span>
-        </a>
-        <a href="#section-2" data-nav="1" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">II. Наша история</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-3" data-nav="2" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">III. Дата и отсчёт</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-4" data-nav="3" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">IV. Расписание</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-5" data-nav="4" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">V. Дресс-код</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-6" data-nav="5" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VI. Оранжерея</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-7" data-nav="6" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VII. Записка RSVP</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-        <a href="#section-8" data-nav="7" class="nav-dot group flex items-center justify-end gap-2.5">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VIII. Финал</span>
-            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
-        </a>
-    </nav>
-
-    <main class="relative z-10">
-
-        <!-- =====================================================================
-             ЭКРАН 1: ПЕРВЫЙ ЭКРАН (ОБЛОЖКА ШКОЛЬНОГО ДНЕВНИКА / КНИГИ СУДЬБЫ)
-        ====================================================================== -->
-        <section id="section-1" data-chapter="Страница I · Обложка дневника" class="min-h-screen flex flex-col items-center justify-center relative px-4 pt-20 pb-14 overflow-hidden">
-
-            <!-- Летящий бумажный самолётик с золотым следом -->
-            <div class="hero-paper-plane pointer-events-none absolute top-24 left-0 z-20 flex items-center">
-                <div class="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-goldMain/50 to-goldBright rounded-full mr-1"></div>
-                <svg class="w-9 h-9 sm:w-11 sm:h-11 text-goldBright drop-shadow-[0_0_12px_rgba(247,222,139,0.85)]" viewBox="0 0 64 64" fill="none">
-                    <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.25)" stroke="#f7de8b" stroke-width="1.8" stroke-linejoin="round"/>
-                    <path d="M28 38 L26 50 L34 43" stroke="#d9b34c" stroke-width="1.6" stroke-linejoin="round"/>
-                </svg>
-            </div>
-
-            <!-- Верхняя пометка на обложке дневника -->
-            <div class="text-center mb-5 sm:mb-7 z-10">
-                <p class="uppercase tracking-[0.32em] text-xs sm:text-sm text-goldBright/90 font-sans mb-2">
-                    ✦ Дневник одной большой любви ✦
-                </p>
-                <div class="inline-flex items-center gap-3 px-4 py-1 rounded-full border border-goldMain/35 bg-inkDeep/60 backdrop-blur-sm text-goldCream/85 text-sm sm:text-base font-caveat">
-                    <span>7 «Б» класс</span>
-                    <span class="text-goldBright">⟶</span>
-                    <span>14 августа 2027</span>
-                </div>
-            </div>
-
-            <!-- Две карточки-закладки: Максим и Алина -->
-            <div class="relative flex items-center justify-center my-2 sm:my-4 h-[290px] sm:h-[355px] w-full max-w-xl z-10">
-
-                <!-- Закладка 1: МАКСИМ («Он — с последней парты») -->
-                <div class="hero-bookmark-left tilt-card w-[175px] sm:w-[225px] h-[270px] sm:h-[340px] rounded-2xl diary-bookmark-card p-3.5 sm:p-4 flex flex-col justify-between select-none -mr-4 sm:-mr-5 z-10 cursor-pointer" onclick="sparkleBookmark(event)">
-                    <div class="card-glare"></div>
-                    <div class="flex justify-between items-center text-goldBright font-caveat text-base sm:text-lg">
-                        <span>№ 1</span>
-                        <span>✈</span>
-                        <span>3-й ряд</span>
-                    </div>
-
-                    <!-- Сказочно-школьная иллюстрация Максима -->
-                    <div class="my-auto flex flex-col items-center justify-center">
-                        <svg class="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_0_12px_rgba(247,222,139,0.35)]" viewBox="0 0 160 180" fill="none">
-                            <!-- Звёздная арка -->
-                            <path d="M26 165 V72 C26 35 134 35 134 72 V165 Z" stroke="#d9b34c" stroke-width="1.2" fill="rgba(217,179,76,0.06)"/>
-                            <!-- Бумажный самолётик в руке/рядом -->
-                            <path d="M104 46 L132 36 L120 62 L113 52 L132 36" stroke="#fdf5d7" stroke-width="1.2" fill="rgba(253,245,215,0.2)"/>
-                            <!-- Силуэт парня -->
-                            <circle cx="80" cy="68" r="19" stroke="#f7de8b" stroke-width="1.4" fill="#0d2233"/>
-                            <!-- Пиджак / жилет -->
-                            <path d="M40 162 C44 116 58 98 80 98 C102 98 116 116 120 162" stroke="#d9b34c" stroke-width="1.5" fill="rgba(14,53,46,0.85)"/>
-                            <path d="M64 100 L80 128 L96 100" stroke="#f7de8b" stroke-width="1.2" fill="none"/>
-                            <!-- Звезда мечты -->
-                            <path d="M52 44 L54 50 L60 52 L54 54 L52 60 L50 54 L44 52 L50 50 Z" fill="#f7de8b"/>
-                        </svg>
-                    </div>
-
-                    <div class="text-center border-t border-goldMain/40 pt-1.5">
-                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold tracking-wide">МАКСИМ</div>
-                        <div class="font-caveat text-base sm:text-lg text-goldCream/90 leading-tight">«Он — с последней парты»</div>
-                    </div>
-                </div>
-
-                <!-- Закладка 2: АЛИНА («Она — отличница у окна») -->
-                <div class="hero-bookmark-right tilt-card w-[175px] sm:w-[225px] h-[270px] sm:h-[340px] rounded-2xl diary-bookmark-card p-3.5 sm:p-4 flex flex-col justify-between select-none -ml-4 sm:-ml-5 z-20 cursor-pointer" onclick="sparkleBookmark(event)">
-                    <div class="card-glare"></div>
-                    <div class="flex justify-between items-center text-goldBright font-caveat text-base sm:text-lg">
-                        <span>№ 2</span>
-                        <span>★</span>
-                        <span>У окна</span>
-                    </div>
-
-                    <!-- Сказочно-школьная иллюстрация Алины -->
-                    <div class="my-auto flex flex-col items-center justify-center">
-                        <svg class="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_0_12px_rgba(247,222,139,0.35)]" viewBox="0 0 160 180" fill="none">
-                            <!-- Звёздная арка -->
-                            <path d="M26 165 V72 C26 35 134 35 134 72 V165 Z" stroke="#d9b34c" stroke-width="1.2" fill="rgba(217,179,76,0.06)"/>
-                            <!-- Полумесяц у окна -->
-                            <path d="M48 40 A16 16 0 1 0 58 66 A12 12 0 1 1 48 40 Z" fill="rgba(247,222,139,0.3)" stroke="#f7de8b" stroke-width="1"/>
-                            <!-- Силуэт девушки -->
-                            <circle cx="80" cy="68" r="18" stroke="#f7de8b" stroke-width="1.4" fill="#0d2233"/>
-                            <path d="M62 72 C52 88 50 112 55 130 M98 72 C108 88 110 112 105 130" stroke="#d9b34c" stroke-width="1.2"/>
-                            <!-- Платье и книга со звёздами -->
-                            <path d="M42 162 C48 116 62 98 80 98 C98 98 112 116 118 162" stroke="#d9b34c" stroke-width="1.5" fill="rgba(92,25,39,0.55)"/>
-                            <!-- Раскрытая тетрадь / книга -->
-                            <path d="M63 132 Q71 127 80 132 Q89 127 97 132 V146 Q89 141 80 146 Q71 141 63 146 Z" fill="#fdf5d7" stroke="#b0821c" stroke-width="1"/>
-                        </svg>
-                    </div>
-
-                    <div class="text-center border-t border-goldMain/40 pt-1.5">
-                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold tracking-wide">АЛИНА</div>
-                        <div class="font-caveat text-base sm:text-lg text-goldCream/90 leading-tight">«Она — отличница у окна»</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Главный заголовок с золотым тиснением -->
-            <div class="text-center max-w-3xl mx-auto mt-4 sm:mt-6 z-10 px-2">
-                <h1 class="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide uppercase gold-foil-text leading-tight">
-                    Приглашение на свадьбу
-                </h1>
-                <p class="mt-3 sm:mt-4 font-caveat text-2xl sm:text-3xl text-goldBright">
-                    «От первой записки на уроке до главного „Да“»
-                </p>
-
-                <!-- Интерактивная кнопка «Открыть приглашение» -->
-                <div class="mt-7 sm:mt-9">
-                    <button id="openInvitationBtn" onclick="openSchoolDiary(event)" class="magic-btn px-8 sm:px-11 py-4 rounded-full text-goldBright font-playfair text-sm sm:text-base tracking-[0.18em] uppercase font-bold cursor-pointer inline-flex items-center gap-3">
-                        <span>✈</span>
-                        <span>Открыть приглашение</span>
-                        <span>✦</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-goldMain/65 animate-bounce text-xs tracking-widest uppercase font-sans">
-                ↓ Перелистнуть страницу ↓
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 2: НАША ИСТОРИЯ («ОТ ПЕРВОЙ ПАРТЫ ДО АЛТАРЯ»)
-        ====================================================================== -->
-        <section id="section-2" data-chapter="Страница II · Наша история" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-6xl mx-auto">
-
-                <!-- Заголовок главы -->
-                <div class="text-center mb-12 reveal-on-scroll">
-                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава I · Школьный дневник судьбы</span>
-                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
-                        От первой парты до алтаря
-                    </h2>
-                    <p class="mt-4 text-lg sm:text-xl text-goldCream/85 max-w-2xl mx-auto italic">
-                        Иногда самая главная книга жизни начинается с обычного тетрадного листка, переданного через весь класс. Мы пронесли нашу первую любовь сквозь годы, города и мечты — и выбрали друг друга навсегда.
-                    </p>
-                    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkTwilight/80 border border-goldMain/40 text-goldBright text-sm font-sans">
-                        <span>👆</span>
-                        <span>Нажмите на любую карточку, чтобы прочесть секретную записку в клетку</span>
-                    </div>
-                </div>
-
-                <!-- Три переворачиваемые карточки-воспоминания -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
-
-                    <!-- Карточка 1: 7 «Б» класс — Первая записка -->
-                    <div class="reveal-on-scroll flex justify-center">
-                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(523.25);">
-                            <div class="flip-inner">
-                                <!-- Лицевая сторона -->
-                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
-                                    <div class="card-glare"></div>
-                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
-                                        <span>Глава I</span>
-                                        <span>Октябрь · 7 «Б»</span>
-                                    </div>
-                                    <div class="my-auto">
-                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
-                                            ✉️
-                                        </div>
-                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
-                                            7 «Б» класс — Первая записка
-                                        </h3>
-                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
-                                            Урок алгебры, сложенный вчетверо листок в клетку и тайный маршрут от последней парты к третьему окну.
-                                        </p>
-                                    </div>
-                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
-                                        ↻ Перевернуть и прочесть записку
-                                    </div>
-                                </div>
-
-                                <!-- Обратная сторона: Тетрадный лист в клетку -->
-                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
-                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
-                                        <span>Алгебра · 14.10</span>
-                                        <span>Оценка: 5+ ♥</span>
-                                    </div>
-                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug -rotate-1">
-                                        «Привет, Алина! Дай, пожалуйста, списать пятый пример… А ещё пойдём после уроков есть мороженое у парка?
-                                        <br><span class="text-powderBurgundy font-bold">Подчеркни: [ Да ] / [ Конечно да ]</span>
-                                        <br>Твой сосед с камчатки, Максим ✈»
-                                    </div>
-                                    <div class="text-right font-caveat text-lg text-slate-500">
-                                        ↻ Вернуть карточку
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Карточка 2: Выпускной бал — Первый танец под звёздами -->
-                    <div class="reveal-on-scroll flex justify-center">
-                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(659.25);">
-                            <div class="flip-inner">
-                                <!-- Лицевая сторона -->
-                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
-                                    <div class="card-glare"></div>
-                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
-                                        <span>Глава II</span>
-                                        <span>Июнь · 11 «Б»</span>
-                                    </div>
-                                    <div class="my-auto">
-                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
-                                            ✨
-                                        </div>
-                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
-                                            Выпускной бал — Танец под звёздами
-                                        </h3>
-                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
-                                            Белые ночи, ленты выпускников, первый медляк в актовом зале и обещание встречать каждый рассвет вместе.
-                                        </p>
-                                    </div>
-                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
-                                        ↻ Перевернуть и прочесть записку
-                                    </div>
-                                </div>
-
-                                <!-- Обратная сторона: Тетрадный лист в клетку -->
-                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
-                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
-                                        <span>Выпускной · 25.06</span>
-                                        <span>На память ★</span>
-                                    </div>
-                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug rotate-1">
-                                        «Школьные звонки сегодня прозвенели в последний раз, но наша с тобой история только начинается. Обещаю, что наш самый красивый вальс ещё впереди!
-                                        <br><span class="text-powderBurgundy font-bold">Навсегда твоя, Алина ♥</span>»
-                                    </div>
-                                    <div class="text-right font-caveat text-lg text-slate-500">
-                                        ↻ Вернуть карточку
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Карточка 3: Спустя годы — Предложение руки и сердца -->
-                    <div class="reveal-on-scroll flex justify-center">
-                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(783.99);">
-                            <div class="flip-inner">
-                                <!-- Лицевая сторона -->
-                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
-                                    <div class="card-glare"></div>
-                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
-                                        <span>Глава III</span>
-                                        <span>Наше время</span>
-                                    </div>
-                                    <div class="my-auto">
-                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
-                                            💍
-                                        </div>
-                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
-                                            Спустя годы — Главное «Да»
-                                        </h3>
-                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
-                                            В старом школьном дворе под фонарями снова прилетел бумажный самолётик — с заветным кольцом и одним вопросом.
-                                        </p>
-                                    </div>
-                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
-                                        ↻ Перевернуть и прочесть записку
-                                    </div>
-                                </div>
-
-                                <!-- Обратная сторона: Тетрадный лист в клетку -->
-                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
-                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
-                                        <span>Школьный двор</span>
-                                        <span>Главный экзамен</span>
-                                    </div>
-                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug -rotate-1">
-                                        «Ты выйдешь за меня?
-                                        <br>Варианты ответа:
-                                        <br><span class="text-powderBurgundy font-bold">☑ ДА! 1000 раз ДА!</span>
-                                        <br>PS: Отличница снова сдала экзамен на пятёрку!»
-                                    </div>
-                                    <div class="text-right font-caveat text-lg text-slate-500">
-                                        ↻ Вернуть карточку
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 3: ДАТА И МЕСТО + ЖИВОЙ ОБРАТНЫЙ ОТСЧЁТ (ПЕРЕКИДНЫЕ КАРТОЧКИ)
-        ====================================================================== -->
-        <section id="section-3" data-chapter="Страница III · Дата и отсчёт" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-4xl mx-auto reveal-on-scroll">
-
-                <div class="diary-bookmark-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
-                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава II · Запись в дневнике</span>
-                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
-                        Дата и место торжества
-                    </h2>
-                    <p class="mt-3 font-caveat text-2xl text-goldBright">
-                        Обведите этот день красной ручкой в своём календаре!
-                    </p>
-
-                    <!-- Три карточки с деталями -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
-                            <div class="text-2xl mb-1">📅</div>
-                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Дата свадьбы</div>
-                            <div class="font-playfair text-xl sm:text-2xl text-goldCream font-bold mt-1.5">14 августа 2027</div>
-                            <div class="font-caveat text-lg text-goldBright mt-0.5">Суббота · Звёздный август</div>
-                        </div>
-
-                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
-                            <div class="text-2xl mb-1">🔔</div>
-                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Начало праздника</div>
-                            <div class="font-playfair text-xl sm:text-2xl text-goldCream font-bold mt-1.5">15:30 / 16:30</div>
-                            <div class="font-caveat text-lg text-goldBright mt-0.5">Сбор гостей и церемония</div>
-                        </div>
-
-                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
-                            <div class="text-2xl mb-1">🌿</div>
-                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Место встречи</div>
-                            <div class="font-playfair text-lg sm:text-xl text-goldCream font-bold mt-1.5">«Старая оранжерея у пруда»</div>
-                            <div class="font-caveat text-lg text-goldBright mt-0.5">Парковая аллея, 7</div>
-                        </div>
-                    </div>
-
-                    <!-- Интерактивный обратный отсчёт в виде перекидных карточек -->
-                    <div class="mt-10 pt-8 border-t border-goldMain/30">
-                        <div class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldBright mb-5 font-sans">
-                            До первого школьного звонка нашей семьи осталось
-                        </div>
-
-                        <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
-                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
-                                <div id="cd-days" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">000</div>
-                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Дней</div>
-                            </div>
-                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
-                                <div id="cd-hours" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
-                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Часов</div>
-                            </div>
-                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
-                                <div id="cd-minutes" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
-                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Минут</div>
-                            </div>
-                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
-                                <div id="cd-seconds" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
-                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Секунд</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 4: ПРОГРАММА ДНЯ («РАСПИСАНИЕ САМОГО ВАЖНОГО ДНЯ»)
-        ====================================================================== -->
-        <section id="section-4" data-chapter="Страница IV · Расписание" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-4xl mx-auto">
-
-                <div class="text-center mb-12 reveal-on-scroll">
-                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава III · Волшебный дневник</span>
-                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
-                        Расписание самого важного дня
-                    </h2>
-                    <p class="mt-2 font-caveat text-2xl text-goldBright">
-                        Никаких контрольных работ — только радость, объятия и звёзды!
-                    </p>
-                </div>
-
-                <!-- Оформлено как страница волшебного школьного расписания в золотой рамке -->
-                <div class="diary-bookmark-card rounded-3xl p-6 sm:p-10 reveal-on-scroll">
-                    <div class="flex items-center justify-between border-b border-goldMain/40 pb-4 mb-6 text-xs sm:text-sm uppercase tracking-widest text-goldMain font-sans">
-                        <span>Урок / Событие</span>
-                        <span>Время звонка</span>
-                    </div>
-
-                    <div class="divide-y divide-goldMain/25">
-                        <!-- 15:30 -->
-                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                                    🍋
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
-                                        Сбор гостей
-                                    </h3>
-                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
-                                        Встреча у старой оранжереи, домашний лимонад, игристое, лёгкие закуски и тёплые объятия.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="sm:text-right pl-15 sm:pl-0 shrink-0">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
-                                    15:30
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- 16:30 -->
-                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                                    💍
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
-                                        Торжественная церемония
-                                    </h3>
-                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
-                                        Трогательные клятвы под открытым небом у зеркального пруда в окружении самых близких.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="sm:text-right shrink-0">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
-                                    16:30
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- 18:00 -->
-                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                                    🥂
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
-                                        Праздничный ужин
-                                    </h3>
-                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
-                                        Никаких домашних заданий, только тосты, истории из детства, звон бокалов и искренний смех.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="sm:text-right shrink-0">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
-                                    18:00
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- 20:00 -->
-                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                                    💫
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
-                                        Первый танец молодожёнов
-                                    </h3>
-                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
-                                        Как на школьном выпускном, но ещё волшебнее — под сиянием гирлянд и первых звёзд.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="sm:text-right shrink-0">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
-                                    20:00
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- 21:00 -->
-                        <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
-                                    🎇
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
-                                        Танцы до звёзд, торт и бенгальские огни
-                                    </h3>
-                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
-                                        Любимые хиты со школьных дискотек, сладкий финал и загадывание желаний под бенгальские огни.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="sm:text-right shrink-0">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
-                                    21:00
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 5: ДРЕСС-КОД (БЛАГОРОДНАЯ ПАЛИТРА ВЕЧЕРА)
-        ====================================================================== -->
-        <section id="section-5" data-chapter="Страница V · Дресс-код" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-5xl mx-auto">
-
-                <div class="text-center mb-12 reveal-on-scroll">
-                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава IV · Палитра праздника</span>
-                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">Дресс-код</h2>
-                    <p class="mt-3 text-lg sm:text-xl text-goldCream/85 max-w-2xl mx-auto italic">
-                        Мы будем счастливы, если в своих нарядах вы поддержите сказочную сумеречно-золотую палитру нашего торжества
-                    </p>
-                </div>
-
-                <!-- 5 интерактивных свотчей цветов -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-7 reveal-on-scroll">
-                    <button type="button" onclick="selectDressSwatch('sage')" onmouseenter="selectDressSwatch('sage')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer ring-2 ring-goldBright" data-swatch="sage">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#2a6b5c] via-[#0e352e] to-[#061c18] border-2 border-goldMain shadow-lg"></div>
-                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Шалфейный и изумруд</div>
-                    </button>
-
-                    <button type="button" onclick="selectDressSwatch('gold')" onmouseenter="selectDressSwatch('gold')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="gold">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#fdf5d7] via-[#d9b34c] to-[#9c6f14] border-2 border-goldBright shadow-lg"></div>
-                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Тёплое золото</div>
-                    </button>
-
-                    <button type="button" onclick="selectDressSwatch('burgundy')" onmouseenter="selectDressSwatch('burgundy')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="burgundy">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#9e3b50] via-[#5c1927] to-[#2e0911] border-2 border-goldMain shadow-lg"></div>
-                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Пудрово-бордовый</div>
-                    </button>
-
-                    <button type="button" onclick="selectDressSwatch('black')" onmouseenter="selectDressSwatch('black')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="black">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#262d36] via-[#0d1117] to-[#030507] border-2 border-goldMain shadow-lg"></div>
-                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Классический чёрный</div>
-                    </button>
-
-                    <button type="button" onclick="selectDressSwatch('cream')" onmouseenter="selectDressSwatch('cream')" class="col-span-2 sm:col-span-1 swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="cream">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#fffdf7] via-[#f2e4c6] to-[#d6c299] border-2 border-goldMain shadow-lg"></div>
-                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Молочный</div>
-                    </button>
-                </div>
-
-                <!-- Интерактивная подсказка по выбранному оттенку -->
-                <div id="swatchHintBox" class="mb-10 p-4 rounded-2xl bg-inkDeep/85 border border-goldMain/40 text-center text-goldCream text-base sm:text-lg italic reveal-on-scroll">
-                    ✦ Шалфейный и изумрудный — глубокие оттенки летнего сада у пруда, идеально смотрятся в летящем шёлке, шифоне и костюмах.
-                </div>
-
-                <!-- Отдельные рекомендации для Женщин и Мужчин -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal-on-scroll">
-
-                    <!-- Для Женщин -->
-                    <div class="diary-bookmark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-goldMain/30 pb-3 mb-4">
-                                <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">Для прекрасных дам</h3>
-                                <span class="text-2xl">✨</span>
-                            </div>
-                            <ul class="space-y-3 text-goldCream/90 text-base sm:text-lg">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Летящие платья миди или макси из шёлка, атласа, шифона или струящегося крепа.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Оттенки: шалфейный, изумрудный, пудрово-бордовый, тёплое золото, чёрный и нежный молочный.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Изящные аксессуары: золотые серьги, заколки со звёздочками и удобные туфли для танцев на траве.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-goldMain/25 font-caveat text-xl text-goldBright">
-                            Совет: захватите лёгкий палантин для прогулок у пруда вечером
-                        </div>
-                    </div>
-
-                    <!-- Для Мужчин -->
-                    <div class="diary-bookmark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between border-b border-goldMain/30 pb-3 mb-4">
-                                <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">Для кавалеров</h3>
-                                <span class="text-2xl">🎩</span>
-                            </div>
-                            <ul class="space-y-3 text-goldCream/90 text-base sm:text-lg">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Классические костюмы или костюмы-тройки с жилетом в чёрном, графитовом, изумрудном или песочно-молочном тоне.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Сорочки молочного, белого или глубокого тёмного оттенка.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-goldBright mt-1">✦</span>
-                                    <span>Элегантные детали: галстук или бабочка в бордовом или золотом оттенке, запонки.</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-goldMain/25 font-caveat text-xl text-goldBright">
-                            Школьную форму оставляем в 11 классе — сегодня только парадный стиль!
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 6: МЕСТО ПРОВЕДЕНИЯ («СТАРАЯ ОРАНЖЕРЕЯ У ПРУДА»)
-        ====================================================================== -->
-        <section id="section-6" data-chapter="Страница VI · Оранжерея у пруда" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-5xl mx-auto reveal-on-scroll">
-
-                <div class="diary-bookmark-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-
-                    <!-- Художественная SVG-иллюстрация усадьбы с аркой, фонариками и звёздным небом -->
-                    <div class="lg:col-span-6 relative min-h-[290px] sm:min-h-[390px] bg-inkDeep flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-goldMain/40">
-                        <svg class="w-full h-full object-cover" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" fill="none">
-                            <defs>
-                                <radialGradient id="orangerySky" cx="50%" cy="22%" r="78%">
-                                    <stop offset="0%" stop-color="#184e43"/>
-                                    <stop offset="52%" stop-color="#0d2233"/>
-                                    <stop offset="100%" stop-color="#060f18"/>
-                                </radialGradient>
-                                <linearGradient id="archGold" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#fdf5d7"/>
-                                    <stop offset="50%" stop-color="#d9b34c"/>
-                                    <stop offset="100%" stop-color="#8c6311"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="600" height="460" fill="url(#orangerySky)"/>
-
-                            <!-- Звёздное небо и полумесяц -->
-                            <circle cx="470" cy="82" r="28" fill="rgba(253,245,215,0.85)"/>
-                            <circle cx="482" cy="74" r="24" fill="#0e2636"/>
-                            <circle cx="115" cy="65" r="2" fill="#fdf5d7"/>
-                            <circle cx="185" cy="45" r="1.6" fill="#f7de8b"/>
-                            <circle cx="275" cy="58" r="2.2" fill="#fdf5d7"/>
-                            <circle cx="365" cy="42" r="1.8" fill="#f7de8b"/>
-                            <circle cx="530" cy="135" r="2" fill="#fdf5d7"/>
-
-                            <!-- Деревья старинного парка -->
-                            <path d="M0 345 Q130 285 270 330 T600 315 V460 H0 Z" fill="#081d22"/>
-
-                            <!-- Стеклянная Старая оранжерея -->
-                            <g stroke="url(#archGold)" stroke-width="1.4" fill="rgba(14,53,46,0.65)">
-                                <!-- Купол оранжереи -->
-                                <path d="M165 215 C165 135 435 135 435 215 Z" fill="rgba(247,222,139,0.12)"/>
-                                <path d="M210 215 C210 155 390 155 390 215"/>
-                                <path d="M255 215 C255 170 345 170 345 215"/>
-                                <line x1="300" y1="155" x2="300" y2="122" stroke="#fdf5d7" stroke-width="2"/>
-                                <circle cx="300" cy="118" r="3.5" fill="#fdf5d7"/>
-
-                                <!-- Стены оранжереи с тёплым светом внутри -->
-                                <rect x="145" y="215" width="310" height="125" fill="rgba(217,179,76,0.16)"/>
-                                <line x1="205" y1="215" x2="205" y2="340"/>
-                                <line x1="265" y1="215" x2="265" y2="340"/>
-                                <line x1="335" y1="215" x2="335" y2="340"/>
-                                <line x1="395" y1="215" x2="395" y2="340"/>
-                            </g>
-
-                            <!-- Свадебная арка у пруда на переднем плане -->
-                            <path d="M255 365 V275 A45 45 0 0 1 345 275 V365" stroke="#fdf5d7" stroke-width="2.5" fill="none"/>
-                            <path d="M262 365 V278 A38 38 0 0 1 338 278 V365" stroke="#d9b34c" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
-
-                            <!-- Гирлянды тёплых фонариков -->
-                            <path d="M70 210 Q160 250 255 245" stroke="#d9b34c" stroke-width="1"/>
-                            <path d="M345 245 Q440 250 530 210" stroke="#d9b34c" stroke-width="1"/>
-                            <circle cx="120" cy="233" r="4" fill="#fdf5d7"/>
-                            <circle cx="165" cy="244" r="4.5" fill="#f7de8b"/>
-                            <circle cx="210" cy="247" r="4" fill="#fdf5d7"/>
-                            <circle cx="390" cy="247" r="4" fill="#fdf5d7"/>
-                            <circle cx="435" cy="244" r="4.5" fill="#f7de8b"/>
-                            <circle cx="480" cy="233" r="4" fill="#fdf5d7"/>
-
-                            <!-- Зеркальный пруд и отражение огней -->
-                            <rect x="0" y="365" width="600" height="95" fill="#05111b"/>
-                            <ellipse cx="300" cy="408" rx="185" ry="26" fill="rgba(24,78,67,0.45)" stroke="rgba(217,179,76,0.35)" stroke-width="1"/>
-                            <line x1="250" y1="402" x2="350" y2="402" stroke="rgba(253,245,215,0.4)" stroke-width="1.5"/>
-                            <line x1="270" y1="414" x2="330" y2="414" stroke="rgba(247,222,139,0.3)" stroke-width="1.2"/>
-                        </svg>
-
-                        <div class="absolute bottom-4 left-4 right-4 px-4 py-2 rounded-xl bg-inkDeep/85 backdrop-blur-md border border-goldMain/45 text-center">
-                            <span class="font-playfair text-xs sm:text-sm tracking-widest text-goldBright uppercase">
-                                Усадьба «Старая оранжерея у пруда»
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Описание локации, адрес и кнопки -->
-                    <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs uppercase tracking-[0.3em] text-goldMain font-sans">Глава V · Место проведения</span>
-                            <h2 class="font-playfair text-2xl sm:text-4xl font-bold gold-foil-text mt-2">
-                                Старая оранжерея у пруда
-                            </h2>
-                            <p class="mt-4 text-lg text-goldCream/90 leading-relaxed">
-                                Уютный стеклянный павильон XIX века, утопающий в зелени старинного парка на берегу тихого пруда. Вечером здесь зажигаются сотни тёплых огоньков, а в воде отражаются звёзды.
-                            </p>
-
-                            <div class="mt-6 space-y-3 text-base sm:text-lg text-goldCream/85 border-t border-b border-goldMain/30 py-4">
-                                <div class="flex items-start gap-3">
-                                    <span class="text-goldBright">📍</span>
-                                    <div>
-                                        <strong class="text-goldBright font-semibold">Точный адрес:</strong>
-                                        <span id="venueAddressText">Санкт-Петербург, Пушкинский район, Парковая аллея, 7</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="text-goldBright">🚌</span>
-                                    <div>
-                                        <strong class="text-goldBright font-semibold">Как добраться:</strong>
-                                        <span>От станции м. «Московская» в 14:45 отправится комфортный свадебный шаттл прямо ко входу в усадьбу.</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Кнопки построения маршрута и копирования адреса -->
-                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                            <a href="https://yandex.ru/maps/?text=Санкт-Петербург,+Пушкин,+Парковая+аллея,+7" target="_blank" rel="noopener noreferrer" class="magic-btn px-6 py-3.5 rounded-full text-goldBright font-playfair text-xs sm:text-sm tracking-widest uppercase font-bold text-center flex-1 flex items-center justify-center gap-2">
-                                <span>🧭</span>
-                                <span>Построить маршрут</span>
-                            </a>
-                            <button type="button" onclick="copyVenueAddress()" class="px-5 py-3.5 rounded-full border border-goldMain/60 hover:border-goldBright bg-inkDeep/85 text-goldCream hover:text-goldBright font-sans text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                <span>📋</span>
-                                <span id="copyBtnLabel">Скопировать адрес</span>
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 7: ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (ОТКРЫТКА-ЗАПИСКА -> СЧАСТЛИВЫЙ БИЛЕТ)
-        ====================================================================== -->
-        <section id="section-7" data-chapter="Страница VII · Записка RSVP" class="py-20 sm:py-28 px-4 sm:px-6 relative">
-            <div class="max-w-2xl mx-auto reveal-on-scroll">
-
-                <div class="text-center mb-10">
-                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава VI · Ответная записка</span>
-                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
-                        Подтверждение присутствия
-                    </h2>
-                    <p class="mt-3 text-lg text-goldCream/85 italic">
-                        Передайте нам вашу ответную записку до 25 июля 2027 года, чтобы мы приготовили для вас место за праздничным столом
-                    </p>
-                </div>
-
-                <!-- Карточка-открытка анкеты -->
-                <div id="rsvpCardContainer" class="diary-bookmark-card rounded-3xl p-7 sm:p-10 relative">
-
-                    <form id="rsvpForm" onsubmit="submitSchoolRsvp(event)" class="space-y-6">
-
-                        <!-- Имя и фамилия гостя -->
-                        <div>
-                            <label for="guestName" class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
-                                Ваше Имя и Фамилия *
-                            </label>
-                            <input type="text" id="guestName" required placeholder="Например: Екатерина Смирнова (одноклассница из 11 «Б»)" class="w-full px-4 py-3.5 rounded-xl bg-inkDeep/90 border border-goldMain/50 focus:border-goldBright focus:outline-none text-goldCream placeholder-goldCream/40 text-lg transition-colors">
-                        </div>
-
-                        <!-- Выбор ответа -->
-                        <div>
-                            <span class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2.5">
-                                Сможете ли вы разделить с нами этот день? *
-                            </span>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="attendance" value="yes" checked class="peer sr-only" onchange="toggleGuestCounter(true)">
-                                    <div class="p-4 rounded-xl border border-goldMain/45 bg-inkDeep/75 peer-checked:border-goldBright peer-checked:bg-sageEmerald/90 peer-checked:shadow-[0_0_18px_rgba(217,179,76,0.3)] transition-all text-center">
-                                        <div class="text-xl mb-1">✈</div>
-                                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">С радостью приду!</div>
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="attendance" value="no" class="peer sr-only" onchange="toggleGuestCounter(false)">
-                                    <div class="p-4 rounded-xl border border-goldMain/45 bg-inkDeep/75 peer-checked:border-goldBright peer-checked:bg-burgundyDark/80 peer-checked:shadow-[0_0_18px_rgba(217,179,76,0.3)] transition-all text-center">
-                                        <div class="text-xl mb-1">🌙</div>
-                                        <div class="font-playfair text-sm sm:text-base text-goldCream font-bold">К сожалению, не смогу</div>
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Количество сопровождающих (+ / -) -->
-                        <div id="guestCounterWrapper" class="transition-opacity duration-300">
-                            <label class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
-                                Количество гостей (включая вас)
-                            </label>
-                            <div class="flex items-center gap-4">
-                                <button type="button" onclick="adjustGuests(-1)" class="w-11 h-11 rounded-xl border border-goldMain/60 bg-inkDeep hover:border-goldBright text-goldBright text-xl font-bold flex items-center justify-center cursor-pointer transition-colors">−</button>
-                                <input type="number" id="guestCountInput" value="1" min="1" max="6" readonly class="w-20 text-center py-2.5 rounded-xl bg-inkDeep/90 border border-goldMain/50 font-playfair text-xl text-goldBright font-bold">
-                                <button type="button" onclick="adjustGuests(1)" class="w-11 h-11 rounded-xl border border-goldMain/60 bg-inkDeep hover:border-goldBright text-goldBright text-xl font-bold flex items-center justify-center cursor-pointer transition-colors">+</button>
-                                <span class="font-caveat text-xl text-goldCream/80">человек(а)</span>
-                            </div>
-                        </div>
-
-                        <!-- Пожелания и трек для школьной дискотеки -->
-                        <div>
-                            <label for="guestWishes" class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
-                                Пожелания молодожёнам или любимый трек для дискотеки 🎵
-                            </label>
-                            <textarea id="guestWishes" rows="3" placeholder="Напишите пару тёплых слов или песню, под которую мы точно выйдем танцевать..." class="w-full px-4 py-3 rounded-xl bg-inkDeep/90 border border-goldMain/50 focus:border-goldBright focus:outline-none text-goldCream placeholder-goldCream/40 text-lg transition-colors"></textarea>
-                        </div>
-
-                        <!-- Кнопка отправки -->
-                        <div class="pt-2 text-center">
-                            <button type="submit" class="magic-btn w-full sm:w-auto px-9 py-4 rounded-full text-goldBright font-playfair text-sm tracking-[0.18em] uppercase font-bold cursor-pointer inline-flex items-center justify-center gap-3">
-                                <span>Отправить записку</span>
-                                <span class="w-7 h-7 rounded-full wax-seal inline-flex items-center justify-center text-xs text-goldBright font-bold">М&А</span>
-                            </button>
-                        </div>
-                    </form>
-
-                    <!-- Персонализированный «Счастливый билет на свадьбу» после отправки -->
-                    <div id="luckyTicketView" class="hidden text-center py-3 space-y-5">
-                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full wax-seal font-playfair text-xl text-goldBright font-bold animate-bounce">
-                            М&А
-                        </div>
-                        <div class="text-xs uppercase tracking-[0.3em] text-goldMain font-sans">
-                            ✦ Счастливый билет на свадьбу № 140827 ✦
-                        </div>
-                        <h3 id="ticketTitle" class="font-playfair text-2xl sm:text-3xl gold-foil-text font-bold">
-                            Записка получена!
-                        </h3>
-                        <p id="ticketSubtitle" class="font-caveat text-2xl sm:text-3xl text-goldCream max-w-md mx-auto">
-                            Ждём вас на самом главном уроке счастья!
-                        </p>
-
-                        <!-- Сам билет с перфорацией -->
-                        <div class="max-w-md mx-auto rounded-2xl border-2 border-dashed border-goldMain/70 bg-inkDeep/90 p-5 text-left space-y-2 shadow-inner">
-                            <div class="flex justify-between items-center border-b border-goldMain/30 pb-2">
-                                <span class="font-playfair text-goldBright font-bold">МАКСИМ & АЛИНА</span>
-                                <span class="font-caveat text-lg text-goldBright">Класс: Семья ♥</span>
-                            </div>
-                            <div class="text-sm sm:text-base text-goldCream/90 pt-1 space-y-1">
-                                <div><strong class="text-goldBright">Гость:</strong> <span id="ticketGuestName">—</span></div>
-                                <div><strong class="text-goldBright">Дата и время:</strong> 14 августа 2027 · 15:30</div>
-                                <div><strong class="text-goldBright">Место:</strong> «Старая оранжерея у пруда»</div>
-                                <div id="ticketGuestsLine"><strong class="text-goldBright">Количество мест:</strong> 1</div>
-                                <div id="ticketSongLine" class="hidden"><strong class="text-goldBright">Записка / Трек:</strong> <span id="ticketSongText" class="italic"></span></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <button type="button" onclick="editRsvpAgain()" class="text-xs uppercase tracking-widest text-goldMain hover:text-goldBright underline cursor-pointer font-sans">
-                                Изменить ответ в записке
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ЭКРАН 8: ФИНАЛЬНЫЙ ЭКРАН (СОЕДИНЕНИЕ ЗАКЛАДОК И БУМАЖНЫХ САМОЛЁТИКОВ)
-        ====================================================================== -->
-        <section id="section-8" data-chapter="Страница VIII · Долго и счастливо" class="min-h-screen py-24 px-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
-
-            <div class="max-w-4xl mx-auto w-full relative z-10">
-
-                <span class="text-xs sm:text-sm uppercase tracking-[0.35em] text-goldMain font-sans">Последняя страница дневника</span>
-
-                <!-- Интерактивная сцена: две закладки и два бумажных самолётика соединяются у золотого сердца -->
-                <div id="finalUnionScene" class="relative h-[310px] sm:h-[360px] flex items-center justify-center my-8">
-
-                    <!-- Закладка Максима (слева) -->
-                    <div id="finalCardMaxim" class="w-[150px] sm:w-[190px] h-[235px] sm:h-[290px] rounded-2xl diary-bookmark-card p-3.5 flex flex-col justify-between transition-all duration-1000 ease-out -translate-x-20 sm:-translate-x-32 -rotate-12">
-                        <div class="flex justify-between text-xs font-caveat text-goldBright">
-                            <span>7 «Б»</span><span>✈</span>
-                        </div>
-                        <div class="my-auto text-center">
-                            <div class="text-3xl sm:text-4xl text-goldBright mb-1">✈</div>
-                            <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">МАКСИМ</div>
-                            <div class="font-caveat text-base sm:text-lg text-goldCream">С последней парты</div>
-                        </div>
-                        <div class="text-[11px] font-caveat text-goldBright">Всегда рядом</div>
-                    </div>
-
-                    <!-- Два бумажных самолётика, летящих навстречу друг другу к сердцу -->
-                    <div id="finalPlaneLeft" class="absolute z-20 -translate-x-28 sm:-translate-x-44 -translate-y-28 transition-all duration-1000 ease-out text-goldBright">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 rotate-12 drop-shadow-[0_0_10px_#f7de8b]" viewBox="0 0 64 64" fill="none">
-                            <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.3)" stroke="#fdf5d7" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div id="finalPlaneRight" class="absolute z-20 translate-x-28 sm:translate-x-44 -translate-y-28 transition-all duration-1000 ease-out text-goldBright">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 -scale-x-100 -rotate-12 drop-shadow-[0_0_10px_#f7de8b]" viewBox="0 0 64 64" fill="none">
-                            <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.3)" stroke="#fdf5d7" stroke-width="2"/>
-                        </svg>
-                    </div>
-
-                    <!-- Сияющее Золотое Сердце в центре -->
-                    <button type="button" onclick="triggerLoveFirework(event)" title="Нажмите, чтобы зажечь звёздный салют" class="absolute z-30 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-powderBurgundy via-inkTwilight to-nightBlack border-2 border-goldBright flex items-center justify-center shadow-[0_0_40px_rgba(247,222,139,0.85)] heart-pulse cursor-pointer group">
-                        <svg class="w-11 h-11 sm:w-13 sm:h-13 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="url(#finalHeartGrad)">
-                            <defs>
-                                <linearGradient id="finalHeartGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#fdf5d7"/>
-                                    <stop offset="50%" stop-color="#f7de8b"/>
-                                    <stop offset="100%" stop-color="#b0821c"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                        </svg>
-                    </button>
-
-                    <!-- Закладка Алины (справа) -->
-                    <div id="finalCardAlina" class="w-[150px] sm:w-[190px] h-[235px] sm:h-[290px] rounded-2xl diary-bookmark-card p-3.5 flex flex-col justify-between transition-all duration-1000 ease-out translate-x-20 sm:translate-x-32 rotate-12">
-                        <div class="flex justify-between text-xs font-caveat text-goldBright">
-                            <span>★</span><span>7 «Б»</span>
-                        </div>
-                        <div class="my-auto text-center">
-                            <div class="text-3xl sm:text-4xl text-goldBright mb-1">★</div>
-                            <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">АЛИНА</div>
-                            <div class="font-caveat text-base sm:text-lg text-goldCream">Отличница у окна</div>
-                        </div>
-                        <div class="text-[11px] font-caveat text-goldBright">И на всю жизнь</div>
-                    </div>
-
-                </div>
-
-                <!-- Надпись золотым тиснением -->
-                <h2 class="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold gold-foil-text leading-tight mt-2">
-                    И жили они долго и счастливо...
-                </h2>
-
-                <p class="mt-4 font-caveat text-3xl sm:text-4xl text-goldBright">
-                    С любовью, Максим и Алина · 14 августа 2027
-                </p>
-
-                <div class="mt-8">
-                    <button type="button" onclick="triggerLoveFirework(event)" class="px-6 py-2.5 rounded-full border border-goldMain/55 hover:border-goldBright text-xs uppercase tracking-[0.22em] text-goldBright bg-inkDeep/75 backdrop-blur-md transition-all cursor-pointer font-sans">
-                        ✦ Запустить бумажный самолётик счастья ✦
-                    </button>
-                </div>
-
-                <footer class="mt-16 pt-6 border-t border-goldMain/20 text-xs text-goldCream/50 tracking-widest uppercase font-sans">
-                    Школьный дневник судьбы · Максим & Алина · 2027
-                </footer>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- =========================================================================
-         JAVASCRIPT: ЖИВОЙ ФОН С САМОЛЁТИКАМИ, МУЗЫКАЛЬНАЯ ШКАТУЛКА, ТАЙМЕР И RSVP
-    ========================================================================== -->
-    <script>
-        /* ---------------------------------------------------------------------
-           1. ЖИВОЙ ДВИЖУЩИЙСЯ СВАДЕБНЫЙ ФОН (HTML5 CANVAS)
-           Сумеречный чернильно-синий и изумрудный фон с тёплым золотом горизонта,
-           мерцающими звёздами, парящими бумажными самолётиками, пылинками мела/золота
-           и интерактивным следом звёздочек за курсором
-        ---------------------------------------------------------------------- */
-        const canvas = document.getElementById('schoolMagicCanvas');
-        const ctx = canvas.getContext('2d');
-
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        const stars = [];
-        const dustParticles = [];
-        const floatingPlanes = [];
-        const cursorTrail = [];
-
-        // Мерцающие звёзды
-        for (let i = 0; i < 115; i++) {
-            stars.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 1.6 + 0.4,
-                phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 0.016 + 0.005
-            });
-        }
-
-        // Светящиеся пылинки школьного мела и золотой пыльцы
-        for (let i = 0; i < 65; i++) {
-            dustParticles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2.2 + 0.8,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: -(Math.random() * 0.45 + 0.15),
-                alpha: Math.random() * 0.65 + 0.2,
-                isChalk: Math.random() > 0.65
-            });
-        }
-
-        // Медленно парящие фоновые бумажные самолётики
-        for (let i = 0; i < 7; i++) {
-            floatingPlanes.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                size: Math.random() * 10 + 12,
-                vx: Math.random() * 0.55 + 0.25,
-                vy: -(Math.random() * 0.2 + 0.05),
-                waveOffset: Math.random() * Math.PI * 2,
-                alpha: Math.random() * 0.25 + 0.12
-            });
-        }
-
-        // Вспышка звёздочек и самолётиков в точке (x, y)
-        function spawnStarBurst(x, y, count = 24) {
-            for (let i = 0; i < count; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 3.8 + 0.9;
-                cursorTrail.push({
-                    x: x,
-                    y: y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 0.4,
-                    size: Math.random() * 3 + 1.4,
-                    life: 1,
-                    decay: Math.random() * 0.02 + 0.014,
-                    isStar: Math.random() > 0.55
-                });
-            }
-        }
-
-        // Интерактивный след из звёздочек за курсором и при касании экрана
-        let lastMoveTime = 0;
-        window.addEventListener('mousemove', (e) => {
-            const now = Date.now();
-            if (now - lastMoveTime > 26) {
-                spawnStarBurst(e.clientX, e.clientY, 2);
-                lastMoveTime = now;
-            }
-        });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches && e.touches[0]) {
-                const now = Date.now();
-                if (now - lastMoveTime > 38) {
-                    spawnStarBurst(e.touches[0].clientX, e.touches[0].clientY, 2);
-                    lastMoveTime = now;
-                }
-            }
-        }, { passive: true });
-
-        // Отрисовка миниатюрного бумажного самолётика на Canvas
-        function drawMiniPaperPlane(x, y, size, angle, alpha) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-            ctx.globalAlpha = alpha;
-            ctx.strokeStyle = '#f7de8b';
-            ctx.fillStyle = 'rgba(253, 245, 215, 0.16)';
-            ctx.lineWidth = 1.2;
-
-            ctx.beginPath();
-            ctx.moveTo(-size, 0);
-            ctx.lineTo(size, -size * 0.45);
-            ctx.lineTo(size * 0.35, size * 0.55);
-            ctx.lineTo(-size * 0.1, size * 0.15);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(-size * 0.1, size * 0.15);
-            ctx.lineTo(size, -size * 0.45);
-            ctx.stroke();
-
-            ctx.restore();
-        }
-
-        let tick = 0;
-
-        function renderBackground() {
-            tick += 0.015;
-            ctx.clearRect(0, 0, width, height);
-
-            // 1. Сумеречный переход: чернильно-синий и изумрудный наверху -> тёплое золото заката у горизонта
-            const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-            skyGrad.addColorStop(0, '#06101c');
-            skyGrad.addColorStop(0.45, '#0b2232');
-            skyGrad.addColorStop(0.78, '#0f3632');
-            skyGrad.addColorStop(1, '#262319');
-            ctx.fillStyle = skyGrad;
-            ctx.fillRect(0, 0, width, height);
-
-            // Мягкое тёплое золотое сияние заката у нижней кромки
-            const sunsetGlow = ctx.createRadialGradient(
-                width * 0.5 + Math.sin(tick * 0.25) * 80,
-                height * 0.98,
-                20,
-                width * 0.5,
-                height * 0.98,
-                width * 0.65
-            );
-            sunsetGlow.addColorStop(0, 'rgba(217, 179, 76, 0.20)');
-            sunsetGlow.addColorStop(0.5, 'rgba(176, 130, 28, 0.07)');
-            sunsetGlow.addColorStop(1, 'rgba(7, 18, 30, 0)');
-            ctx.fillStyle = sunsetGlow;
-            ctx.fillRect(0, 0, width, height);
-
-            // 2. Мерцающие звёзды
-            for (let s of stars) {
-                s.phase += s.speed;
-                const a = 0.25 + (Math.sin(s.phase) + 1) * 0.37;
-                ctx.fillStyle = `rgba(253, 245, 215, ${a})`;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // 3. Медленно парящие бумажные самолётики
-            for (let p of floatingPlanes) {
-                p.x += p.vx;
-                p.y += p.vy + Math.sin(tick + p.waveOffset) * 0.25;
-                const tiltAngle = Math.cos(tick + p.waveOffset) * 0.14 - 0.12;
-
-                if (p.x > width + 40) {
-                    p.x = -40;
-                    p.y = Math.random() * height;
-                }
-                if (p.y < -40) {
-                    p.y = height + 40;
-                }
-                drawMiniPaperPlane(p.x, p.y, p.size, tiltAngle, p.alpha);
-            }
-
-            // 4. Светящиеся пылинки мела и золотой пыльцы
-            for (let d of dustParticles) {
-                d.y += d.vy;
-                d.x += d.vx + Math.sin(tick * 1.4 + d.y * 0.015) * 0.3;
-
-                if (d.y < -10) {
-                    d.y = height + 10;
-                    d.x = Math.random() * width;
-                }
-                if (d.x < -10) d.x = width + 10;
-                if (d.x > width + 10) d.x = -10;
-
-                const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 2.5);
-                if (d.isChalk) {
-                    g.addColorStop(0, `rgba(245, 248, 255, ${d.alpha * 0.85})`);
-                    g.addColorStop(1, 'rgba(245, 248, 255, 0)');
-                } else {
-                    g.addColorStop(0, `rgba(253, 245, 215, ${d.alpha})`);
-                    g.addColorStop(0.5, `rgba(217, 179, 76, ${d.alpha * 0.45})`);
-                    g.addColorStop(1, 'rgba(217, 179, 76, 0)');
-                }
-                ctx.fillStyle = g;
-                ctx.beginPath();
-                ctx.arc(d.x, d.y, d.r * 2.5, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // 5. Интерактивный след из звёздочек за курсором
-            for (let i = cursorTrail.length - 1; i >= 0; i--) {
-                const sp = cursorTrail[i];
-                sp.x += sp.vx;
-                sp.y += sp.vy;
-                sp.vy += 0.025;
-                sp.life -= sp.decay;
-
-                if (sp.life <= 0) {
-                    cursorTrail.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = sp.life;
-                if (sp.isStar) {
-                    ctx.fillStyle = '#fdf5d7';
-                    ctx.font = `${sp.size * 4}px serif`;
-                    ctx.fillText('✦', sp.x, sp.y);
-                } else {
-                    ctx.fillStyle = '#f7de8b';
-                    ctx.beginPath();
-                    ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            requestAnimationFrame(renderBackground);
-        }
-
-        /* ---------------------------------------------------------------------
-           2. МУЗЫКАЛЬНАЯ ШКАТУЛКА / НЕЖНОЕ ФОРТЕПИАНО (WEB AUDIO API)
-        ---------------------------------------------------------------------- */
-        let audioCtx = null;
-        let isBoxPlaying = false;
-        let boxTimer = null;
-
-        function ensureAudio() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioCtx();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        // Одиночная нота музыкальной шкатулки
-        function playMusicNote(freq = 587.33) {
-            try {
-                ensureAudio();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.075, audioCtx.currentTime + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 1.65);
-            } catch (e) {}
-        }
-
-        // Переключение фоновой колыбельной-вальса музыкальной шкатулки
-        function toggleMusicBox(forceStart = false) {
-            ensureAudio();
-            const iconOff = document.getElementById('soundIconOff');
-            const iconOn = document.getElementById('soundIconOn');
-
-            if (!isBoxPlaying || forceStart) {
-                if (isBoxPlaying) return;
-                isBoxPlaying = true;
-                iconOff.classList.add('hidden');
-                iconOn.classList.remove('hidden');
-
-                // Нежная мелодия в стиле школьного вальса и музыкальной шкатулки
-                const melody = [
-                    523.25, 659.25, 783.99, 659.25,
-                    587.33, 698.46, 880.00, 698.46,
-                    493.88, 587.33, 783.99, 587.33,
-                    523.25, 659.25, 1046.50, 783.99
-                ];
-                let idx = 0;
-
-                const stepNote = () => {
-                    if (!isBoxPlaying) return;
-                    playMusicNote(melody[idx % melody.length]);
-                    idx++;
-                };
-
-                stepNote();
-                boxTimer = setInterval(stepNote, 780);
-            } else {
-                isBoxPlaying = false;
-                iconOn.classList.add('hidden');
-                iconOff.classList.remove('hidden');
-                clearInterval(boxTimer);
-            }
-        }
-
-        /* ---------------------------------------------------------------------
-           3. ИНТЕРАКТИВНЫЕ ДЕЙСТВИЯ, 3D-НАКЛОН КАРТОЧЕК И ОТКРЫТИЕ ДНЕВНИКА
-        ---------------------------------------------------------------------- */
-        function openSchoolDiary(event) {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-
-            // Взрыв звёздочек и запуск мелодии шкатулки
-            spawnStarBurst(cx, cy, 45);
-            playMusicNote(523.25);
-            setTimeout(() => playMusicNote(659.25), 130);
-            setTimeout(() => playMusicNote(783.99), 260);
-            setTimeout(() => playMusicNote(1046.50), 390);
-
-            const target = document.getElementById('section-2');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function sparkleBookmark(event) {
-            spawnStarBurst(event.clientX, event.clientY, 24);
-            playMusicNote(698.46);
-        }
-
-        // 3D-эффект наклона карточек при наведении
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-
-                const rotateX = ((y - centerY) / centerY) * -7;
-                const rotateY = ((x - centerX) / centerX) * 7;
-
-                card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
-                card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-            });
-        });
-
-        /* ---------------------------------------------------------------------
-           4. ЖИВОЙ ОБРАТНЫЙ ОТСЧЁТ ДО 14 АВГУСТА 2027 (15:30)
-        ---------------------------------------------------------------------- */
-        const targetWeddingDate = new Date('2027-08-14T15:30:00').getTime();
-
-        function updateWeddingTimer() {
-            const now = Date.now();
-            const diff = Math.max(0, targetWeddingDate - now);
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / 1000 / 60) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-        }
-        setInterval(updateWeddingTimer, 1000);
-        updateWeddingTimer();
-
-        /* ---------------------------------------------------------------------
-           5. ДРЕСС-КОД: ИНТЕРАКТИВНЫЕ СВОТЧИ ЦВЕТОВ
-        ---------------------------------------------------------------------- */
-        const dressHints = {
-            sage: '✦ Шалфейный и изумрудный — глубокие оттенки летнего сада у пруда, идеально смотрятся в летящем шёлке, шифоне и костюмах.',
-            gold: '✦ Тёплое золото — сияние августовского заката и звёздной пыли: прекрасно подойдёт для вечерних платьев, украшений и галстуков.',
-            burgundy: '✦ Пудрово-бордовый — благородный оттенок спелых ягод и бархата, добавляющий образу романтичной глубины.',
-            black: '✦ Классический чёрный — вечная элегантность сумеречного неба: безупречен для мужских костюмов и лаконичных вечерних платьев.',
-            cream: '✦ Молочный — нежный оттенок страниц старого дневника и летнего рассвета: отлично подходит для сорочек, жилетов и платьев подружек.'
-        };
-
-        function selectDressSwatch(key) {
-            document.querySelectorAll('.swatch-btn').forEach(btn => {
-                btn.classList.remove('ring-2', 'ring-goldBright');
-                if (btn.dataset.swatch === key) {
-                    btn.classList.add('ring-2', 'ring-goldBright');
-                }
-            });
-            const hintBox = document.getElementById('swatchHintBox');
-            if (hintBox && dressHints[key]) {
-                hintBox.textContent = dressHints[key];
-            }
-        }
-
-        /* ---------------------------------------------------------------------
-           6. КОПИРОВАНИЕ АДРЕСА ПЛОЩАДКИ (БЕЗ ALERT)
-        ---------------------------------------------------------------------- */
-        function copyVenueAddress() {
-            const addr = document.getElementById('venueAddressText').textContent;
-            const helper = document.createElement('textarea');
-            helper.value = addr;
-            document.body.appendChild(helper);
-            helper.select();
-            document.execCommand('copy');
-            document.body.removeChild(helper);
-
-            const label = document.getElementById('copyBtnLabel');
-            const prev = label.textContent;
-            label.textContent = 'Адрес скопирован ✦';
-            playMusicNote(783.99);
 
+        <div class="form-group" id="companionsGroup">
+          <label class="form-label">Количество сопровождающих (кроме вас)</label>
+          <div class="guest-counter">
+            <button type="button" class="counter-btn" id="decGuest">−</button>
+            <span class="counter-val" id="guestCount">0</span>
+            <button type="button" class="counter-btn" id="incGuest">+</button>
+            <span style="color:var(--text-muted); font-size:1.05rem;" id="guestCountLabel">Я буду один / одна</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestWishes">Пожелания или комментарии</label>
+          <textarea class="form-textarea" id="guestWishes" rows="3" placeholder="Предпочтения по напиткам, аллергии или тёплые слова для молодожёнов..."></textarea>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+          <button type="submit" class="magic-btn" style="opacity:1; animation:none;">
+            <span>✦ Скрепить печатью ✦</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="rsvp-success" id="rsvpSuccess">
+        <div class="wax-seal">А&amp;В</div>
+        <h3 class="display-font gold-foil" style="font-size:1.75rem; margin-bottom:12px;">Ваша карта принята!</h3>
+        <p id="rsvpSuccessText" style="font-size:1.2rem; line-height:1.65; color:var(--text-light); margin-bottom:22px;"></p>
+        <button type="button" class="btn-outline-gold" id="editRsvpBtn">Изменить ответ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. ФИНАЛЬНЫЙ ЭКРАН
+  ========================================================= -->
+  <footer class="finale reveal" id="finale">
+    <div class="finale-union-stage">
+      <div class="finale-halo"></div>
+
+      <!-- Левая карта (Король) -->
+      <div class="finale-card finale-card-left">
+        <div class="card-inner-art">
+          <span class="card-numeral">IV • REX</span>
+          <svg width="85" height="125" viewBox="0 0 120 180" fill="none">
+            <path d="M36 42L42 24L52 34L60 18L68 34L78 24L84 42H36Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+            <circle cx="60" cy="62" r="14" stroke="#f7e08b" stroke-width="1.8"/>
+            <path d="M32 138C32 104 44 86 60 86C76 86 88 104 88 138" stroke="#f7e08b" stroke-width="1.8" fill="rgba(212,175,55,0.15)"/>
+          </svg>
+          <span class="card-label-bottom">Александр</span>
+        </div>
+      </div>
+
+      <!-- Правая карта (Королева) -->
+      <div class="finale-card finale-card-right">
+        <div class="card-inner-art">
+          <span class="card-numeral">III • REGINA</span>
+          <svg width="85" height="125" viewBox="0 0 120 180" fill="none">
+            <path d="M38 46L46 31L54 40L60 26L66 40L74 31L82 46H38Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+            <circle cx="60" cy="64" r="13.5" stroke="#f7e08b" stroke-width="1.8"/>
+            <path d="M30 138C33 104 45 86 60 86C75 86 87 104 90 138" stroke="#f7e08b" stroke-width="1.8" fill="rgba(212,175,55,0.15)"/>
+          </svg>
+          <span class="card-label-bottom">Василиса</span>
+        </div>
+      </div>
+
+      <!-- Золотое сердце в центре соединения -->
+      <div class="golden-heart-emblem">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id="heartGold" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff5c0"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#9e7418"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 28.5C16 28.5 3.5 20.2 3.5 11.4C3.5 7.2 6.8 4 10.8 4C13.2 4 15.1 5.2 16 6.8C16.9 5.2 18.8 4 21.2 4C25.2 4 28.5 7.2 28.5 11.4C28.5 20.2 16 28.5 16 28.5Z" fill="url(#heartGold)"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="finale-quote gold-foil">И жили они долго и счастливо</h2>
+    <p class="finale-sub">
+      С любовью и трепетом ждём вас, чтобы разделить этот волшебный вечер.<br>
+      Александр и Василиса • 21.08.2027
+    </p>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* =========================================================
+     1. MOVING MAGICAL CANVAS BACKGROUND (STARS, GOLD DUST, RUNES, CURSOR SPARKS)
+  ========================================================= */
+  const canvas = document.getElementById('magic-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  function resizeCanvas() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const stars = [];
+  const goldDust = [];
+  const floatingRunes = [];
+  const pointerSparks = [];
+  const runeSymbols = ['✦', '✧', '☽', '☾', '✵', '❖', '♡'];
+
+  for (let i = 0; i < 110; i++) {
+    stars.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
+      vx: (Math.random() - 0.5) * 0.08,
+      vy: (Math.random() - 0.5) * 0.08
+    });
+  }
+
+  for (let i = 0; i < 65; i++) {
+    goldDust.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.4 + 0.8,
+      vy: -(0.18 + Math.random() * 0.45),
+      vx: (Math.random() - 0.5) * 0.3,
+      alpha: 0.25 + Math.random() * 0.65,
+      wobble: Math.random() * Math.PI * 2
+    });
+  }
+
+  for (let i = 0; i < 14; i++) {
+    floatingRunes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      symbol: runeSymbols[i % runeSymbols.length],
+      size: 12 + Math.random() * 14,
+      vy: -(0.12 + Math.random() * 0.22),
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.008,
+      alpha: 0.12 + Math.random() * 0.22
+    });
+  }
+
+  function spawnSparks(x, y, count = 4) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 0.4 + Math.random() * 1.8;
+      pointerSparks.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - 0.4,
+        life: 1,
+        decay: 0.02 + Math.random() * 0.02,
+        size: 1.5 + Math.random() * 2.5
+      });
+    }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    if (Math.random() < 0.45) spawnSparks(e.clientX, e.clientY, 2);
+  });
+  window.addEventListener('click', (e) => {
+    spawnSparks(e.clientX, e.clientY, 16);
+  });
+
+  let tick = 0;
+  function animateCanvas() {
+    tick += 0.01;
+    ctx.clearRect(0, 0, width, height);
+
+    // Subtle drifting aurora / emerald nebula waves
+    const grad1 = ctx.createRadialGradient(
+      width * (0.3 + Math.sin(tick * 0.4) * 0.12),
+      height * (0.35 + Math.cos(tick * 0.3) * 0.1),
+      20,
+      width * 0.3,
+      height * 0.35,
+      width * 0.55
+    );
+    grad1.addColorStop(0, 'rgba(22, 92, 68, 0.22)');
+    grad1.addColorStop(1, 'rgba(4, 21, 16, 0)');
+    ctx.fillStyle = grad1;
+    ctx.fillRect(0, 0, width, height);
+
+    const grad2 = ctx.createRadialGradient(
+      width * (0.75 + Math.cos(tick * 0.35) * 0.1),
+      height * (0.65 + Math.sin(tick * 0.45) * 0.1),
+      20,
+      width * 0.75,
+      height * 0.65,
+      width * 0.45
+    );
+    grad2.addColorStop(0, 'rgba(212, 175, 55, 0.08)');
+    grad2.addColorStop(1, 'rgba(4, 21, 16, 0)');
+    ctx.fillStyle = grad2;
+    ctx.fillRect(0, 0, width, height);
+
+    // Glowing Crescent Moon in upper sky
+    const moonX = width * 0.84 + Math.sin(tick * 0.25) * 14;
+    const moonY = height * 0.15 + Math.cos(tick * 0.2) * 10;
+    ctx.save();
+    ctx.shadowColor = 'rgba(247, 224, 139, 0.45)';
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = 'rgba(249, 232, 162, 0.35)';
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(moonX + 10, moonY - 6, 23, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Twinkling Stars
+    for (const s of stars) {
+      s.phase += s.speed;
+      s.x += s.vx;
+      s.y += s.vy;
+      if (s.x < 0) s.x = width;
+      if (s.x > width) s.x = 0;
+      if (s.y < 0) s.y = height;
+      if (s.y > height) s.y = 0;
+
+      const alpha = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.75;
+      ctx.fillStyle = `rgba(255, 244, 200, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Rising Gold Dust
+    for (const p of goldDust) {
+      p.wobble += 0.025;
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(p.wobble) * 0.25;
+      if (p.y < -10) {
+        p.y = height + 10;
+        p.x = Math.random() * width;
+      }
+      ctx.save();
+      ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = `rgba(247, 224, 139, ${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Floating Mystical Symbols
+    for (const r of floatingRunes) {
+      r.y += r.vy;
+      r.rot += r.vRot;
+      if (r.y < -30) {
+        r.y = height + 30;
+        r.x = Math.random() * width;
+      }
+      ctx.save();
+      ctx.translate(r.x, r.y);
+      ctx.rotate(r.rot);
+      ctx.font = `${r.size}px serif`;
+      ctx.fillStyle = `rgba(212, 175, 55, ${r.alpha})`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(r.symbol, 0, 0);
+      ctx.restore();
+    }
+
+    // Interactive Cursor Sparks
+    for (let i = pointerSparks.length - 1; i >= 0; i--) {
+      const sp = pointerSparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= sp.decay;
+      if (sp.life <= 0) {
+        pointerSparks.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 240, 175, ${sp.life})`;
+      ctx.shadowColor = '#d4af37';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    requestAnimationFrame(animateCanvas);
+  }
+  animateCanvas();
+
+  /* =========================================================
+     2. AMBIENT CELESTIAL HARP CHIME (WEB AUDIO API)
+  ========================================================= */
+  let audioCtx = null;
+  let soundEnabled = false;
+  let chimeInterval = null;
+
+  function playHarpArpeggio() {
+    if (!soundEnabled) return;
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    // Magical Lydian / Major9 harp notes (D4, F#4, A4, C#5, E5, A5)
+    const notes = [293.66, 369.99, 440.0, 554.37, 659.25, 880.0];
+    notes.forEach((freq, idx) => {
+      const now = audioCtx.currentTime + idx * 0.16;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    });
+  }
+
+  const soundToggle = document.getElementById('soundToggle');
+  const soundIconOff = document.getElementById('soundIconOff');
+  const soundIconOn = document.getElementById('soundIconOn');
+
+  soundToggle.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+    soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+    if (soundEnabled) {
+      playHarpArpeggio();
+      showToast('✦ Волшебная мелодия включена');
+      chimeInterval = setInterval(playHarpArpeggio, 9000);
+    } else {
+      clearInterval(chimeInterval);
+      showToast('Звук выключен');
+    }
+  });
+
+  document.getElementById('openInviteBtn').addEventListener('click', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+    if (soundEnabled) playHarpArpeggio();
+  });
+
+  /* =========================================================
+     3. INTERACTIVE 3D TAROT CARDS (FLIP + FOIL GLARE)
+  ========================================================= */
+  document.querySelectorAll('.tarot-flip-wrapper').forEach((card) => {
+    const glare = card.querySelector('.tarot-glare');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      if (glare) {
+        glare.style.setProperty('--mx', `${x}%`);
+        glare.style.setProperty('--my', `${y}%`);
+      }
+    });
+
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+      if (soundEnabled) playHarpArpeggio();
+    });
+  });
+
+  /* =========================================================
+     4. LIVE WEDDING COUNTDOWN (21 AUGUST 2027, 16:00)
+  ========================================================= */
+  const weddingDate = new Date('2027-08-21T16:00:00').getTime();
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, weddingDate - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* =========================================================
+     5. SCROLL REVEAL & FINALE CARD UNION ANIMATION
+  ========================================================= */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'finale') {
             setTimeout(() => {
-                label.textContent = prev;
-            }, 2500);
+              entry.target.classList.add('united');
+            }, 350);
+          }
         }
+      });
+    },
+    { threshold: 0.22 }
+  );
 
-        /* ---------------------------------------------------------------------
-           7. ОТКРЫТКА-ЗАПИСКА RSVP -> «СЧАСТЛИВЫЙ БИЛЕТ НА СВАДЬБУ»
-        ---------------------------------------------------------------------- */
-        function adjustGuests(delta) {
-            const input = document.getElementById('guestCountInput');
-            let num = parseInt(input.value, 10) + delta;
-            if (num < 1) num = 1;
-            if (num > 6) num = 6;
-            input.value = num;
-        }
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-        function toggleGuestCounter(attending) {
-            const wrap = document.getElementById('guestCounterWrapper');
-            wrap.style.opacity = attending ? '1' : '0.35';
-            wrap.style.pointerEvents = attending ? 'auto' : 'none';
-        }
+  /* =========================================================
+     6. DRESS CODE SWATCHES & COPY ADDRESS TOAST
+  ========================================================= */
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+  }
 
-        function submitSchoolRsvp(event) {
-            event.preventDefault();
-            const name = document.getElementById('guestName').value.trim();
-            const attendance = document.querySelector('input[name="attendance"]:checked').value;
-            const count = document.getElementById('guestCountInput').value;
-            const wishes = document.getElementById('guestWishes').value.trim();
+  document.querySelectorAll('.swatch-item').forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      showToast('✦ ' + swatch.dataset.colorNote);
+    });
+  });
 
-            const boxRect = document.getElementById('rsvpCardContainer').getBoundingClientRect();
-            spawnStarBurst(boxRect.left + boxRect.width / 2, boxRect.top + boxRect.height / 2, 55);
-            playMusicNote(523.25);
-            setTimeout(() => playMusicNote(659.25), 140);
-            setTimeout(() => playMusicNote(783.99), 280);
+  document.getElementById('copyAddressBtn').addEventListener('click', () => {
+    const addr = 'Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»';
+    navigator.clipboard?.writeText(addr);
+    showToast('✦ Адрес усадьбы скопирован в буфер обмена');
+  });
 
-            document.getElementById('rsvpForm').classList.add('hidden');
-            const ticket = document.getElementById('luckyTicketView');
-            ticket.classList.remove('hidden');
+  /* =========================================================
+     7. INTERACTIVE RSVP FORM
+  ========================================================= */
+  let companions = 0;
+  const guestCountEl = document.getElementById('guestCount');
+  const guestCountLabel = document.getElementById('guestCountLabel');
+  const companionsGroup = document.getElementById('companionsGroup');
 
-            document.getElementById('ticketGuestName').textContent = name;
+  function renderCompanions() {
+    guestCountEl.textContent = companions;
+    if (companions === 0) guestCountLabel.textContent = 'Я буду один / одна';
+    else if (companions === 1) guestCountLabel.textContent = '+ 1 сопровождающий';
+    else guestCountLabel.textContent = `+ ${companions} сопровождающих`;
+  }
 
-            if (attendance === 'yes') {
-                document.getElementById('ticketTitle').textContent = `Ура, ${name}! Вы в списке класса!`;
-                document.getElementById('ticketSubtitle').textContent =
-                    'Ваш счастливый билет выписан — до встречи у старой оранжереи!';
-                document.getElementById('ticketGuestsLine').innerHTML =
-                    `<strong class="text-goldBright">Количество мест:</strong> ${count}`;
-            } else {
-                document.getElementById('ticketTitle').textContent = `Спасибо за весточку, ${name}!`;
-                document.getElementById('ticketSubtitle').textContent =
-                    'Нам будет очень вас не хватать, но мы обязательно созвонимся и поделимся воспоминаниями!';
-                document.getElementById('ticketGuestsLine').innerHTML =
-                    `<strong class="text-goldBright">Статус:</strong> Мысленно с молодожёнами`;
-            }
+  document.getElementById('decGuest').addEventListener('click', () => {
+    if (companions > 0) {
+      companions--;
+      renderCompanions();
+    }
+  });
+  document.getElementById('incGuest').addEventListener('click', () => {
+    if (companions < 6) {
+      companions++;
+      renderCompanions();
+    }
+  });
 
-            if (wishes) {
-                document.getElementById('ticketSongLine').classList.remove('hidden');
-                document.getElementById('ticketSongText').textContent = `«${wishes}»`;
-            } else {
-                document.getElementById('ticketSongLine').classList.add('hidden');
-            }
-        }
+  document.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      companionsGroup.style.display = e.target.value === 'yes' ? 'block' : 'none';
+    });
+  });
 
-        function editRsvpAgain() {
-            document.getElementById('luckyTicketView').classList.add('hidden');
-            document.getElementById('rsvpForm').classList.remove('hidden');
-        }
+  const rsvpForm = document.getElementById('rsvpForm');
+  const rsvpSuccess = document.getElementById('rsvpSuccess');
+  const rsvpSuccessText = document.getElementById('rsvpSuccessText');
 
-        /* ---------------------------------------------------------------------
-           8. ФИНАЛЬНЫЙ САЛЮТ ЛЮБВИ И СОЕДИНЕНИЕ ЗАКЛАДОК
-        ---------------------------------------------------------------------- */
-        function triggerLoveFirework(event) {
-            const x = event ? event.clientX : width / 2;
-            const y = event ? event.clientY : height / 2;
-            spawnStarBurst(x, y, 60);
-            playMusicNote(659.25);
-            setTimeout(() => playMusicNote(880.00), 130);
-            setTimeout(() => playMusicNote(1046.50), 260);
-        }
+  rsvpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('guestName').value.trim();
+    const attending = document.querySelector('input[name="attendance"]:checked').value === 'yes';
 
-        /* ---------------------------------------------------------------------
-           9. ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ И НАВИГАЦИЯ ПО ГЛАВАМ
-        ---------------------------------------------------------------------- */
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, { threshold: 0.14 });
+    rsvpForm.style.display = 'none';
+    rsvpSuccess.style.display = 'block';
 
-        document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    if (attending) {
+      const total = 1 + companions;
+      rsvpSuccessText.innerHTML = `Благодарим вас, <strong>${name}</strong>! Звёзды уже вписали ваше имя в хроники праздника (число гостей: <strong>${total}</strong>). До встречи 21 августа 2027 года в «Изумрудном замке»!`;
+    } else {
+      rsvpSuccessText.innerHTML = `Благодарим за отклик, <strong>${name}</strong>! Нам будет очень не хватать вас в этот вечер, но мы обязательно почувствуем тепло ваших пожеланий.`;
+    }
+    if (soundEnabled) playHarpArpeggio();
+  });
 
-        const sections = document.querySelectorAll('section[data-chapter]');
-        const chapterTitle = document.getElementById('chapterTitle');
-        const navDots = document.querySelectorAll('.nav-dot');
-
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const name = entry.target.getAttribute('data-chapter');
-                    if (chapterTitle && name) {
-                        chapterTitle.textContent = name;
-                    }
-
-                    const activeIdx = Array.from(sections).indexOf(entry.target);
-                    navDots.forEach((dot, i) => {
-                        const circle = dot.querySelector('span:last-child');
-                        if (i === activeIdx) {
-                            circle.classList.add('bg-goldMain', 'shadow-[0_0_8px_#f7de8b]');
-                            circle.classList.remove('bg-inkDeep');
-                        } else {
-                            circle.classList.remove('bg-goldMain', 'shadow-[0_0_8px_#f7de8b]');
-                            circle.classList.add('bg-inkDeep');
-                        }
-                    });
-
-                    // В финальной секции соединяем закладки и самолётики Максима и Алины у сердца
-                    if (entry.target.id === 'section-8') {
-                        const cardM = document.getElementById('finalCardMaxim');
-                        const cardA = document.getElementById('finalCardAlina');
-                        const planeL = document.getElementById('finalPlaneLeft');
-                        const planeR = document.getElementById('finalPlaneRight');
-
-                        if (cardM && cardA) {
-                            cardM.classList.remove('-translate-x-20', 'sm:-translate-x-32', '-rotate-12');
-                            cardM.classList.add('-translate-x-3', 'sm:-translate-x-5', '-rotate-3');
-                            cardA.classList.remove('translate-x-20', 'sm:translate-x-32', 'rotate-12');
-                            cardA.classList.add('translate-x-3', 'sm:translate-x-5', 'rotate-3');
-                        }
-                        if (planeL && planeR) {
-                            planeL.classList.remove('-translate-x-28', 'sm:-translate-x-44', '-translate-y-28');
-                            planeL.classList.add('-translate-x-10', '-translate-y-16');
-                            planeR.classList.remove('translate-x-28', 'sm:translate-x-44', '-translate-y-28');
-                            planeR.classList.add('translate-x-10', '-translate-y-16');
-                        }
-                        spawnStarBurst(width / 2, height / 2, 35);
-                    }
-                }
-            });
-        }, { threshold: 0.35 });
-
-        sections.forEach(sec => sectionObserver.observe(sec));
-
-        window.addEventListener('scroll', () => {
-            const top = window.scrollY;
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = max > 0 ? (top / max) * 100 : 0;
-            document.getElementById('diaryProgressBar').style.width = `${pct}%`;
-        }, { passive: true });
-
-        window.onload = function () {
-            renderBackground();
-        };
-    </script>
+  document.getElementById('editRsvpBtn').addEventListener('click', () => {
+    rsvpSuccess.style.display = 'none';
+    rsvpForm.style.display = 'block';
+  });
+</script>
 </body>
 </html>
