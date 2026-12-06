@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим & Алина — От первой записки на уроке до главного «Да»</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Кириллические шрифты Google Fonts: классическая антиква, рукописный почерк для школьных записок и гротеск -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        inkDeep: '#07121e',
+                        inkTwilight: '#0d2233',
+                        sageEmerald: '#0e352e',
+                        sageLight: '#184e43',
+                        goldAntique: '#b0821c',
+                        goldMain: '#d9b34c',
+                        goldBright: '#f7de8b',
+                        goldCream: '#fdf5d7',
+                        powderBurgundy: '#5c1927',
+                        burgundyDark: '#360c15',
+                        paperCream: '#faf3e3',
+                        paperLine: '#b8cde0',
+                        nightBlack: '#070a0e',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        caveat: ['"Caveat"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --card-bg: radial-gradient(circle at 50% 0%, #133b38 0%, #091b26 70%, #050e17 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #07121e;
+            color: #f7eedc;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #b0821c, #f7de8b, #b0821c);
+            border-radius: 4px;
+        }
+
+        /* Мерцающая золотая типографика */
+        .gold-foil-text {
+            background: linear-gradient(
+                110deg,
+                #b0821c 0%,
+                #d9b34c 20%,
+                #fdf5d7 42%,
+                #f7de8b 52%,
+                #d9b34c 68%,
+                #b0821c 86%,
+                #f7de8b 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 6.5s linear infinite;
+            text-shadow: 0 2px 18px rgba(217, 179, 76, 0.25);
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 250% center; }
+        }
+
+        /* Сказочная карточка-закладка из школьного дневника */
+        .diary-bookmark-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(217, 179, 76, 0.65);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 24px rgba(217, 179, 76, 0.14),
+                0 0 18px rgba(217, 179, 76, 0.18);
+            position: relative;
+            transition: transform 0.25s ease-out, box-shadow 0.4s ease;
+        }
+
+        .diary-bookmark-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(247, 222, 139, 0.35);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        /* Тетрадный лист в клетку для секретных школьных записок */
+        .notebook-grid-paper {
+            background-color: #fbf5e6;
+            background-image:
+                linear-gradient(to right, rgba(132, 169, 201, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(132, 169, 201, 0.28) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1c2b3a;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.7),
+                inset 0 0 25px rgba(176, 130, 28, 0.18);
+            border: 1.5px solid #d9b34c;
+            position: relative;
+        }
+
+        /* Красное поле тетради */
+        .notebook-grid-paper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 28px;
+            width: 1px;
+            background-color: rgba(196, 77, 94, 0.42);
+            pointer-events: none;
+        }
+
+        /* Блик при наведении на карточку */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(253, 245, 215, 0.26) 0%,
+                rgba(217, 179, 76, 0.08) 38%,
+                transparent 72%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .tilt-card:hover .card-glare {
+            opacity: 1;
+        }
+
+        /* 3D-переворот карточек воспоминаний */
+        .flip-container {
+            perspective: 1400px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-container.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Анимация появления закладок на первом экране */
+        @keyframes slideBookmarkLeft {
+            0% {
+                opacity: 0;
+                transform: translate(-70px, 50px) rotate(-20deg) scale(0.88);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(-6deg) scale(1);
+            }
+        }
+
+        @keyframes slideBookmarkRight {
+            0% {
+                opacity: 0;
+                transform: translate(70px, 50px) rotate(20deg) scale(0.88);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(6deg) scale(1);
+            }
+        }
+
+        @keyframes floatBookmarkLeft {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-9px) rotate(-4.5deg); }
+        }
+
+        @keyframes floatBookmarkRight {
+            0%, 100% { transform: translateY(0px) rotate(6deg); }
+            50% { transform: translateY(-9px) rotate(4.5deg); }
+        }
+
+        .hero-bookmark-left {
+            animation:
+                slideBookmarkLeft 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                floatBookmarkLeft 5.8s ease-in-out 1.3s infinite;
+        }
+
+        .hero-bookmark-right {
+            animation:
+                slideBookmarkRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards,
+                floatBookmarkRight 5.8s ease-in-out 1.48s infinite;
+            opacity: 0;
+        }
+
+        /* Полёт бумажного самолётика по дуге на первом экране */
+        @keyframes planeFlyArc {
+            0% {
+                transform: translate(-12vw, 35px) rotate(12deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            50% {
+                transform: translate(45vw, -25px) rotate(-6deg) scale(1.05);
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(108vw, -65px) rotate(-18deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        .hero-paper-plane {
+            animation: planeFlyArc 12s ease-in-out infinite;
+        }
+
+        /* Волшебная кнопка */
+        .magic-btn {
+            background: linear-gradient(135deg, #12403a 0%, #091d2b 100%);
+            border: 1.5px solid #d9b34c;
+            box-shadow: 0 0 22px rgba(217, 179, 76, 0.35), inset 0 0 12px rgba(247, 222, 139, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .magic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 245, 215, 0.42), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .magic-btn:hover::before {
+            left: 100%;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 32px rgba(247, 222, 139, 0.65), inset 0 0 18px rgba(247, 222, 139, 0.35);
+            border-color: #fdf5d7;
+        }
+
+        /* Плавное проявление при скролле */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Перекидная карточка таймера с линией сгиба посередине */
+        .flip-clock-card {
+            background: linear-gradient(180deg, #102b3c 0%, #0a1d2b 49%, #06121c 51%, #0d2534 100%);
+            border: 1.5px solid rgba(217, 179, 76, 0.65);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(217, 179, 76, 0.12);
+            position: relative;
+        }
+        .flip-clock-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: rgba(217, 179, 76, 0.35);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Сургучная школьно-свадебная печать */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #94263b 0%, #5c1927 65%, #2e0911 100%);
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.7),
+                inset 0 2px 6px rgba(255, 185, 198, 0.35),
+                inset 0 -4px 8px rgba(20, 4, 8, 0.8);
+            border: 2px solid rgba(217, 179, 76, 0.55);
+        }
+
+        /* Пульсация золотого сердца в финале */
+        @keyframes heartBeatWarm {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(247, 222, 139, 0.75)); }
+            15% { transform: scale(1.16); filter: drop-shadow(0 0 30px rgba(253, 245, 215, 0.95)); }
+            30% { transform: scale(1.04); }
+            45% { transform: scale(1.12); filter: drop-shadow(0 0 24px rgba(247, 222, 139, 0.9)); }
+        }
+
+        .heart-pulse {
+            animation: heartBeatWarm 2.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="selection:bg-goldMain selection:text-inkDeep">
+
+    <!-- Живой движущийся свадебный фон: звёздное небо, сумеречный градиент, бумажные самолётики и пылинки золота -->
+    <canvas id="schoolMagicCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Верхняя панель навигации дневника и кнопка музыкальной шкатулки -->
+    <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+        <!-- Золотая закладка-прогресс чтения -->
+        <div class="w-full h-1 bg-inkDeep/80">
+            <div id="diaryProgressBar" class="h-full w-0 bg-gradient-to-r from-goldAntique via-goldBright to-goldMain shadow-[0_0_10px_#f7de8b] transition-all duration-150"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Текущая глава дневника -->
+            <div class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-inkDeep/85 border border-goldMain/45 backdrop-blur-md text-xs sm:text-sm tracking-widest uppercase text-goldBright font-cormorant flex items-center gap-2 shadow-lg">
+                <span class="text-goldMain">✦</span>
+                <span id="chapterTitle">Страница I · Обложка дневника</span>
+            </div>
+
+            <!-- Управление музыкой (Музыкальная шкатулка / фортепиано) -->
+            <button id="soundToggleBtn" onclick="toggleMusicBox()" title="Включить или выключить мелодию музыкальной шкатулки" class="pointer-events-auto p-2.5 sm:px-4 rounded-full bg-inkDeep/85 border border-goldMain/50 hover:border-goldBright text-goldBright backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-105 flex items-center gap-2 cursor-pointer">
+                <svg id="soundIconOff" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg id="soundIconOn" class="w-5 h-5 hidden animate-pulse text-goldBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <span class="hidden sm:inline text-xs tracking-wider uppercase font-sans text-goldCream/90">Шкатулка</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Боковая навигация по страницам дневника (на десктопе) -->
+    <nav aria-label="Навигация по дневнику" class="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3.5">
+        <a href="#section-1" data-nav="0" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">I. Обложка</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain bg-goldMain shadow-[0_0_8px_#f7de8b] transition-all"></span>
+        </a>
+        <a href="#section-2" data-nav="1" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">II. Наша история</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-3" data-nav="2" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">III. Дата и отсчёт</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-4" data-nav="3" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">IV. Расписание</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-5" data-nav="4" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">V. Дресс-код</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-6" data-nav="5" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VI. Оранжерея</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-7" data-nav="6" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VII. Записка RSVP</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+        <a href="#section-8" data-nav="7" class="nav-dot group flex items-center justify-end gap-2.5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs uppercase tracking-widest text-goldBright bg-inkDeep/90 px-2.5 py-1 rounded border border-goldMain/30">VIII. Финал</span>
+            <span class="w-3 h-3 rounded-full border border-goldMain/60 bg-inkDeep hover:bg-goldMain transition-all"></span>
+        </a>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- =====================================================================
+             ЭКРАН 1: ПЕРВЫЙ ЭКРАН (ОБЛОЖКА ШКОЛЬНОГО ДНЕВНИКА / КНИГИ СУДЬБЫ)
+        ====================================================================== -->
+        <section id="section-1" data-chapter="Страница I · Обложка дневника" class="min-h-screen flex flex-col items-center justify-center relative px-4 pt-20 pb-14 overflow-hidden">
+
+            <!-- Летящий бумажный самолётик с золотым следом -->
+            <div class="hero-paper-plane pointer-events-none absolute top-24 left-0 z-20 flex items-center">
+                <div class="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-goldMain/50 to-goldBright rounded-full mr-1"></div>
+                <svg class="w-9 h-9 sm:w-11 sm:h-11 text-goldBright drop-shadow-[0_0_12px_rgba(247,222,139,0.85)]" viewBox="0 0 64 64" fill="none">
+                    <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.25)" stroke="#f7de8b" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M28 38 L26 50 L34 43" stroke="#d9b34c" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Верхняя пометка на обложке дневника -->
+            <div class="text-center mb-5 sm:mb-7 z-10">
+                <p class="uppercase tracking-[0.32em] text-xs sm:text-sm text-goldBright/90 font-sans mb-2">
+                    ✦ Дневник одной большой любви ✦
+                </p>
+                <div class="inline-flex items-center gap-3 px-4 py-1 rounded-full border border-goldMain/35 bg-inkDeep/60 backdrop-blur-sm text-goldCream/85 text-sm sm:text-base font-caveat">
+                    <span>7 «Б» класс</span>
+                    <span class="text-goldBright">⟶</span>
+                    <span>14 августа 2027</span>
+                </div>
+            </div>
+
+            <!-- Две карточки-закладки: Максим и Алина -->
+            <div class="relative flex items-center justify-center my-2 sm:my-4 h-[290px] sm:h-[355px] w-full max-w-xl z-10">
+
+                <!-- Закладка 1: МАКСИМ («Он — с последней парты») -->
+                <div class="hero-bookmark-left tilt-card w-[175px] sm:w-[225px] h-[270px] sm:h-[340px] rounded-2xl diary-bookmark-card p-3.5 sm:p-4 flex flex-col justify-between select-none -mr-4 sm:-mr-5 z-10 cursor-pointer" onclick="sparkleBookmark(event)">
+                    <div class="card-glare"></div>
+                    <div class="flex justify-between items-center text-goldBright font-caveat text-base sm:text-lg">
+                        <span>№ 1</span>
+                        <span>✈</span>
+                        <span>3-й ряд</span>
+                    </div>
+
+                    <!-- Сказочно-школьная иллюстрация Максима -->
+                    <div class="my-auto flex flex-col items-center justify-center">
+                        <svg class="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_0_12px_rgba(247,222,139,0.35)]" viewBox="0 0 160 180" fill="none">
+                            <!-- Звёздная арка -->
+                            <path d="M26 165 V72 C26 35 134 35 134 72 V165 Z" stroke="#d9b34c" stroke-width="1.2" fill="rgba(217,179,76,0.06)"/>
+                            <!-- Бумажный самолётик в руке/рядом -->
+                            <path d="M104 46 L132 36 L120 62 L113 52 L132 36" stroke="#fdf5d7" stroke-width="1.2" fill="rgba(253,245,215,0.2)"/>
+                            <!-- Силуэт парня -->
+                            <circle cx="80" cy="68" r="19" stroke="#f7de8b" stroke-width="1.4" fill="#0d2233"/>
+                            <!-- Пиджак / жилет -->
+                            <path d="M40 162 C44 116 58 98 80 98 C102 98 116 116 120 162" stroke="#d9b34c" stroke-width="1.5" fill="rgba(14,53,46,0.85)"/>
+                            <path d="M64 100 L80 128 L96 100" stroke="#f7de8b" stroke-width="1.2" fill="none"/>
+                            <!-- Звезда мечты -->
+                            <path d="M52 44 L54 50 L60 52 L54 54 L52 60 L50 54 L44 52 L50 50 Z" fill="#f7de8b"/>
+                        </svg>
+                    </div>
+
+                    <div class="text-center border-t border-goldMain/40 pt-1.5">
+                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold tracking-wide">МАКСИМ</div>
+                        <div class="font-caveat text-base sm:text-lg text-goldCream/90 leading-tight">«Он — с последней парты»</div>
+                    </div>
+                </div>
+
+                <!-- Закладка 2: АЛИНА («Она — отличница у окна») -->
+                <div class="hero-bookmark-right tilt-card w-[175px] sm:w-[225px] h-[270px] sm:h-[340px] rounded-2xl diary-bookmark-card p-3.5 sm:p-4 flex flex-col justify-between select-none -ml-4 sm:-ml-5 z-20 cursor-pointer" onclick="sparkleBookmark(event)">
+                    <div class="card-glare"></div>
+                    <div class="flex justify-between items-center text-goldBright font-caveat text-base sm:text-lg">
+                        <span>№ 2</span>
+                        <span>★</span>
+                        <span>У окна</span>
+                    </div>
+
+                    <!-- Сказочно-школьная иллюстрация Алины -->
+                    <div class="my-auto flex flex-col items-center justify-center">
+                        <svg class="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_0_12px_rgba(247,222,139,0.35)]" viewBox="0 0 160 180" fill="none">
+                            <!-- Звёздная арка -->
+                            <path d="M26 165 V72 C26 35 134 35 134 72 V165 Z" stroke="#d9b34c" stroke-width="1.2" fill="rgba(217,179,76,0.06)"/>
+                            <!-- Полумесяц у окна -->
+                            <path d="M48 40 A16 16 0 1 0 58 66 A12 12 0 1 1 48 40 Z" fill="rgba(247,222,139,0.3)" stroke="#f7de8b" stroke-width="1"/>
+                            <!-- Силуэт девушки -->
+                            <circle cx="80" cy="68" r="18" stroke="#f7de8b" stroke-width="1.4" fill="#0d2233"/>
+                            <path d="M62 72 C52 88 50 112 55 130 M98 72 C108 88 110 112 105 130" stroke="#d9b34c" stroke-width="1.2"/>
+                            <!-- Платье и книга со звёздами -->
+                            <path d="M42 162 C48 116 62 98 80 98 C98 98 112 116 118 162" stroke="#d9b34c" stroke-width="1.5" fill="rgba(92,25,39,0.55)"/>
+                            <!-- Раскрытая тетрадь / книга -->
+                            <path d="M63 132 Q71 127 80 132 Q89 127 97 132 V146 Q89 141 80 146 Q71 141 63 146 Z" fill="#fdf5d7" stroke="#b0821c" stroke-width="1"/>
+                        </svg>
+                    </div>
+
+                    <div class="text-center border-t border-goldMain/40 pt-1.5">
+                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold tracking-wide">АЛИНА</div>
+                        <div class="font-caveat text-base sm:text-lg text-goldCream/90 leading-tight">«Она — отличница у окна»</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Главный заголовок с золотым тиснением -->
+            <div class="text-center max-w-3xl mx-auto mt-4 sm:mt-6 z-10 px-2">
+                <h1 class="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide uppercase gold-foil-text leading-tight">
+                    Приглашение на свадьбу
+                </h1>
+                <p class="mt-3 sm:mt-4 font-caveat text-2xl sm:text-3xl text-goldBright">
+                    «От первой записки на уроке до главного „Да“»
+                </p>
+
+                <!-- Интерактивная кнопка «Открыть приглашение» -->
+                <div class="mt-7 sm:mt-9">
+                    <button id="openInvitationBtn" onclick="openSchoolDiary(event)" class="magic-btn px-8 sm:px-11 py-4 rounded-full text-goldBright font-playfair text-sm sm:text-base tracking-[0.18em] uppercase font-bold cursor-pointer inline-flex items-center gap-3">
+                        <span>✈</span>
+                        <span>Открыть приглашение</span>
+                        <span>✦</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-goldMain/65 animate-bounce text-xs tracking-widest uppercase font-sans">
+                ↓ Перелистнуть страницу ↓
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 2: НАША ИСТОРИЯ («ОТ ПЕРВОЙ ПАРТЫ ДО АЛТАРЯ»)
+        ====================================================================== -->
+        <section id="section-2" data-chapter="Страница II · Наша история" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-6xl mx-auto">
+
+                <!-- Заголовок главы -->
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава I · Школьный дневник судьбы</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
+                        От первой парты до алтаря
+                    </h2>
+                    <p class="mt-4 text-lg sm:text-xl text-goldCream/85 max-w-2xl mx-auto italic">
+                        Иногда самая главная книга жизни начинается с обычного тетрадного листка, переданного через весь класс. Мы пронесли нашу первую любовь сквозь годы, города и мечты — и выбрали друг друга навсегда.
+                    </p>
+                    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inkTwilight/80 border border-goldMain/40 text-goldBright text-sm font-sans">
+                        <span>👆</span>
+                        <span>Нажмите на любую карточку, чтобы прочесть секретную записку в клетку</span>
+                    </div>
+                </div>
+
+                <!-- Три переворачиваемые карточки-воспоминания -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+
+                    <!-- Карточка 1: 7 «Б» класс — Первая записка -->
+                    <div class="reveal-on-scroll flex justify-center">
+                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(523.25);">
+                            <div class="flip-inner">
+                                <!-- Лицевая сторона -->
+                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
+                                    <div class="card-glare"></div>
+                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
+                                        <span>Глава I</span>
+                                        <span>Октябрь · 7 «Б»</span>
+                                    </div>
+                                    <div class="my-auto">
+                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
+                                            ✉️
+                                        </div>
+                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
+                                            7 «Б» класс — Первая записка
+                                        </h3>
+                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
+                                            Урок алгебры, сложенный вчетверо листок в клетку и тайный маршрут от последней парты к третьему окну.
+                                        </p>
+                                    </div>
+                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
+                                        ↻ Перевернуть и прочесть записку
+                                    </div>
+                                </div>
+
+                                <!-- Обратная сторона: Тетрадный лист в клетку -->
+                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
+                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
+                                        <span>Алгебра · 14.10</span>
+                                        <span>Оценка: 5+ ♥</span>
+                                    </div>
+                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug -rotate-1">
+                                        «Привет, Алина! Дай, пожалуйста, списать пятый пример… А ещё пойдём после уроков есть мороженое у парка?
+                                        <br><span class="text-powderBurgundy font-bold">Подчеркни: [ Да ] / [ Конечно да ]</span>
+                                        <br>Твой сосед с камчатки, Максим ✈»
+                                    </div>
+                                    <div class="text-right font-caveat text-lg text-slate-500">
+                                        ↻ Вернуть карточку
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2: Выпускной бал — Первый танец под звёздами -->
+                    <div class="reveal-on-scroll flex justify-center">
+                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(659.25);">
+                            <div class="flip-inner">
+                                <!-- Лицевая сторона -->
+                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
+                                    <div class="card-glare"></div>
+                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
+                                        <span>Глава II</span>
+                                        <span>Июнь · 11 «Б»</span>
+                                    </div>
+                                    <div class="my-auto">
+                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
+                                            ✨
+                                        </div>
+                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
+                                            Выпускной бал — Танец под звёздами
+                                        </h3>
+                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
+                                            Белые ночи, ленты выпускников, первый медляк в актовом зале и обещание встречать каждый рассвет вместе.
+                                        </p>
+                                    </div>
+                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
+                                        ↻ Перевернуть и прочесть записку
+                                    </div>
+                                </div>
+
+                                <!-- Обратная сторона: Тетрадный лист в клетку -->
+                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
+                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
+                                        <span>Выпускной · 25.06</span>
+                                        <span>На память ★</span>
+                                    </div>
+                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug rotate-1">
+                                        «Школьные звонки сегодня прозвенели в последний раз, но наша с тобой история только начинается. Обещаю, что наш самый красивый вальс ещё впереди!
+                                        <br><span class="text-powderBurgundy font-bold">Навсегда твоя, Алина ♥</span>»
+                                    </div>
+                                    <div class="text-right font-caveat text-lg text-slate-500">
+                                        ↻ Вернуть карточку
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3: Спустя годы — Предложение руки и сердца -->
+                    <div class="reveal-on-scroll flex justify-center">
+                        <div class="flip-container w-full max-w-[330px] h-[420px] cursor-pointer" onclick="this.classList.toggle('is-flipped'); playMusicNote(783.99);">
+                            <div class="flip-inner">
+                                <!-- Лицевая сторона -->
+                                <div class="flip-front diary-bookmark-card tilt-card p-6 flex flex-col justify-between text-center">
+                                    <div class="card-glare"></div>
+                                    <div class="flex justify-between items-center text-goldBright font-sans text-xs uppercase tracking-widest">
+                                        <span>Глава III</span>
+                                        <span>Наше время</span>
+                                    </div>
+                                    <div class="my-auto">
+                                        <div class="w-20 h-20 mx-auto rounded-full bg-inkDeep/90 border border-goldMain/60 flex items-center justify-center text-3xl mb-4 shadow-[0_0_20px_rgba(217,179,76,0.25)]">
+                                            💍
+                                        </div>
+                                        <h3 class="font-playfair text-2xl text-goldBright font-bold">
+                                            Спустя годы — Главное «Да»
+                                        </h3>
+                                        <p class="mt-3 text-base sm:text-lg text-goldCream/85 leading-relaxed">
+                                            В старом школьном дворе под фонарями снова прилетел бумажный самолётик — с заветным кольцом и одним вопросом.
+                                        </p>
+                                    </div>
+                                    <div class="text-xs uppercase tracking-widest text-goldMain border-t border-goldMain/30 pt-3 font-sans">
+                                        ↻ Перевернуть и прочесть записку
+                                    </div>
+                                </div>
+
+                                <!-- Обратная сторона: Тетрадный лист в клетку -->
+                                <div class="flip-back notebook-grid-paper p-6 pl-11 flex flex-col justify-between">
+                                    <div class="flex justify-between items-center text-xs text-slate-500 font-sans border-b border-blue-300/60 pb-1">
+                                        <span>Школьный двор</span>
+                                        <span>Главный экзамен</span>
+                                    </div>
+                                    <div class="my-auto font-caveat text-2xl sm:text-[26px] text-inkTwilight leading-snug -rotate-1">
+                                        «Ты выйдешь за меня?
+                                        <br>Варианты ответа:
+                                        <br><span class="text-powderBurgundy font-bold">☑ ДА! 1000 раз ДА!</span>
+                                        <br>PS: Отличница снова сдала экзамен на пятёрку!»
+                                    </div>
+                                    <div class="text-right font-caveat text-lg text-slate-500">
+                                        ↻ Вернуть карточку
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 3: ДАТА И МЕСТО + ЖИВОЙ ОБРАТНЫЙ ОТСЧЁТ (ПЕРЕКИДНЫЕ КАРТОЧКИ)
+        ====================================================================== -->
+        <section id="section-3" data-chapter="Страница III · Дата и отсчёт" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-4xl mx-auto reveal-on-scroll">
+
+                <div class="diary-bookmark-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава II · Запись в дневнике</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
+                        Дата и место торжества
+                    </h2>
+                    <p class="mt-3 font-caveat text-2xl text-goldBright">
+                        Обведите этот день красной ручкой в своём календаре!
+                    </p>
+
+                    <!-- Три карточки с деталями -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
+                            <div class="text-2xl mb-1">📅</div>
+                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Дата свадьбы</div>
+                            <div class="font-playfair text-xl sm:text-2xl text-goldCream font-bold mt-1.5">14 августа 2027</div>
+                            <div class="font-caveat text-lg text-goldBright mt-0.5">Суббота · Звёздный август</div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
+                            <div class="text-2xl mb-1">🔔</div>
+                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Начало праздника</div>
+                            <div class="font-playfair text-xl sm:text-2xl text-goldCream font-bold mt-1.5">15:30 / 16:30</div>
+                            <div class="font-caveat text-lg text-goldBright mt-0.5">Сбор гостей и церемония</div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-inkDeep/80 border border-goldMain/45">
+                            <div class="text-2xl mb-1">🌿</div>
+                            <div class="text-xs uppercase tracking-widest text-goldMain font-sans">Место встречи</div>
+                            <div class="font-playfair text-lg sm:text-xl text-goldCream font-bold mt-1.5">«Старая оранжерея у пруда»</div>
+                            <div class="font-caveat text-lg text-goldBright mt-0.5">Парковая аллея, 7</div>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивный обратный отсчёт в виде перекидных карточек -->
+                    <div class="mt-10 pt-8 border-t border-goldMain/30">
+                        <div class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldBright mb-5 font-sans">
+                            До первого школьного звонка нашей семьи осталось
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
+                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
+                                <div id="cd-days" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">000</div>
+                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Дней</div>
+                            </div>
+                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
+                                <div id="cd-hours" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
+                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Часов</div>
+                            </div>
+                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
+                                <div id="cd-minutes" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
+                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Минут</div>
+                            </div>
+                            <div class="flip-clock-card rounded-2xl p-3 sm:p-5">
+                                <div id="cd-seconds" class="font-playfair text-2xl sm:text-5xl font-bold gold-foil-text relative z-10">00</div>
+                                <div class="text-[11px] sm:text-xs uppercase tracking-widest text-goldCream/80 mt-2 font-sans relative z-10">Секунд</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 4: ПРОГРАММА ДНЯ («РАСПИСАНИЕ САМОГО ВАЖНОГО ДНЯ»)
+        ====================================================================== -->
+        <section id="section-4" data-chapter="Страница IV · Расписание" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-4xl mx-auto">
+
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава III · Волшебный дневник</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
+                        Расписание самого важного дня
+                    </h2>
+                    <p class="mt-2 font-caveat text-2xl text-goldBright">
+                        Никаких контрольных работ — только радость, объятия и звёзды!
+                    </p>
+                </div>
+
+                <!-- Оформлено как страница волшебного школьного расписания в золотой рамке -->
+                <div class="diary-bookmark-card rounded-3xl p-6 sm:p-10 reveal-on-scroll">
+                    <div class="flex items-center justify-between border-b border-goldMain/40 pb-4 mb-6 text-xs sm:text-sm uppercase tracking-widest text-goldMain font-sans">
+                        <span>Урок / Событие</span>
+                        <span>Время звонка</span>
+                    </div>
+
+                    <div class="divide-y divide-goldMain/25">
+                        <!-- 15:30 -->
+                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                    🍋
+                                </div>
+                                <div>
+                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
+                                        Сбор гостей
+                                    </h3>
+                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
+                                        Встреча у старой оранжереи, домашний лимонад, игристое, лёгкие закуски и тёплые объятия.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right pl-15 sm:pl-0 shrink-0">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
+                                    15:30
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 16:30 -->
+                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                    💍
+                                </div>
+                                <div>
+                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
+                                        Торжественная церемония
+                                    </h3>
+                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
+                                        Трогательные клятвы под открытым небом у зеркального пруда в окружении самых близких.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
+                                    16:30
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 18:00 -->
+                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                    🥂
+                                </div>
+                                <div>
+                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
+                                        Праздничный ужин
+                                    </h3>
+                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
+                                        Никаких домашних заданий, только тосты, истории из детства, звон бокалов и искренний смех.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
+                                    18:00
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 20:00 -->
+                        <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                    💫
+                                </div>
+                                <div>
+                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
+                                        Первый танец молодожёнов
+                                    </h3>
+                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
+                                        Как на школьном выпускном, но ещё волшебнее — под сиянием гирлянд и первых звёзд.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
+                                    20:00
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 21:00 -->
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-inkDeep border border-goldMain/60 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                    🎇
+                                </div>
+                                <div>
+                                    <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">
+                                        Танцы до звёзд, торт и бенгальские огни
+                                    </h3>
+                                    <p class="text-goldCream/85 text-base sm:text-lg mt-0.5">
+                                        Любимые хиты со школьных дискотек, сладкий финал и загадывание желаний под бенгальские огни.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-inkDeep/90 border border-goldMain/50 font-playfair text-lg sm:text-xl text-goldBright font-bold">
+                                    21:00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 5: ДРЕСС-КОД (БЛАГОРОДНАЯ ПАЛИТРА ВЕЧЕРА)
+        ====================================================================== -->
+        <section id="section-5" data-chapter="Страница V · Дресс-код" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-5xl mx-auto">
+
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава IV · Палитра праздника</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">Дресс-код</h2>
+                    <p class="mt-3 text-lg sm:text-xl text-goldCream/85 max-w-2xl mx-auto italic">
+                        Мы будем счастливы, если в своих нарядах вы поддержите сказочную сумеречно-золотую палитру нашего торжества
+                    </p>
+                </div>
+
+                <!-- 5 интерактивных свотчей цветов -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-7 reveal-on-scroll">
+                    <button type="button" onclick="selectDressSwatch('sage')" onmouseenter="selectDressSwatch('sage')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer ring-2 ring-goldBright" data-swatch="sage">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#2a6b5c] via-[#0e352e] to-[#061c18] border-2 border-goldMain shadow-lg"></div>
+                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Шалфейный и изумруд</div>
+                    </button>
+
+                    <button type="button" onclick="selectDressSwatch('gold')" onmouseenter="selectDressSwatch('gold')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="gold">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#fdf5d7] via-[#d9b34c] to-[#9c6f14] border-2 border-goldBright shadow-lg"></div>
+                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Тёплое золото</div>
+                    </button>
+
+                    <button type="button" onclick="selectDressSwatch('burgundy')" onmouseenter="selectDressSwatch('burgundy')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="burgundy">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#9e3b50] via-[#5c1927] to-[#2e0911] border-2 border-goldMain shadow-lg"></div>
+                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Пудрово-бордовый</div>
+                    </button>
+
+                    <button type="button" onclick="selectDressSwatch('black')" onmouseenter="selectDressSwatch('black')" class="swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="black">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#262d36] via-[#0d1117] to-[#030507] border-2 border-goldMain shadow-lg"></div>
+                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Классический чёрный</div>
+                    </button>
+
+                    <button type="button" onclick="selectDressSwatch('cream')" onmouseenter="selectDressSwatch('cream')" class="col-span-2 sm:col-span-1 swatch-btn p-4 rounded-2xl bg-inkTwilight/75 border border-goldMain/45 hover:border-goldBright transition-all text-center cursor-pointer" data-swatch="cream">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-[#fffdf7] via-[#f2e4c6] to-[#d6c299] border-2 border-goldMain shadow-lg"></div>
+                        <div class="font-playfair text-sm sm:text-base text-goldBright mt-3 font-bold">Молочный</div>
+                    </button>
+                </div>
+
+                <!-- Интерактивная подсказка по выбранному оттенку -->
+                <div id="swatchHintBox" class="mb-10 p-4 rounded-2xl bg-inkDeep/85 border border-goldMain/40 text-center text-goldCream text-base sm:text-lg italic reveal-on-scroll">
+                    ✦ Шалфейный и изумрудный — глубокие оттенки летнего сада у пруда, идеально смотрятся в летящем шёлке, шифоне и костюмах.
+                </div>
+
+                <!-- Отдельные рекомендации для Женщин и Мужчин -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal-on-scroll">
+
+                    <!-- Для Женщин -->
+                    <div class="diary-bookmark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-goldMain/30 pb-3 mb-4">
+                                <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">Для прекрасных дам</h3>
+                                <span class="text-2xl">✨</span>
+                            </div>
+                            <ul class="space-y-3 text-goldCream/90 text-base sm:text-lg">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Летящие платья миди или макси из шёлка, атласа, шифона или струящегося крепа.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Оттенки: шалфейный, изумрудный, пудрово-бордовый, тёплое золото, чёрный и нежный молочный.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Изящные аксессуары: золотые серьги, заколки со звёздочками и удобные туфли для танцев на траве.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-goldMain/25 font-caveat text-xl text-goldBright">
+                            Совет: захватите лёгкий палантин для прогулок у пруда вечером
+                        </div>
+                    </div>
+
+                    <!-- Для Мужчин -->
+                    <div class="diary-bookmark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-goldMain/30 pb-3 mb-4">
+                                <h3 class="font-playfair text-xl sm:text-2xl text-goldBright font-bold">Для кавалеров</h3>
+                                <span class="text-2xl">🎩</span>
+                            </div>
+                            <ul class="space-y-3 text-goldCream/90 text-base sm:text-lg">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Классические костюмы или костюмы-тройки с жилетом в чёрном, графитовом, изумрудном или песочно-молочном тоне.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Сорочки молочного, белого или глубокого тёмного оттенка.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-goldBright mt-1">✦</span>
+                                    <span>Элегантные детали: галстук или бабочка в бордовом или золотом оттенке, запонки.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-goldMain/25 font-caveat text-xl text-goldBright">
+                            Школьную форму оставляем в 11 классе — сегодня только парадный стиль!
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 6: МЕСТО ПРОВЕДЕНИЯ («СТАРАЯ ОРАНЖЕРЕЯ У ПРУДА»)
+        ====================================================================== -->
+        <section id="section-6" data-chapter="Страница VI · Оранжерея у пруда" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-5xl mx-auto reveal-on-scroll">
+
+                <div class="diary-bookmark-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+                    <!-- Художественная SVG-иллюстрация усадьбы с аркой, фонариками и звёздным небом -->
+                    <div class="lg:col-span-6 relative min-h-[290px] sm:min-h-[390px] bg-inkDeep flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-goldMain/40">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" fill="none">
+                            <defs>
+                                <radialGradient id="orangerySky" cx="50%" cy="22%" r="78%">
+                                    <stop offset="0%" stop-color="#184e43"/>
+                                    <stop offset="52%" stop-color="#0d2233"/>
+                                    <stop offset="100%" stop-color="#060f18"/>
+                                </radialGradient>
+                                <linearGradient id="archGold" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fdf5d7"/>
+                                    <stop offset="50%" stop-color="#d9b34c"/>
+                                    <stop offset="100%" stop-color="#8c6311"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="600" height="460" fill="url(#orangerySky)"/>
+
+                            <!-- Звёздное небо и полумесяц -->
+                            <circle cx="470" cy="82" r="28" fill="rgba(253,245,215,0.85)"/>
+                            <circle cx="482" cy="74" r="24" fill="#0e2636"/>
+                            <circle cx="115" cy="65" r="2" fill="#fdf5d7"/>
+                            <circle cx="185" cy="45" r="1.6" fill="#f7de8b"/>
+                            <circle cx="275" cy="58" r="2.2" fill="#fdf5d7"/>
+                            <circle cx="365" cy="42" r="1.8" fill="#f7de8b"/>
+                            <circle cx="530" cy="135" r="2" fill="#fdf5d7"/>
+
+                            <!-- Деревья старинного парка -->
+                            <path d="M0 345 Q130 285 270 330 T600 315 V460 H0 Z" fill="#081d22"/>
+
+                            <!-- Стеклянная Старая оранжерея -->
+                            <g stroke="url(#archGold)" stroke-width="1.4" fill="rgba(14,53,46,0.65)">
+                                <!-- Купол оранжереи -->
+                                <path d="M165 215 C165 135 435 135 435 215 Z" fill="rgba(247,222,139,0.12)"/>
+                                <path d="M210 215 C210 155 390 155 390 215"/>
+                                <path d="M255 215 C255 170 345 170 345 215"/>
+                                <line x1="300" y1="155" x2="300" y2="122" stroke="#fdf5d7" stroke-width="2"/>
+                                <circle cx="300" cy="118" r="3.5" fill="#fdf5d7"/>
+
+                                <!-- Стены оранжереи с тёплым светом внутри -->
+                                <rect x="145" y="215" width="310" height="125" fill="rgba(217,179,76,0.16)"/>
+                                <line x1="205" y1="215" x2="205" y2="340"/>
+                                <line x1="265" y1="215" x2="265" y2="340"/>
+                                <line x1="335" y1="215" x2="335" y2="340"/>
+                                <line x1="395" y1="215" x2="395" y2="340"/>
+                            </g>
+
+                            <!-- Свадебная арка у пруда на переднем плане -->
+                            <path d="M255 365 V275 A45 45 0 0 1 345 275 V365" stroke="#fdf5d7" stroke-width="2.5" fill="none"/>
+                            <path d="M262 365 V278 A38 38 0 0 1 338 278 V365" stroke="#d9b34c" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+
+                            <!-- Гирлянды тёплых фонариков -->
+                            <path d="M70 210 Q160 250 255 245" stroke="#d9b34c" stroke-width="1"/>
+                            <path d="M345 245 Q440 250 530 210" stroke="#d9b34c" stroke-width="1"/>
+                            <circle cx="120" cy="233" r="4" fill="#fdf5d7"/>
+                            <circle cx="165" cy="244" r="4.5" fill="#f7de8b"/>
+                            <circle cx="210" cy="247" r="4" fill="#fdf5d7"/>
+                            <circle cx="390" cy="247" r="4" fill="#fdf5d7"/>
+                            <circle cx="435" cy="244" r="4.5" fill="#f7de8b"/>
+                            <circle cx="480" cy="233" r="4" fill="#fdf5d7"/>
+
+                            <!-- Зеркальный пруд и отражение огней -->
+                            <rect x="0" y="365" width="600" height="95" fill="#05111b"/>
+                            <ellipse cx="300" cy="408" rx="185" ry="26" fill="rgba(24,78,67,0.45)" stroke="rgba(217,179,76,0.35)" stroke-width="1"/>
+                            <line x1="250" y1="402" x2="350" y2="402" stroke="rgba(253,245,215,0.4)" stroke-width="1.5"/>
+                            <line x1="270" y1="414" x2="330" y2="414" stroke="rgba(247,222,139,0.3)" stroke-width="1.2"/>
+                        </svg>
+
+                        <div class="absolute bottom-4 left-4 right-4 px-4 py-2 rounded-xl bg-inkDeep/85 backdrop-blur-md border border-goldMain/45 text-center">
+                            <span class="font-playfair text-xs sm:text-sm tracking-widest text-goldBright uppercase">
+                                Усадьба «Старая оранжерея у пруда»
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Описание локации, адрес и кнопки -->
+                    <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.3em] text-goldMain font-sans">Глава V · Место проведения</span>
+                            <h2 class="font-playfair text-2xl sm:text-4xl font-bold gold-foil-text mt-2">
+                                Старая оранжерея у пруда
+                            </h2>
+                            <p class="mt-4 text-lg text-goldCream/90 leading-relaxed">
+                                Уютный стеклянный павильон XIX века, утопающий в зелени старинного парка на берегу тихого пруда. Вечером здесь зажигаются сотни тёплых огоньков, а в воде отражаются звёзды.
+                            </p>
+
+                            <div class="mt-6 space-y-3 text-base sm:text-lg text-goldCream/85 border-t border-b border-goldMain/30 py-4">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-goldBright">📍</span>
+                                    <div>
+                                        <strong class="text-goldBright font-semibold">Точный адрес:</strong>
+                                        <span id="venueAddressText">Санкт-Петербург, Пушкинский район, Парковая аллея, 7</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="text-goldBright">🚌</span>
+                                    <div>
+                                        <strong class="text-goldBright font-semibold">Как добраться:</strong>
+                                        <span>От станции м. «Московская» в 14:45 отправится комфортный свадебный шаттл прямо ко входу в усадьбу.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки построения маршрута и копирования адреса -->
+                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                            <a href="https://yandex.ru/maps/?text=Санкт-Петербург,+Пушкин,+Парковая+аллея,+7" target="_blank" rel="noopener noreferrer" class="magic-btn px-6 py-3.5 rounded-full text-goldBright font-playfair text-xs sm:text-sm tracking-widest uppercase font-bold text-center flex-1 flex items-center justify-center gap-2">
+                                <span>🧭</span>
+                                <span>Построить маршрут</span>
+                            </a>
+                            <button type="button" onclick="copyVenueAddress()" class="px-5 py-3.5 rounded-full border border-goldMain/60 hover:border-goldBright bg-inkDeep/85 text-goldCream hover:text-goldBright font-sans text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>📋</span>
+                                <span id="copyBtnLabel">Скопировать адрес</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 7: ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (ОТКРЫТКА-ЗАПИСКА -> СЧАСТЛИВЫЙ БИЛЕТ)
+        ====================================================================== -->
+        <section id="section-7" data-chapter="Страница VII · Записка RSVP" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+            <div class="max-w-2xl mx-auto reveal-on-scroll">
+
+                <div class="text-center mb-10">
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldMain font-sans">Глава VI · Ответная записка</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold gold-foil-text mt-2">
+                        Подтверждение присутствия
+                    </h2>
+                    <p class="mt-3 text-lg text-goldCream/85 italic">
+                        Передайте нам вашу ответную записку до 25 июля 2027 года, чтобы мы приготовили для вас место за праздничным столом
+                    </p>
+                </div>
+
+                <!-- Карточка-открытка анкеты -->
+                <div id="rsvpCardContainer" class="diary-bookmark-card rounded-3xl p-7 sm:p-10 relative">
+
+                    <form id="rsvpForm" onsubmit="submitSchoolRsvp(event)" class="space-y-6">
+
+                        <!-- Имя и фамилия гостя -->
+                        <div>
+                            <label for="guestName" class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
+                                Ваше Имя и Фамилия *
+                            </label>
+                            <input type="text" id="guestName" required placeholder="Например: Екатерина Смирнова (одноклассница из 11 «Б»)" class="w-full px-4 py-3.5 rounded-xl bg-inkDeep/90 border border-goldMain/50 focus:border-goldBright focus:outline-none text-goldCream placeholder-goldCream/40 text-lg transition-colors">
+                        </div>
+
+                        <!-- Выбор ответа -->
+                        <div>
+                            <span class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2.5">
+                                Сможете ли вы разделить с нами этот день? *
+                            </span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="yes" checked class="peer sr-only" onchange="toggleGuestCounter(true)">
+                                    <div class="p-4 rounded-xl border border-goldMain/45 bg-inkDeep/75 peer-checked:border-goldBright peer-checked:bg-sageEmerald/90 peer-checked:shadow-[0_0_18px_rgba(217,179,76,0.3)] transition-all text-center">
+                                        <div class="text-xl mb-1">✈</div>
+                                        <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">С радостью приду!</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" class="peer sr-only" onchange="toggleGuestCounter(false)">
+                                    <div class="p-4 rounded-xl border border-goldMain/45 bg-inkDeep/75 peer-checked:border-goldBright peer-checked:bg-burgundyDark/80 peer-checked:shadow-[0_0_18px_rgba(217,179,76,0.3)] transition-all text-center">
+                                        <div class="text-xl mb-1">🌙</div>
+                                        <div class="font-playfair text-sm sm:text-base text-goldCream font-bold">К сожалению, не смогу</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Количество сопровождающих (+ / -) -->
+                        <div id="guestCounterWrapper" class="transition-opacity duration-300">
+                            <label class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
+                                Количество гостей (включая вас)
+                            </label>
+                            <div class="flex items-center gap-4">
+                                <button type="button" onclick="adjustGuests(-1)" class="w-11 h-11 rounded-xl border border-goldMain/60 bg-inkDeep hover:border-goldBright text-goldBright text-xl font-bold flex items-center justify-center cursor-pointer transition-colors">−</button>
+                                <input type="number" id="guestCountInput" value="1" min="1" max="6" readonly class="w-20 text-center py-2.5 rounded-xl bg-inkDeep/90 border border-goldMain/50 font-playfair text-xl text-goldBright font-bold">
+                                <button type="button" onclick="adjustGuests(1)" class="w-11 h-11 rounded-xl border border-goldMain/60 bg-inkDeep hover:border-goldBright text-goldBright text-xl font-bold flex items-center justify-center cursor-pointer transition-colors">+</button>
+                                <span class="font-caveat text-xl text-goldCream/80">человек(а)</span>
+                            </div>
+                        </div>
+
+                        <!-- Пожелания и трек для школьной дискотеки -->
+                        <div>
+                            <label for="guestWishes" class="block font-playfair text-sm tracking-widest uppercase text-goldBright mb-2">
+                                Пожелания молодожёнам или любимый трек для дискотеки 🎵
+                            </label>
+                            <textarea id="guestWishes" rows="3" placeholder="Напишите пару тёплых слов или песню, под которую мы точно выйдем танцевать..." class="w-full px-4 py-3 rounded-xl bg-inkDeep/90 border border-goldMain/50 focus:border-goldBright focus:outline-none text-goldCream placeholder-goldCream/40 text-lg transition-colors"></textarea>
+                        </div>
+
+                        <!-- Кнопка отправки -->
+                        <div class="pt-2 text-center">
+                            <button type="submit" class="magic-btn w-full sm:w-auto px-9 py-4 rounded-full text-goldBright font-playfair text-sm tracking-[0.18em] uppercase font-bold cursor-pointer inline-flex items-center justify-center gap-3">
+                                <span>Отправить записку</span>
+                                <span class="w-7 h-7 rounded-full wax-seal inline-flex items-center justify-center text-xs text-goldBright font-bold">М&А</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Персонализированный «Счастливый билет на свадьбу» после отправки -->
+                    <div id="luckyTicketView" class="hidden text-center py-3 space-y-5">
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full wax-seal font-playfair text-xl text-goldBright font-bold animate-bounce">
+                            М&А
+                        </div>
+                        <div class="text-xs uppercase tracking-[0.3em] text-goldMain font-sans">
+                            ✦ Счастливый билет на свадьбу № 140827 ✦
+                        </div>
+                        <h3 id="ticketTitle" class="font-playfair text-2xl sm:text-3xl gold-foil-text font-bold">
+                            Записка получена!
+                        </h3>
+                        <p id="ticketSubtitle" class="font-caveat text-2xl sm:text-3xl text-goldCream max-w-md mx-auto">
+                            Ждём вас на самом главном уроке счастья!
+                        </p>
+
+                        <!-- Сам билет с перфорацией -->
+                        <div class="max-w-md mx-auto rounded-2xl border-2 border-dashed border-goldMain/70 bg-inkDeep/90 p-5 text-left space-y-2 shadow-inner">
+                            <div class="flex justify-between items-center border-b border-goldMain/30 pb-2">
+                                <span class="font-playfair text-goldBright font-bold">МАКСИМ & АЛИНА</span>
+                                <span class="font-caveat text-lg text-goldBright">Класс: Семья ♥</span>
+                            </div>
+                            <div class="text-sm sm:text-base text-goldCream/90 pt-1 space-y-1">
+                                <div><strong class="text-goldBright">Гость:</strong> <span id="ticketGuestName">—</span></div>
+                                <div><strong class="text-goldBright">Дата и время:</strong> 14 августа 2027 · 15:30</div>
+                                <div><strong class="text-goldBright">Место:</strong> «Старая оранжерея у пруда»</div>
+                                <div id="ticketGuestsLine"><strong class="text-goldBright">Количество мест:</strong> 1</div>
+                                <div id="ticketSongLine" class="hidden"><strong class="text-goldBright">Записка / Трек:</strong> <span id="ticketSongText" class="italic"></span></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="button" onclick="editRsvpAgain()" class="text-xs uppercase tracking-widest text-goldMain hover:text-goldBright underline cursor-pointer font-sans">
+                                Изменить ответ в записке
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ЭКРАН 8: ФИНАЛЬНЫЙ ЭКРАН (СОЕДИНЕНИЕ ЗАКЛАДОК И БУМАЖНЫХ САМОЛЁТИКОВ)
+        ====================================================================== -->
+        <section id="section-8" data-chapter="Страница VIII · Долго и счастливо" class="min-h-screen py-24 px-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
+
+            <div class="max-w-4xl mx-auto w-full relative z-10">
+
+                <span class="text-xs sm:text-sm uppercase tracking-[0.35em] text-goldMain font-sans">Последняя страница дневника</span>
+
+                <!-- Интерактивная сцена: две закладки и два бумажных самолётика соединяются у золотого сердца -->
+                <div id="finalUnionScene" class="relative h-[310px] sm:h-[360px] flex items-center justify-center my-8">
+
+                    <!-- Закладка Максима (слева) -->
+                    <div id="finalCardMaxim" class="w-[150px] sm:w-[190px] h-[235px] sm:h-[290px] rounded-2xl diary-bookmark-card p-3.5 flex flex-col justify-between transition-all duration-1000 ease-out -translate-x-20 sm:-translate-x-32 -rotate-12">
+                        <div class="flex justify-between text-xs font-caveat text-goldBright">
+                            <span>7 «Б»</span><span>✈</span>
+                        </div>
+                        <div class="my-auto text-center">
+                            <div class="text-3xl sm:text-4xl text-goldBright mb-1">✈</div>
+                            <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">МАКСИМ</div>
+                            <div class="font-caveat text-base sm:text-lg text-goldCream">С последней парты</div>
+                        </div>
+                        <div class="text-[11px] font-caveat text-goldBright">Всегда рядом</div>
+                    </div>
+
+                    <!-- Два бумажных самолётика, летящих навстречу друг другу к сердцу -->
+                    <div id="finalPlaneLeft" class="absolute z-20 -translate-x-28 sm:-translate-x-44 -translate-y-28 transition-all duration-1000 ease-out text-goldBright">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 rotate-12 drop-shadow-[0_0_10px_#f7de8b]" viewBox="0 0 64 64" fill="none">
+                            <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.3)" stroke="#fdf5d7" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div id="finalPlaneRight" class="absolute z-20 translate-x-28 sm:translate-x-44 -translate-y-28 transition-all duration-1000 ease-out text-goldBright">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 -scale-x-100 -rotate-12 drop-shadow-[0_0_10px_#f7de8b]" viewBox="0 0 64 64" fill="none">
+                            <path d="M6 30 L58 10 L42 54 L28 38 L58 10 L22 34 Z" fill="rgba(253,245,215,0.3)" stroke="#fdf5d7" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <!-- Сияющее Золотое Сердце в центре -->
+                    <button type="button" onclick="triggerLoveFirework(event)" title="Нажмите, чтобы зажечь звёздный салют" class="absolute z-30 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-powderBurgundy via-inkTwilight to-nightBlack border-2 border-goldBright flex items-center justify-center shadow-[0_0_40px_rgba(247,222,139,0.85)] heart-pulse cursor-pointer group">
+                        <svg class="w-11 h-11 sm:w-13 sm:h-13 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="url(#finalHeartGrad)">
+                            <defs>
+                                <linearGradient id="finalHeartGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fdf5d7"/>
+                                    <stop offset="50%" stop-color="#f7de8b"/>
+                                    <stop offset="100%" stop-color="#b0821c"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Закладка Алины (справа) -->
+                    <div id="finalCardAlina" class="w-[150px] sm:w-[190px] h-[235px] sm:h-[290px] rounded-2xl diary-bookmark-card p-3.5 flex flex-col justify-between transition-all duration-1000 ease-out translate-x-20 sm:translate-x-32 rotate-12">
+                        <div class="flex justify-between text-xs font-caveat text-goldBright">
+                            <span>★</span><span>7 «Б»</span>
+                        </div>
+                        <div class="my-auto text-center">
+                            <div class="text-3xl sm:text-4xl text-goldBright mb-1">★</div>
+                            <div class="font-playfair text-sm sm:text-base text-goldBright font-bold">АЛИНА</div>
+                            <div class="font-caveat text-base sm:text-lg text-goldCream">Отличница у окна</div>
+                        </div>
+                        <div class="text-[11px] font-caveat text-goldBright">И на всю жизнь</div>
+                    </div>
+
+                </div>
+
+                <!-- Надпись золотым тиснением -->
+                <h2 class="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold gold-foil-text leading-tight mt-2">
+                    И жили они долго и счастливо...
+                </h2>
+
+                <p class="mt-4 font-caveat text-3xl sm:text-4xl text-goldBright">
+                    С любовью, Максим и Алина · 14 августа 2027
+                </p>
+
+                <div class="mt-8">
+                    <button type="button" onclick="triggerLoveFirework(event)" class="px-6 py-2.5 rounded-full border border-goldMain/55 hover:border-goldBright text-xs uppercase tracking-[0.22em] text-goldBright bg-inkDeep/75 backdrop-blur-md transition-all cursor-pointer font-sans">
+                        ✦ Запустить бумажный самолётик счастья ✦
+                    </button>
+                </div>
+
+                <footer class="mt-16 pt-6 border-t border-goldMain/20 text-xs text-goldCream/50 tracking-widest uppercase font-sans">
+                    Школьный дневник судьбы · Максим & Алина · 2027
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         JAVASCRIPT: ЖИВОЙ ФОН С САМОЛЁТИКАМИ, МУЗЫКАЛЬНАЯ ШКАТУЛКА, ТАЙМЕР И RSVP
+    ========================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. ЖИВОЙ ДВИЖУЩИЙСЯ СВАДЕБНЫЙ ФОН (HTML5 CANVAS)
+           Сумеречный чернильно-синий и изумрудный фон с тёплым золотом горизонта,
+           мерцающими звёздами, парящими бумажными самолётиками, пылинками мела/золота
+           и интерактивным следом звёздочек за курсором
+        ---------------------------------------------------------------------- */
+        const canvas = document.getElementById('schoolMagicCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const stars = [];
+        const dustParticles = [];
+        const floatingPlanes = [];
+        const cursorTrail = [];
+
+        // Мерцающие звёзды
+        for (let i = 0; i < 115; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.6 + 0.4,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.016 + 0.005
+            });
+        }
+
+        // Светящиеся пылинки школьного мела и золотой пыльцы
+        for (let i = 0; i < 65; i++) {
+            dustParticles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.2 + 0.8,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(Math.random() * 0.45 + 0.15),
+                alpha: Math.random() * 0.65 + 0.2,
+                isChalk: Math.random() > 0.65
+            });
+        }
+
+        // Медленно парящие фоновые бумажные самолётики
+        for (let i = 0; i < 7; i++) {
+            floatingPlanes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 10 + 12,
+                vx: Math.random() * 0.55 + 0.25,
+                vy: -(Math.random() * 0.2 + 0.05),
+                waveOffset: Math.random() * Math.PI * 2,
+                alpha: Math.random() * 0.25 + 0.12
+            });
+        }
+
+        // Вспышка звёздочек и самолётиков в точке (x, y)
+        function spawnStarBurst(x, y, count = 24) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 3.8 + 0.9;
+                cursorTrail.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.4,
+                    size: Math.random() * 3 + 1.4,
+                    life: 1,
+                    decay: Math.random() * 0.02 + 0.014,
+                    isStar: Math.random() > 0.55
+                });
+            }
+        }
+
+        // Интерактивный след из звёздочек за курсором и при касании экрана
+        let lastMoveTime = 0;
+        window.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMoveTime > 26) {
+                spawnStarBurst(e.clientX, e.clientY, 2);
+                lastMoveTime = now;
+            }
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                const now = Date.now();
+                if (now - lastMoveTime > 38) {
+                    spawnStarBurst(e.touches[0].clientX, e.touches[0].clientY, 2);
+                    lastMoveTime = now;
+                }
+            }
+        }, { passive: true });
+
+        // Отрисовка миниатюрного бумажного самолётика на Canvas
+        function drawMiniPaperPlane(x, y, size, angle, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = '#f7de8b';
+            ctx.fillStyle = 'rgba(253, 245, 215, 0.16)';
+            ctx.lineWidth = 1.2;
+
+            ctx.beginPath();
+            ctx.moveTo(-size, 0);
+            ctx.lineTo(size, -size * 0.45);
+            ctx.lineTo(size * 0.35, size * 0.55);
+            ctx.lineTo(-size * 0.1, size * 0.15);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.1, size * 0.15);
+            ctx.lineTo(size, -size * 0.45);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        let tick = 0;
+
+        function renderBackground() {
+            tick += 0.015;
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Сумеречный переход: чернильно-синий и изумрудный наверху -> тёплое золото заката у горизонта
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+            skyGrad.addColorStop(0, '#06101c');
+            skyGrad.addColorStop(0.45, '#0b2232');
+            skyGrad.addColorStop(0.78, '#0f3632');
+            skyGrad.addColorStop(1, '#262319');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Мягкое тёплое золотое сияние заката у нижней кромки
+            const sunsetGlow = ctx.createRadialGradient(
+                width * 0.5 + Math.sin(tick * 0.25) * 80,
+                height * 0.98,
+                20,
+                width * 0.5,
+                height * 0.98,
+                width * 0.65
+            );
+            sunsetGlow.addColorStop(0, 'rgba(217, 179, 76, 0.20)');
+            sunsetGlow.addColorStop(0.5, 'rgba(176, 130, 28, 0.07)');
+            sunsetGlow.addColorStop(1, 'rgba(7, 18, 30, 0)');
+            ctx.fillStyle = sunsetGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // 2. Мерцающие звёзды
+            for (let s of stars) {
+                s.phase += s.speed;
+                const a = 0.25 + (Math.sin(s.phase) + 1) * 0.37;
+                ctx.fillStyle = `rgba(253, 245, 215, ${a})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 3. Медленно парящие бумажные самолётики
+            for (let p of floatingPlanes) {
+                p.x += p.vx;
+                p.y += p.vy + Math.sin(tick + p.waveOffset) * 0.25;
+                const tiltAngle = Math.cos(tick + p.waveOffset) * 0.14 - 0.12;
+
+                if (p.x > width + 40) {
+                    p.x = -40;
+                    p.y = Math.random() * height;
+                }
+                if (p.y < -40) {
+                    p.y = height + 40;
+                }
+                drawMiniPaperPlane(p.x, p.y, p.size, tiltAngle, p.alpha);
+            }
+
+            // 4. Светящиеся пылинки мела и золотой пыльцы
+            for (let d of dustParticles) {
+                d.y += d.vy;
+                d.x += d.vx + Math.sin(tick * 1.4 + d.y * 0.015) * 0.3;
+
+                if (d.y < -10) {
+                    d.y = height + 10;
+                    d.x = Math.random() * width;
+                }
+                if (d.x < -10) d.x = width + 10;
+                if (d.x > width + 10) d.x = -10;
+
+                const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 2.5);
+                if (d.isChalk) {
+                    g.addColorStop(0, `rgba(245, 248, 255, ${d.alpha * 0.85})`);
+                    g.addColorStop(1, 'rgba(245, 248, 255, 0)');
+                } else {
+                    g.addColorStop(0, `rgba(253, 245, 215, ${d.alpha})`);
+                    g.addColorStop(0.5, `rgba(217, 179, 76, ${d.alpha * 0.45})`);
+                    g.addColorStop(1, 'rgba(217, 179, 76, 0)');
+                }
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r * 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 5. Интерактивный след из звёздочек за курсором
+            for (let i = cursorTrail.length - 1; i >= 0; i--) {
+                const sp = cursorTrail[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.025;
+                sp.life -= sp.decay;
+
+                if (sp.life <= 0) {
+                    cursorTrail.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = sp.life;
+                if (sp.isStar) {
+                    ctx.fillStyle = '#fdf5d7';
+                    ctx.font = `${sp.size * 4}px serif`;
+                    ctx.fillText('✦', sp.x, sp.y);
+                } else {
+                    ctx.fillStyle = '#f7de8b';
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            requestAnimationFrame(renderBackground);
+        }
+
+        /* ---------------------------------------------------------------------
+           2. МУЗЫКАЛЬНАЯ ШКАТУЛКА / НЕЖНОЕ ФОРТЕПИАНО (WEB AUDIO API)
+        ---------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isBoxPlaying = false;
+        let boxTimer = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Одиночная нота музыкальной шкатулки
+        function playMusicNote(freq = 587.33) {
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.075, audioCtx.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.65);
+            } catch (e) {}
+        }
+
+        // Переключение фоновой колыбельной-вальса музыкальной шкатулки
+        function toggleMusicBox(forceStart = false) {
+            ensureAudio();
+            const iconOff = document.getElementById('soundIconOff');
+            const iconOn = document.getElementById('soundIconOn');
+
+            if (!isBoxPlaying || forceStart) {
+                if (isBoxPlaying) return;
+                isBoxPlaying = true;
+                iconOff.classList.add('hidden');
+                iconOn.classList.remove('hidden');
+
+                // Нежная мелодия в стиле школьного вальса и музыкальной шкатулки
+                const melody = [
+                    523.25, 659.25, 783.99, 659.25,
+                    587.33, 698.46, 880.00, 698.46,
+                    493.88, 587.33, 783.99, 587.33,
+                    523.25, 659.25, 1046.50, 783.99
+                ];
+                let idx = 0;
+
+                const stepNote = () => {
+                    if (!isBoxPlaying) return;
+                    playMusicNote(melody[idx % melody.length]);
+                    idx++;
+                };
+
+                stepNote();
+                boxTimer = setInterval(stepNote, 780);
+            } else {
+                isBoxPlaying = false;
+                iconOn.classList.add('hidden');
+                iconOff.classList.remove('hidden');
+                clearInterval(boxTimer);
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           3. ИНТЕРАКТИВНЫЕ ДЕЙСТВИЯ, 3D-НАКЛОН КАРТОЧЕК И ОТКРЫТИЕ ДНЕВНИКА
+        ---------------------------------------------------------------------- */
+        function openSchoolDiary(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            // Взрыв звёздочек и запуск мелодии шкатулки
+            spawnStarBurst(cx, cy, 45);
+            playMusicNote(523.25);
+            setTimeout(() => playMusicNote(659.25), 130);
+            setTimeout(() => playMusicNote(783.99), 260);
+            setTimeout(() => playMusicNote(1046.50), 390);
+
+            const target = document.getElementById('section-2');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function sparkleBookmark(event) {
+            spawnStarBurst(event.clientX, event.clientY, 24);
+            playMusicNote(698.46);
+        }
+
+        // 3D-эффект наклона карточек при наведении
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -7;
+                const rotateY = ((x - centerX) / centerX) * 7;
+
+                card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        /* ---------------------------------------------------------------------
+           4. ЖИВОЙ ОБРАТНЫЙ ОТСЧЁТ ДО 14 АВГУСТА 2027 (15:30)
+        ---------------------------------------------------------------------- */
+        const targetWeddingDate = new Date('2027-08-14T15:30:00').getTime();
+
+        function updateWeddingTimer() {
+            const now = Date.now();
+            const diff = Math.max(0, targetWeddingDate - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateWeddingTimer, 1000);
+        updateWeddingTimer();
+
+        /* ---------------------------------------------------------------------
+           5. ДРЕСС-КОД: ИНТЕРАКТИВНЫЕ СВОТЧИ ЦВЕТОВ
+        ---------------------------------------------------------------------- */
+        const dressHints = {
+            sage: '✦ Шалфейный и изумрудный — глубокие оттенки летнего сада у пруда, идеально смотрятся в летящем шёлке, шифоне и костюмах.',
+            gold: '✦ Тёплое золото — сияние августовского заката и звёздной пыли: прекрасно подойдёт для вечерних платьев, украшений и галстуков.',
+            burgundy: '✦ Пудрово-бордовый — благородный оттенок спелых ягод и бархата, добавляющий образу романтичной глубины.',
+            black: '✦ Классический чёрный — вечная элегантность сумеречного неба: безупречен для мужских костюмов и лаконичных вечерних платьев.',
+            cream: '✦ Молочный — нежный оттенок страниц старого дневника и летнего рассвета: отлично подходит для сорочек, жилетов и платьев подружек.'
+        };
+
+        function selectDressSwatch(key) {
+            document.querySelectorAll('.swatch-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-goldBright');
+                if (btn.dataset.swatch === key) {
+                    btn.classList.add('ring-2', 'ring-goldBright');
+                }
+            });
+            const hintBox = document.getElementById('swatchHintBox');
+            if (hintBox && dressHints[key]) {
+                hintBox.textContent = dressHints[key];
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           6. КОПИРОВАНИЕ АДРЕСА ПЛОЩАДКИ (БЕЗ ALERT)
+        ---------------------------------------------------------------------- */
+        function copyVenueAddress() {
+            const addr = document.getElementById('venueAddressText').textContent;
+            const helper = document.createElement('textarea');
+            helper.value = addr;
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            document.body.removeChild(helper);
+
+            const label = document.getElementById('copyBtnLabel');
+            const prev = label.textContent;
+            label.textContent = 'Адрес скопирован ✦';
+            playMusicNote(783.99);
+
+            setTimeout(() => {
+                label.textContent = prev;
+            }, 2500);
+        }
+
+        /* ---------------------------------------------------------------------
+           7. ОТКРЫТКА-ЗАПИСКА RSVP -> «СЧАСТЛИВЫЙ БИЛЕТ НА СВАДЬБУ»
+        ---------------------------------------------------------------------- */
+        function adjustGuests(delta) {
+            const input = document.getElementById('guestCountInput');
+            let num = parseInt(input.value, 10) + delta;
+            if (num < 1) num = 1;
+            if (num > 6) num = 6;
+            input.value = num;
+        }
+
+        function toggleGuestCounter(attending) {
+            const wrap = document.getElementById('guestCounterWrapper');
+            wrap.style.opacity = attending ? '1' : '0.35';
+            wrap.style.pointerEvents = attending ? 'auto' : 'none';
+        }
+
+        function submitSchoolRsvp(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const count = document.getElementById('guestCountInput').value;
+            const wishes = document.getElementById('guestWishes').value.trim();
+
+            const boxRect = document.getElementById('rsvpCardContainer').getBoundingClientRect();
+            spawnStarBurst(boxRect.left + boxRect.width / 2, boxRect.top + boxRect.height / 2, 55);
+            playMusicNote(523.25);
+            setTimeout(() => playMusicNote(659.25), 140);
+            setTimeout(() => playMusicNote(783.99), 280);
+
+            document.getElementById('rsvpForm').classList.add('hidden');
+            const ticket = document.getElementById('luckyTicketView');
+            ticket.classList.remove('hidden');
+
+            document.getElementById('ticketGuestName').textContent = name;
+
+            if (attendance === 'yes') {
+                document.getElementById('ticketTitle').textContent = `Ура, ${name}! Вы в списке класса!`;
+                document.getElementById('ticketSubtitle').textContent =
+                    'Ваш счастливый билет выписан — до встречи у старой оранжереи!';
+                document.getElementById('ticketGuestsLine').innerHTML =
+                    `<strong class="text-goldBright">Количество мест:</strong> ${count}`;
+            } else {
+                document.getElementById('ticketTitle').textContent = `Спасибо за весточку, ${name}!`;
+                document.getElementById('ticketSubtitle').textContent =
+                    'Нам будет очень вас не хватать, но мы обязательно созвонимся и поделимся воспоминаниями!';
+                document.getElementById('ticketGuestsLine').innerHTML =
+                    `<strong class="text-goldBright">Статус:</strong> Мысленно с молодожёнами`;
+            }
+
+            if (wishes) {
+                document.getElementById('ticketSongLine').classList.remove('hidden');
+                document.getElementById('ticketSongText').textContent = `«${wishes}»`;
+            } else {
+                document.getElementById('ticketSongLine').classList.add('hidden');
+            }
+        }
+
+        function editRsvpAgain() {
+            document.getElementById('luckyTicketView').classList.add('hidden');
+            document.getElementById('rsvpForm').classList.remove('hidden');
+        }
+
+        /* ---------------------------------------------------------------------
+           8. ФИНАЛЬНЫЙ САЛЮТ ЛЮБВИ И СОЕДИНЕНИЕ ЗАКЛАДОК
+        ---------------------------------------------------------------------- */
+        function triggerLoveFirework(event) {
+            const x = event ? event.clientX : width / 2;
+            const y = event ? event.clientY : height / 2;
+            spawnStarBurst(x, y, 60);
+            playMusicNote(659.25);
+            setTimeout(() => playMusicNote(880.00), 130);
+            setTimeout(() => playMusicNote(1046.50), 260);
+        }
+
+        /* ---------------------------------------------------------------------
+           9. ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ И НАВИГАЦИЯ ПО ГЛАВАМ
+        ---------------------------------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+        const sections = document.querySelectorAll('section[data-chapter]');
+        const chapterTitle = document.getElementById('chapterTitle');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const name = entry.target.getAttribute('data-chapter');
+                    if (chapterTitle && name) {
+                        chapterTitle.textContent = name;
+                    }
+
+                    const activeIdx = Array.from(sections).indexOf(entry.target);
+                    navDots.forEach((dot, i) => {
+                        const circle = dot.querySelector('span:last-child');
+                        if (i === activeIdx) {
+                            circle.classList.add('bg-goldMain', 'shadow-[0_0_8px_#f7de8b]');
+                            circle.classList.remove('bg-inkDeep');
+                        } else {
+                            circle.classList.remove('bg-goldMain', 'shadow-[0_0_8px_#f7de8b]');
+                            circle.classList.add('bg-inkDeep');
+                        }
+                    });
+
+                    // В финальной секции соединяем закладки и самолётики Максима и Алины у сердца
+                    if (entry.target.id === 'section-8') {
+                        const cardM = document.getElementById('finalCardMaxim');
+                        const cardA = document.getElementById('finalCardAlina');
+                        const planeL = document.getElementById('finalPlaneLeft');
+                        const planeR = document.getElementById('finalPlaneRight');
+
+                        if (cardM && cardA) {
+                            cardM.classList.remove('-translate-x-20', 'sm:-translate-x-32', '-rotate-12');
+                            cardM.classList.add('-translate-x-3', 'sm:-translate-x-5', '-rotate-3');
+                            cardA.classList.remove('translate-x-20', 'sm:translate-x-32', 'rotate-12');
+                            cardA.classList.add('translate-x-3', 'sm:translate-x-5', 'rotate-3');
+                        }
+                        if (planeL && planeR) {
+                            planeL.classList.remove('-translate-x-28', 'sm:-translate-x-44', '-translate-y-28');
+                            planeL.classList.add('-translate-x-10', '-translate-y-16');
+                            planeR.classList.remove('translate-x-28', 'sm:translate-x-44', '-translate-y-28');
+                            planeR.classList.add('translate-x-10', '-translate-y-16');
+                        }
+                        spawnStarBurst(width / 2, height / 2, 35);
+                    }
+                }
+            });
+        }, { threshold: 0.35 });
+
+        sections.forEach(sec => sectionObserver.observe(sec));
+
+        window.addEventListener('scroll', () => {
+            const top = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = max > 0 ? (top / max) * 100 : 0;
+            document.getElementById('diaryProgressBar').style.width = `${pct}%`;
+        }, { passive: true });
+
+        window.onload = function () {
+            renderBackground();
+        };
+    </script>
+</body>
+</html>
