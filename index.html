@@ -217,39 +217,64 @@
     background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
   }
 
-  /* Плавные анимации появления секций и элементов */
+  /* Плавное всплытие секций и элементов */
   .reveal {
     opacity: 0;
-    transform: translateY(34px) scale(0.985);
-    filter: blur(4px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 1s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(42px);
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-
-  .reveal-stagger {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible .reveal-stagger {
-    opacity: 1;
     transform: translateY(0);
   }
-  .reveal.visible .reveal-stagger:nth-child(1) { transition-delay: 0.08s; }
-  .reveal.visible .reveal-stagger:nth-child(2) { transition-delay: 0.18s; }
-  .reveal.visible .reveal-stagger:nth-child(3) { transition-delay: 0.28s; }
-  .reveal.visible .reveal-stagger:nth-child(4) { transition-delay: 0.38s; }
-  .reveal.visible .reveal-stagger:nth-child(5) { transition-delay: 0.48s; }
+
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .reveal-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .reveal.visible .reveal-item:nth-child(1) { transition-delay: 0.08s; }
+  .reveal.visible .reveal-item:nth-child(2) { transition-delay: 0.18s; }
+  .reveal.visible .reveal-item:nth-child(3) { transition-delay: 0.28s; }
+  .reveal.visible .reveal-item:nth-child(4) { transition-delay: 0.38s; }
+  .reveal.visible .reveal-item:nth-child(5) { transition-delay: 0.48s; }
+
+  /* Переливание золотого блика на картах с фото */
+  .shimmer-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-card::after {
+    content: '';
+    position: absolute;
+    top: -55%;
+    left: -130%;
+    width: 72%;
+    height: 210%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 244, 194, 0.34),
+      transparent
+    );
+    transform: rotate(24deg);
+    animation: cardSweep 5.2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 4;
+  }
+  @keyframes cardSweep {
+    0%, 52% { left: -130%; }
+    100% { left: 165%; }
+  }
 
   /* =========================================================
-     1. ПЕРВЫЙ ЭКРАН (РАЗДВИНУТЫЕ КАРТОЧКИ + ХВОСТИКИ Д И У)
+     1. ПЕРВЫЙ ЭКРАН
   ========================================================= */
   .hero {
     min-height: 100svh;
@@ -267,7 +292,7 @@
     z-index: 2;
     margin-bottom: 20px;
     opacity: 0;
-    animation: fadeDown 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+    animation: floatUpHero 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.15s;
   }
 
   .hero-book-title {
@@ -309,9 +334,9 @@
     border: 1.8px solid var(--gold-primary);
     box-shadow:
       0 18px 38px rgba(0, 0, 0, 0.78),
-      0 0 22px rgba(212, 175, 55, 0.25);
+      0 0 24px rgba(212, 175, 55, 0.3),
+      inset 0 0 14px rgba(212, 175, 55, 0.22);
     padding: 6px;
-    overflow: hidden;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -319,7 +344,7 @@
     content: '';
     position: absolute;
     inset: 4px;
-    border: 1px solid rgba(247, 224, 139, 0.42);
+    border: 1px solid rgba(247, 224, 139, 0.45);
     border-radius: 12px;
     pointer-events: none;
     z-index: 3;
@@ -327,15 +352,15 @@
 
   .hero-photo-left {
     opacity: 0;
-    transform: translate(-108px, 20px) rotate(-12deg) scale(0.88);
-    animation: dealLeft 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
+    transform: translate(-108px, 32px) rotate(-12deg) scale(0.9);
+    animation: dealLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
     z-index: 2;
   }
 
   .hero-photo-right {
     opacity: 0;
-    transform: translate(108px, 20px) rotate(12deg) scale(0.88);
-    animation: dealRight 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.65s;
+    transform: translate(108px, 32px) rotate(12deg) scale(0.9);
+    animation: dealRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.6s;
     z-index: 3;
   }
 
@@ -405,7 +430,7 @@
     line-height: 1.5;
     margin-bottom: 6px;
     opacity: 0;
-    animation: fadeUp 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.95s;
+    animation: floatUpHero 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.9s;
   }
 
   .hero-names {
@@ -418,7 +443,7 @@
     color: var(--text-light);
     margin-bottom: 24px;
     opacity: 0;
-    animation: fadeUp 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.2s;
+    animation: floatUpHero 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.15s;
   }
 
   .magic-btn {
@@ -444,19 +469,15 @@
       0 0 20px rgba(212, 175, 55, 0.38);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     opacity: 0;
-    animation: fadeUp 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.4s;
+    animation: floatUpHero 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.35s;
   }
 
   .magic-btn:active {
     transform: scale(0.97);
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-16px); }
+  @keyframes floatUpHero {
+    from { opacity: 0; transform: translateY(26px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -1008,10 +1029,10 @@
   }
 
   /* =========================================================
-     8. ФИНАЛ + ИНТЕРАКТИВНОЕ ЗВЁЗДНОЕ НЕБО
+     8. ФИНАЛ (ЕДИНЫЙ ФОН ПРИГЛАШЕНИЯ + ПЛАВНОЕ СВЕДЕНИЕ КАРТ)
   ========================================================= */
   .finale {
-    min-height: 78svh;
+    min-height: 72svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1019,26 +1040,6 @@
     text-align: center;
     padding: 56px 16px 84px;
     position: relative;
-    overflow: hidden;
-  }
-
-  #finale-sky-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    cursor: pointer;
-  }
-
-  .finale-content {
-    position: relative;
-    z-index: 2;
-    pointer-events: none;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
   }
 
   .finale-union-stage {
@@ -1046,10 +1047,25 @@
     width: 100%;
     max-width: 370px;
     height: 216px;
-    margin: 0 auto 22px;
+    margin: 0 auto 24px;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .finale-aura {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(247, 224, 139, 0.22) 0%, rgba(212, 175, 55, 0.05) 55%, transparent 75%);
+    animation: auraPulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    50% { transform: scale(1.08); opacity: 1; }
   }
 
   .finale-photo-card {
@@ -1059,26 +1075,38 @@
     border-radius: 14px;
     background: linear-gradient(155deg, #0c3629 0%, #051811 65%, #230911 100%);
     border: 1.6px solid var(--gold-bright);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.72),
+      0 0 20px rgba(212, 175, 55, 0.26);
     padding: 6px;
-    overflow: hidden;
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .finale-photo-card::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(247, 224, 139, 0.42);
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 3;
   }
 
   .finale-card-left {
-    transform: translateX(-86px) rotate(-8deg);
+    transform: translate(-96px, 28px) rotate(-10deg);
     z-index: 2;
   }
   .finale-card-right {
-    transform: translateX(86px) rotate(8deg);
+    transform: translate(96px, 28px) rotate(10deg);
     z-index: 3;
   }
 
   .finale.united .finale-card-left {
-    transform: translateX(-64px) rotate(-3deg);
+    transform: translate(-64px, 0px) rotate(-3deg);
   }
   .finale.united .finale-card-right {
-    transform: translateX(64px) rotate(3deg);
+    transform: translate(64px, 0px) rotate(3deg);
   }
 
   .finale-quote {
@@ -1094,15 +1122,6 @@
     font-size: 1.15rem;
     color: var(--text-muted);
     line-height: 1.55;
-  }
-
-  .finale-sky-hint {
-    margin-top: 14px;
-    font-family: var(--font-body);
-    font-style: italic;
-    font-size: 0.92rem;
-    color: var(--gold-primary);
-    opacity: 0.85;
   }
 
   .toast {
@@ -1146,7 +1165,7 @@
       </div>
 
       <div class="hero-photos-stage">
-        <div class="hero-photo-frame hero-photo-left">
+        <div class="hero-photo-frame hero-photo-left shimmer-card">
           <div class="photo-card-inner">
             <img src="images/men.jpg" alt="Александр">
             <div class="photo-caption-bar">
@@ -1155,7 +1174,7 @@
           </div>
         </div>
 
-        <div class="hero-photo-frame hero-photo-right">
+        <div class="hero-photo-frame hero-photo-right shimmer-card">
           <div class="photo-card-inner">
             <img src="images/women.jpg" alt="Василиса">
             <div class="photo-caption-bar">
@@ -1173,14 +1192,14 @@
 
     <!-- 2. НАША ИСТОРИЯ -->
     <section id="story" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан I • Предначертание</span>
         <h2 class="section-title gold-foil">Наша история</h2>
         <div class="ornate-divider"></div>
       </div>
 
       <div class="story-stack">
-        <div class="story-scroll reveal-stagger">
+        <div class="story-scroll reveal-item">
           <p>
             Говорят, у каждой души в бескрайней Вселенной есть своя карта-близнец. Долгие годы мы шли навстречу друг другу сквозь туманы городов, случайные повороты и тишину ночей.
           </p>
@@ -1192,10 +1211,10 @@
           </p>
         </div>
 
-        <div class="cards-pair-mobile reveal-stagger">
+        <div class="cards-pair-mobile reveal-item">
           <div class="tarot-flip-wrapper">
             <div class="tarot-flip-inner">
-              <div class="tarot-face">
+              <div class="tarot-face shimmer-card">
                 <span class="card-numeral">IV • Король</span>
                 <div class="card-person-name">Александр</div>
                 <span class="card-hint">Нажмите, чтобы прочесть</span>
@@ -1212,7 +1231,7 @@
 
           <div class="tarot-flip-wrapper">
             <div class="tarot-flip-inner">
-              <div class="tarot-face">
+              <div class="tarot-face shimmer-card">
                 <span class="card-numeral">III • Королева</span>
                 <div class="card-person-name">Василиса</div>
                 <span class="card-hint">Нажмите, чтобы прочесть</span>
@@ -1232,46 +1251,46 @@
 
     <!-- 3. ДАТА И ОБРАТНЫЙ ОТСЧЁТ -->
     <section id="date" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан II • Час Встречи</span>
         <h2 class="section-title gold-foil">Дата и время</h2>
         <div class="ornate-divider"></div>
       </div>
 
-      <div class="oracle-panel">
+      <div class="oracle-panel reveal-item">
         <div class="oracle-date-list">
-          <div class="oracle-stat reveal-stagger">
+          <div class="oracle-stat reveal-item">
             <div class="oracle-stat-label">День торжества</div>
             <div class="oracle-stat-value">21 Августа 2027</div>
           </div>
-          <div class="oracle-stat reveal-stagger">
+          <div class="oracle-stat reveal-item">
             <div class="oracle-stat-label">Сбор гостей</div>
             <div class="oracle-stat-value">16:00</div>
           </div>
-          <div class="oracle-stat reveal-stagger">
+          <div class="oracle-stat reveal-item">
             <div class="oracle-stat-label">Место</div>
             <div class="oracle-stat-value">Усадьба «Изумрудный замок»</div>
           </div>
         </div>
 
-        <p style="font-size:1.05rem; color:var(--text-muted); margin-bottom:6px;">
+        <p class="reveal-item" style="font-size:1.05rem; color:var(--text-muted); margin-bottom:6px;">
           До начала нашего праздника осталось:
         </p>
 
         <div class="countdown-grid" id="countdown">
-          <div class="countdown-card reveal-stagger">
+          <div class="countdown-card reveal-item">
             <span class="countdown-num" id="cd-days">000</span>
             <span class="countdown-unit">Дней</span>
           </div>
-          <div class="countdown-card reveal-stagger">
+          <div class="countdown-card reveal-item">
             <span class="countdown-num" id="cd-hours">00</span>
             <span class="countdown-unit">Часов</span>
           </div>
-          <div class="countdown-card reveal-stagger">
+          <div class="countdown-card reveal-item">
             <span class="countdown-num" id="cd-mins">00</span>
             <span class="countdown-unit">Минут</span>
           </div>
-          <div class="countdown-card reveal-stagger">
+          <div class="countdown-card reveal-item">
             <span class="countdown-num" id="cd-secs">00</span>
             <span class="countdown-unit">Секунд</span>
           </div>
@@ -1281,14 +1300,14 @@
 
     <!-- 4. ПРОГРАММА ДНЯ -->
     <section id="program" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан III • Хроника Вечера</span>
         <h2 class="section-title gold-foil">Программа дня</h2>
         <div class="ornate-divider"></div>
       </div>
 
       <div class="timeline">
-        <div class="timeline-item reveal-stagger">
+        <div class="timeline-item reveal-item">
           <div class="timeline-node"></div>
           <div class="timeline-card">
             <div class="timeline-time">16:00</div>
@@ -1297,7 +1316,7 @@
           </div>
         </div>
 
-        <div class="timeline-item reveal-stagger">
+        <div class="timeline-item reveal-item">
           <div class="timeline-node"></div>
           <div class="timeline-card">
             <div class="timeline-time">17:00</div>
@@ -1306,7 +1325,7 @@
           </div>
         </div>
 
-        <div class="timeline-item reveal-stagger">
+        <div class="timeline-item reveal-item">
           <div class="timeline-node"></div>
           <div class="timeline-card">
             <div class="timeline-time">18:00</div>
@@ -1315,7 +1334,7 @@
           </div>
         </div>
 
-        <div class="timeline-item reveal-stagger">
+        <div class="timeline-item reveal-item">
           <div class="timeline-node"></div>
           <div class="timeline-card">
             <div class="timeline-time">20:30</div>
@@ -1324,7 +1343,7 @@
           </div>
         </div>
 
-        <div class="timeline-item reveal-stagger">
+        <div class="timeline-item reveal-item">
           <div class="timeline-node"></div>
           <div class="timeline-card">
             <div class="timeline-time">21:30</div>
@@ -1337,7 +1356,7 @@
 
     <!-- 5. ДРЕСС-КОД -->
     <section id="dresscode" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан IV • Палитра Вечера</span>
         <h2 class="section-title gold-foil">Дресс-код</h2>
         <div class="ornate-divider"></div>
@@ -1347,26 +1366,26 @@
       </div>
 
       <div class="palette-row">
-        <div class="swatch-item reveal-stagger" data-color-note="Изумрудный — глубина чувств, гармония и природная свежесть.">
+        <div class="swatch-item reveal-item" data-color-note="Изумрудный — глубина чувств, гармония и природная свежесть.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #1e7c5d, #062b1f);"></div>
           <span class="swatch-name">Изумрудный</span>
         </div>
-        <div class="swatch-item reveal-stagger" data-color-note="Золотой — тепло, благородство и торжественный свет.">
+        <div class="swatch-item reveal-item" data-color-note="Золотой — тепло, благородство и торжественный свет.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #fff0a8, #b88b1e);"></div>
           <span class="swatch-name">Золотой</span>
         </div>
-        <div class="swatch-item reveal-stagger" data-color-note="Бордовый — выразительность, глубина и вечерняя элегантность.">
+        <div class="swatch-item reveal-item" data-color-note="Бордовый — выразительность, глубина и вечерняя элегантность.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #8f1d38, #3b0814);"></div>
           <span class="swatch-name">Бордовый</span>
         </div>
-        <div class="swatch-item reveal-stagger" data-color-note="Чёрный — строгая классика и контраст для золотых акцентов.">
+        <div class="swatch-item reveal-item" data-color-note="Чёрный — строгая классика и контраст для золотых акцентов.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #2c302e, #050606);"></div>
           <span class="swatch-name">Чёрный</span>
         </div>
       </div>
 
       <div class="dress-stack">
-        <div class="dress-card reveal-stagger">
+        <div class="dress-card reveal-item">
           <h3>Для Дам</h3>
           <ul class="dress-list">
             <li>Вечерние платья в пол или элегантные миди из шёлка, бархата, атласа или шифона.</li>
@@ -1375,7 +1394,7 @@
           </ul>
         </div>
 
-        <div class="dress-card reveal-stagger">
+        <div class="dress-card reveal-item">
           <h3>Для Кавалеров</h3>
           <ul class="dress-list">
             <li>Классические костюмы или смокинги в чёрном, тёмно-изумрудном или бордовом тонах.</li>
@@ -1388,13 +1407,13 @@
 
     <!-- 6. МЕСТО ПРОВЕДЕНИЯ -->
     <section id="venue" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан V • Локация</span>
         <h2 class="section-title gold-foil">Место проведения</h2>
         <div class="ornate-divider"></div>
       </div>
 
-      <div class="venue-box">
+      <div class="venue-box reveal-item">
         <div class="venue-info">
           <span class="section-arcana" style="margin-bottom:0;">Адрес торжества</span>
           <h3>Усадьба «Изумрудный замок»</h3>
@@ -1418,7 +1437,7 @@
 
     <!-- 7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP) -->
     <section id="rsvp" class="reveal">
-      <div class="section-header">
+      <div class="section-header reveal-item">
         <span class="section-arcana">Аркан VI • Ответ на приглашение</span>
         <h2 class="section-title gold-foil">Подтверждение</h2>
         <div class="ornate-divider"></div>
@@ -1427,7 +1446,7 @@
         </p>
       </div>
 
-      <div class="rsvp-card">
+      <div class="rsvp-card reveal-item">
         <form id="rsvpForm">
           <div class="form-group">
             <label class="form-label" for="guestName">Ваше имя и фамилия</label>
@@ -1479,38 +1498,35 @@
       </div>
     </section>
 
-    <!-- 8. ФИНАЛ С ИНТЕРАКТИВНЫМ ЗВЁЗДНЫМ НЕБОМ -->
+    <!-- 8. ФИНАЛ -->
     <footer class="finale reveal" id="finale">
-      <canvas id="finale-sky-canvas"></canvas>
+      <div class="finale-union-stage reveal-item">
+        <div class="finale-aura"></div>
 
-      <div class="finale-content">
-        <div class="finale-union-stage">
-          <div class="finale-photo-card finale-card-left">
-            <div class="photo-card-inner">
-              <img src="images/men.jpg" alt="Александр">
-              <div class="photo-caption-bar">
-                <div class="photo-caption-title">Александр</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="finale-photo-card finale-card-right">
-            <div class="photo-card-inner">
-              <img src="images/women.jpg" alt="Василиса">
-              <div class="photo-caption-bar">
-                <div class="photo-caption-title">Василиса</div>
-              </div>
+        <div class="finale-photo-card finale-card-left shimmer-card">
+          <div class="photo-card-inner">
+            <img src="images/men.jpg" alt="Александр">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Александр</div>
             </div>
           </div>
         </div>
 
-        <h2 class="finale-quote gold-foil">До встречи в день нашей свадьбы</h2>
-        <p class="finale-sub">
-          С любовью ждём вас разделить этот день с нами.<br>
-          Василиса и Александр • 21.08.2027
-        </p>
-        <div class="finale-sky-hint">Нажмите на звёздное небо, чтобы загадать желание</div>
+        <div class="finale-photo-card finale-card-right shimmer-card">
+          <div class="photo-card-inner">
+            <img src="images/women.jpg" alt="Василиса">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Василиса</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <h2 class="finale-quote gold-foil reveal-item">До встречи в день нашей свадьбы</h2>
+      <p class="finale-sub reveal-item">
+        С любовью ждём вас разделить этот день с нами.<br>
+        Василиса и Александр • 21.08.2027
+      </p>
     </footer>
   </main>
 </div>
@@ -1518,7 +1534,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // 1. Фоновый холст всей страницы
   const canvas = document.getElementById('magic-canvas');
   const ctx = canvas.getContext('2d');
   let width, height;
@@ -1609,136 +1624,12 @@
   }
   animateCanvas();
 
-  // 2. Интерактивное звёздное небо в финале (созвездие + падающие звёзды по тапу)
-  const finaleEl = document.getElementById('finale');
-  const skyCanvas = document.getElementById('finale-sky-canvas');
-  const skyCtx = skyCanvas.getContext('2d');
-  let skyW = 0, skyH = 0;
-  const skyStars = [];
-  const shootingStars = [];
-
-  function resizeSkyCanvas() {
-    skyW = skyCanvas.width = finaleEl.clientWidth;
-    skyH = skyCanvas.height = finaleEl.clientHeight;
-  }
-  window.addEventListener('resize', resizeSkyCanvas);
-  resizeSkyCanvas();
-
-  for (let i = 0; i < 55; i++) {
-    skyStars.push({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.9 + 0.5,
-      twinkle: Math.random() * Math.PI * 2,
-      speed: 0.025 + Math.random() * 0.03
-    });
-  }
-
-  function spawnShootingStar(startX, startY) {
-    shootingStars.push({
-      x: startX ?? Math.random() * skyW * 0.8 + skyW * 0.1,
-      y: startY ?? Math.random() * skyH * 0.4,
-      vx: -4.2 - Math.random() * 2.5,
-      vy: 2.6 + Math.random() * 1.8,
-      life: 1,
-      decay: 0.018 + Math.random() * 0.012
-    });
-  }
-
-  skyCanvas.addEventListener('click', (e) => {
-    const rect = skyCanvas.getBoundingClientRect();
-    spawnShootingStar(e.clientX - rect.left, e.clientY - rect.top);
-    spawnShootingStar(e.clientX - rect.left + 24, e.clientY - rect.top - 12);
-  });
-
-  setInterval(() => {
-    if (finaleEl.classList.contains('visible') && shootingStars.length < 3) {
-      spawnShootingStar();
-    }
-  }, 2400);
-
-  function animateFinaleSky() {
-    if (!skyW || !skyH) resizeSkyCanvas();
-    skyCtx.clearRect(0, 0, skyW, skyH);
-
-    // Мягкое ночное свечение в финале
-    const skyGrad = skyCtx.createRadialGradient(skyW * 0.5, skyH * 0.35, 10, skyW * 0.5, skyH * 0.5, skyH * 0.75);
-    skyGrad.addColorStop(0, 'rgba(212, 175, 55, 0.11)');
-    skyGrad.addColorStop(0.6, 'rgba(13, 59, 44, 0.18)');
-    skyGrad.addColorStop(1, 'rgba(4, 21, 16, 0)');
-    skyCtx.fillStyle = skyGrad;
-    skyCtx.fillRect(0, 0, skyW, skyH);
-
-    // Мерцающие звёзды
-    const absStars = skyStars.map((st) => {
-      st.twinkle += st.speed;
-      const alpha = 0.25 + ((Math.sin(st.twinkle) + 1) / 2) * 0.75;
-      const px = st.x * skyW;
-      const py = st.y * skyH;
-      skyCtx.fillStyle = `rgba(255, 244, 198, ${alpha})`;
-      skyCtx.beginPath();
-      skyCtx.arc(px, py, st.r, 0, Math.PI * 2);
-      skyCtx.fill();
-      return { px, py, alpha };
-    });
-
-    // Тонкие линии созвездия между ближайшими яркими звёздами
-    skyCtx.strokeStyle = 'rgba(247, 224, 139, 0.16)';
-    skyCtx.lineWidth = 0.8;
-    for (let i = 0; i < 12; i++) {
-      const a = absStars[i];
-      const b = absStars[i + 1];
-      if (a && b) {
-        skyCtx.beginPath();
-        skyCtx.moveTo(a.px, a.py);
-        skyCtx.lineTo(b.px, b.py);
-        skyCtx.stroke();
-      }
-    }
-
-    // Падающие звёзды
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const m = shootingStars[i];
-      const tailX = m.x - m.vx * 14;
-      const tailY = m.y - m.vy * 14;
-
-      const trail = skyCtx.createLinearGradient(m.x, m.y, tailX, tailY);
-      trail.addColorStop(0, `rgba(255, 248, 210, ${m.life})`);
-      trail.addColorStop(1, 'rgba(212, 175, 55, 0)');
-
-      skyCtx.strokeStyle = trail;
-      skyCtx.lineWidth = 2;
-      skyCtx.beginPath();
-      skyCtx.moveTo(m.x, m.y);
-      skyCtx.lineTo(tailX, tailY);
-      skyCtx.stroke();
-
-      skyCtx.fillStyle = `rgba(255, 252, 230, ${m.life})`;
-      skyCtx.beginPath();
-      skyCtx.arc(m.x, m.y, 2.2, 0, Math.PI * 2);
-      skyCtx.fill();
-
-      m.x += m.vx;
-      m.y += m.vy;
-      m.life -= m.decay;
-
-      if (m.life <= 0) {
-        shootingStars.splice(i, 1);
-      }
-    }
-
-    requestAnimationFrame(animateFinaleSky);
-  }
-  animateFinaleSky();
-
-  // Переворот карточек истории
   document.querySelectorAll('.tarot-flip-wrapper').forEach((card) => {
     card.addEventListener('click', () => {
       card.classList.toggle('flipped');
     });
   });
 
-  // Обратный отсчёт до 21 августа 2027, 16:00
   const weddingDate = new Date('2027-08-21T16:00:00').getTime();
 
   function updateCountdown() {
@@ -1756,7 +1647,6 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // Появление блоков при прокрутке
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -1765,17 +1655,15 @@
           if (entry.target.id === 'finale') {
             setTimeout(() => {
               entry.target.classList.add('united');
-              spawnShootingStar();
-            }, 350);
+            }, 300);
           }
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.12 }
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  // Уведомления
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
@@ -1797,7 +1685,6 @@
     showToast('Адрес скопирован');
   });
 
-  // Форма RSVP
   let companions = 0;
   const guestCountEl = document.getElementById('guestCount');
   const guestCountLabel = document.getElementById('guestCountLabel');
