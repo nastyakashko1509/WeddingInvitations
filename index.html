@@ -125,7 +125,7 @@
   }
 
   /* =========================================================
-     ПРЕЛОАДЕР / ПЛЕЙСХОЛДЕР ЗАГРУЗКИ
+     ПРЕЛОАДЕР / ПЛЕЙСХОЛДЕР ЗАГРУЗКИ (ТОЛЬКО БУКВЫ И СОЗВЕЗДИЯ)
   ========================================================= */
   .preloader {
     position: fixed;
@@ -149,55 +149,38 @@
     pointer-events: none;
   }
 
-  .preloader-sigil {
-    position: relative;
-    width: 112px;
-    height: 112px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
-
-  .preloader-ring {
+  #preloader-constellations {
     position: absolute;
     inset: 0;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    border-top-color: var(--gold-bright);
-    border-right-color: rgba(212, 175, 55, 0.45);
-    animation: sigilSpin 3.4s linear infinite;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .preloader-ring-inner {
-    position: absolute;
-    inset: 12px;
-    border-radius: 50%;
-    border: 1px dashed rgba(247, 224, 139, 0.45);
-    animation: sigilSpinReverse 5.5s linear infinite;
-  }
-
-  .preloader-core {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #8f1d38, #3d0a16 78%);
-    border: 1.5px solid var(--gold-primary);
-    box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), inset 0 0 14px rgba(255, 240, 179, 0.22);
+  .preloader-content {
+    position: relative;
+    z-index: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    font-family: var(--font-script);
-    font-size: 1.65rem;
-    font-weight: 700;
-    color: var(--gold-bright);
+    text-align: center;
   }
 
-  @keyframes sigilSpin {
-    to { transform: rotate(360deg); }
+  .preloader-letters {
+    font-family: var(--font-script);
+    font-size: clamp(3rem, 13vw, 4.1rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 26px rgba(247, 224, 139, 0.35);
+    animation: lettersPulse 3.2s ease-in-out infinite;
   }
-  @keyframes sigilSpinReverse {
-    to { transform: rotate(-360deg); }
+
+  @keyframes lettersPulse {
+    0%, 100% { transform: scale(0.98); opacity: 0.92; }
+    50% { transform: scale(1.03); opacity: 1; }
   }
 
   .preloader-title {
@@ -1610,19 +1593,18 @@
 </head>
 <body class="is-loading">
 
-<!-- ПЛЕЙСХОЛДЕР / ПРЕЛОАДЕР С УВЕЛИЧЕННЫМ ВРЕМЕНЕМ И ФРАЗАМИ -->
+<!-- ПЛЕЙСХОЛДЕР / ПРЕЛОАДЕР: ТОЛЬКО БУКВЫ И СОЗВЕЗДИЯ -->
 <div class="preloader" id="preloader" aria-live="polite">
-  <div class="preloader-sigil">
-    <div class="preloader-ring"></div>
-    <div class="preloader-ring-inner"></div>
-    <div class="preloader-core">В&amp;А</div>
+  <canvas id="preloader-constellations"></canvas>
+  <div class="preloader-content">
+    <div class="preloader-letters gold-foil">В&amp;А</div>
+    <div class="preloader-title gold-foil">Книга судеб</div>
+    <div class="preloader-status" id="preloaderStatus">Сверяем звёздные карты и предзнаменования...</div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar-fill" id="preloaderBar"></div>
+    </div>
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
   </div>
-  <div class="preloader-title gold-foil">Книга судеб</div>
-  <div class="preloader-status" id="preloaderStatus">Сверяем звёздные карты и предзнаменования...</div>
-  <div class="preloader-bar-wrap">
-    <div class="preloader-bar-fill" id="preloaderBar"></div>
-  </div>
-  <div class="preloader-percent" id="preloaderPercent">0%</div>
 </div>
 
 <canvas id="magic-canvas"></canvas>
@@ -2091,7 +2073,7 @@
       <h2 class="finale-quote gold-foil">До встречи в день нашей свадьбы</h2>
       <p class="finale-sub">
         С любовью ждём вас разделить этот день с нами.<br>
-        Василиса и Александр • 21.08.2027
+        Василиса и Александр
       </p>
 
       <div class="constellation-box" id="constellationBox">
@@ -2106,14 +2088,151 @@
 
 <script>
   /* =========================================================
-     1. ПРЕЛОАДЕР С УВЕЛИЧЕННЫМ ВРЕМЕНЕМ И ФРАЗАМИ
+     1. ПРЕЛОАДЕР С СОЗВЕЗДИЯМИ, ФРАЗАМИ И ЗАГРУЗКОЙ
   ========================================================= */
   (function initPreloader() {
     const preloader = document.getElementById('preloader');
     const barEl = document.getElementById('preloaderBar');
     const percentEl = document.getElementById('preloaderPercent');
     const statusEl = document.getElementById('preloaderStatus');
+    const pCanvas = document.getElementById('preloader-constellations');
+    const pCtx = pCanvas.getContext('2d');
     const imgs = Array.from(document.querySelectorAll('img'));
+
+    let pWidth = 0;
+    let pHeight = 0;
+
+    function resizePreloaderCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pWidth = window.innerWidth;
+      pHeight = window.innerHeight;
+      pCanvas.width = Math.max(1, Math.round(pWidth * dpr));
+      pCanvas.height = Math.max(1, Math.round(pHeight * dpr));
+      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizePreloaderCanvas();
+    window.addEventListener('resize', resizePreloaderCanvas);
+
+    const constellations = [
+      {
+        cx: 0.22, cy: 0.24, scale: 0.14, delay: 0.0,
+        nodes: [
+          [-0.55, -0.35, true], [-0.15, -0.45, false], [0.25, -0.25, true],
+          [0.55, 0.05, false], [0.20, 0.35, true], [-0.25, 0.20, false]
+        ],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 4]]
+      },
+      {
+        cx: 0.78, cy: 0.26, scale: 0.14, delay: 0.18,
+        nodes: [
+          [-0.45, -0.30, false], [-0.10, -0.05, true], [0.30, -0.35, true],
+          [0.50, 0.15, false], [0.10, 0.40, true], [-0.35, 0.25, false]
+        ],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 1]]
+      },
+      {
+        cx: 0.24, cy: 0.76, scale: 0.14, delay: 0.34,
+        nodes: [
+          [-0.40, -0.35, true], [0.05, -0.20, false], [0.45, -0.40, true],
+          [0.25, 0.15, false], [-0.10, 0.42, true], [-0.45, 0.10, false]
+        ],
+        edges: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 0]]
+      },
+      {
+        cx: 0.76, cy: 0.74, scale: 0.14, delay: 0.5,
+        nodes: [
+          [-0.50, -0.15, false], [-0.15, -0.40, true], [0.25, -0.20, true],
+          [0.48, 0.22, false], [0.05, 0.38, true], [-0.32, 0.24, false]
+        ],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [2, 4]]
+      }
+    ];
+
+    const ambientStars = Array.from({ length: 42 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.5 + 0.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.02 + Math.random() * 0.025
+    }));
+
+    let preloaderRunning = true;
+    let pStart = performance.now();
+
+    function drawPreloaderConstellations(now) {
+      if (!preloaderRunning) return;
+      const elapsedSec = (now - pStart) / 1000;
+      pCtx.clearRect(0, 0, pWidth, pHeight);
+
+      ambientStars.forEach((st) => {
+        st.phase += st.speed;
+        const alpha = 0.22 + ((Math.sin(st.phase) + 1) / 2) * 0.58;
+        pCtx.fillStyle = `rgba(255, 245, 200, ${alpha})`;
+        pCtx.beginPath();
+        pCtx.arc(st.x * pWidth, st.y * pHeight, st.r, 0, Math.PI * 2);
+        pCtx.fill();
+      });
+
+      const baseSpan = Math.min(pWidth, pHeight);
+
+      constellations.forEach((c, cIdx) => {
+        const prog = Math.max(0, Math.min(1, (elapsedSec - c.delay) / 1.35));
+        if (prog <= 0) return;
+
+        const centerX = c.cx * pWidth;
+        const centerY = c.cy * pHeight;
+        const radiusScale = baseSpan * c.scale;
+
+        const pts = c.nodes.map(([nx, ny, main]) => ({
+          x: centerX + nx * radiusScale,
+          y: centerY + ny * radiusScale,
+          main
+        }));
+
+        const edgeProgTotal = prog * c.edges.length;
+        c.edges.forEach(([a, b], idx) => {
+          const lp = Math.max(0, Math.min(1, edgeProgTotal - idx));
+          if (lp <= 0) return;
+          const pA = pts[a];
+          const pB = pts[b];
+          const curX = pA.x + (pB.x - pA.x) * lp;
+          const curY = pA.y + (pB.y - pA.y) * lp;
+
+          pCtx.save();
+          pCtx.strokeStyle = `rgba(247, 224, 139, ${0.38 + lp * 0.34})`;
+          pCtx.lineWidth = 1.15;
+          pCtx.beginPath();
+          pCtx.moveTo(pA.x, pA.y);
+          pCtx.lineTo(curX, curY);
+          pCtx.stroke();
+          pCtx.restore();
+        });
+
+        pts.forEach((pt, idx) => {
+          const sp = Math.max(0, Math.min(1, (prog * (pts.length + 1)) - idx));
+          if (sp <= 0) return;
+          const pulse = 0.85 + Math.sin(elapsedSec * 3.2 + cIdx + idx) * 0.15;
+          const glowR = (pt.main ? 11 : 7.5) * sp * pulse;
+
+          const grad = pCtx.createRadialGradient(pt.x, pt.y, 0.4, pt.x, pt.y, glowR);
+          grad.addColorStop(0, `rgba(255, 246, 204, ${0.9 * sp})`);
+          grad.addColorStop(0.5, `rgba(212, 175, 55, ${0.38 * sp})`);
+          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          pCtx.fillStyle = grad;
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, glowR, 0, Math.PI * 2);
+          pCtx.fill();
+
+          pCtx.fillStyle = `rgba(255, 250, 226, ${sp})`;
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, (pt.main ? 2.4 : 1.7) * sp, 0, Math.PI * 2);
+          pCtx.fill();
+        });
+      });
+
+      requestAnimationFrame(drawPreloaderConstellations);
+    }
+    requestAnimationFrame(drawPreloaderConstellations);
 
     const phrases = [
       'Сверяем звёздные карты и предзнаменования...',
@@ -2160,6 +2279,10 @@
         setTimeout(() => {
           preloader.classList.add('hidden');
           document.body.classList.remove('is-loading');
+          setTimeout(() => {
+            preloaderRunning = false;
+            window.removeEventListener('resize', resizePreloaderCanvas);
+          }, 1050);
         }, 420);
       }
     }
@@ -2214,7 +2337,6 @@
 
   /* =========================================================
      5. ФОНОВЫЕ ЗВЁЗДЫ, ЗОЛОТАЯ ПЫЛЬ И ПАДАЮЩИЕ ЗВЁЗДЫ
-     (адаптированы для видимости на мобильных и десктопе)
   ========================================================= */
   const canvas = document.getElementById('magic-canvas');
   const ctx = canvas.getContext('2d');
