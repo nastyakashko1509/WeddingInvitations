@@ -918,7 +918,103 @@
   }
 
   /* =========================================================
-     4. ПРОГРАММА ДНЯ
+     4. МЕСТО ПРОВЕДЕНИЯ
+  ========================================================= */
+  .venue-box {
+    background: linear-gradient(150deg, rgba(10, 41, 31, 0.88), rgba(4, 17, 13, 0.96));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .venue-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    padding: 8px 8px 0;
+  }
+
+  .venue-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.4px solid rgba(212, 175, 55, 0.6);
+    background: #061b14;
+  }
+
+  .venue-photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .venue-info {
+    padding: 22px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .venue-info h3 {
+    font-family: var(--font-script);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.35;
+  }
+
+  .venue-address {
+    font-family: var(--font-body);
+    font-size: 1.14rem;
+    line-height: 1.55;
+    color: var(--text-light);
+  }
+
+  .venue-note {
+    font-family: var(--font-body);
+    font-size: 1.04rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .venue-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    min-height: 46px;
+    width: 100%;
+    border-radius: 50px;
+    border: 1px solid var(--gold-primary);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-bright);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.04rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .btn-outline-gold:active {
+    background: var(--gold-primary);
+    color: #051610;
+  }
+
+  /* =========================================================
+     5. ПРОГРАММА ДНЯ (ТАЙМИНГ)
   ========================================================= */
   .timeline {
     position: relative;
@@ -1003,7 +1099,7 @@
   }
 
   /* =========================================================
-     5. ДРЕСС-КОД + УВЕЛИЧЕННЫЙ ВЕЕР ОБРАЗОВ В РАМКАХ КОНТЕЙНЕРА
+     6. ДРЕСС-КОД + УВЕЛИЧЕННЫЙ ВЕЕР ОБРАЗОВ В РАМКАХ КОНТЕЙНЕРА
   ========================================================= */
   .palette-row {
     display: grid;
@@ -1224,102 +1320,6 @@
     font-size: 1.05rem;
     color: var(--text-light);
     line-height: 1.48;
-  }
-
-  /* =========================================================
-     6. МЕСТО ПРОВЕДЕНИЯ
-  ========================================================= */
-  .venue-box {
-    background: linear-gradient(150deg, rgba(10, 41, 31, 0.88), rgba(4, 17, 13, 0.96));
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 20px;
-    overflow: hidden;
-  }
-
-  .venue-photo-frame {
-    position: relative;
-    width: 100%;
-    height: 215px;
-    padding: 8px 8px 0;
-  }
-
-  .venue-photo-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1.4px solid rgba(212, 175, 55, 0.6);
-    background: #061b14;
-  }
-
-  .venue-photo-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-
-  .venue-info {
-    padding: 22px 18px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .venue-info h3 {
-    font-family: var(--font-script);
-    font-size: 1.9rem;
-    font-weight: 700;
-    color: var(--gold-bright);
-    line-height: 1.35;
-  }
-
-  .venue-address {
-    font-family: var(--font-body);
-    font-size: 1.14rem;
-    line-height: 1.55;
-    color: var(--text-light);
-  }
-
-  .venue-note {
-    font-family: var(--font-body);
-    font-size: 1.04rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
-
-  .venue-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 6px;
-  }
-
-  .btn-outline-gold {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 18px;
-    min-height: 46px;
-    width: 100%;
-    border-radius: 50px;
-    border: 1px solid var(--gold-primary);
-    background: rgba(212, 175, 55, 0.12);
-    color: var(--gold-bright);
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 1.04rem;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .btn-outline-gold:active {
-    background: var(--gold-primary);
-    color: #051610;
   }
 
   /* =========================================================
@@ -1771,10 +1771,49 @@
       </div>
     </section>
 
-    <!-- 4. ПРОГРАММА ДНЯ -->
+    <!-- 4. МЕСТО ПРОВЕДЕНИЯ -->
+    <section id="venue" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан III • Локация</span>
+        <h2 class="section-title gold-foil">Место проведения</h2>
+        <div class="ornate-divider"></div>
+      </div>
+
+      <div class="venue-box anim-astral">
+        <div class="venue-photo-frame shimmer-card">
+          <div class="venue-photo-inner">
+            <img src="images/усадьба.jpg" alt="Усадьба «Изумрудный замок»">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Усадьба «Изумрудный замок»</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="venue-info">
+          <span class="section-arcana" style="margin-bottom:0; opacity:1; transform:none;">Адрес торжества</span>
+          <h3>Усадьба «Изумрудный замок»</h3>
+          <div class="venue-address">
+            Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»
+          </div>
+          <div class="venue-note">
+            От метро «Парк Победы» в 14:45 отправится трансфер. На территории усадьбы есть парковка для гостей.
+          </div>
+          <div class="venue-actions">
+            <a href="https://yandex.ru/maps/?text=Рублёво-Успенское%20шоссе%2018%20км" target="_blank" rel="noopener" class="btn-outline-gold">
+              Построить маршрут
+            </a>
+            <button type="button" class="btn-outline-gold" id="copyAddressBtn">
+              Скопировать адрес
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ПРОГРАММА ДНЯ (ТАЙМИНГ) -->
     <section id="program" class="reveal">
       <div class="section-header">
-        <span class="section-arcana">Аркан III • Хроника Вечера</span>
+        <span class="section-arcana">Аркан IV • Хроника Вечера</span>
         <h2 class="section-title gold-foil">Программа дня</h2>
         <div class="ornate-divider"></div>
       </div>
@@ -1827,10 +1866,10 @@
       </div>
     </section>
 
-    <!-- 5. ДРЕСС-КОД + УВЕЛИЧЕННЫЙ ВЕЕР ОБРАЗОВ -->
+    <!-- 6. ДРЕСС-КОД + УВЕЛИЧЕННЫЙ ВЕЕР ОБРАЗОВ -->
     <section id="dresscode" class="reveal">
       <div class="section-header">
-        <span class="section-arcana">Аркан IV • Палитра Вечера</span>
+        <span class="section-arcana">Аркан V • Палитра Вечера</span>
         <h2 class="section-title gold-foil">Дресс-код</h2>
         <div class="ornate-divider"></div>
         <p style="margin:14px auto 0; font-size:1.08rem; line-height:1.5; color:var(--text-muted);">
@@ -1956,46 +1995,7 @@
         <div class="costume-detail-box">
           <div class="costume-detail-name" id="costumeDetailName">Изумрудный шёлк</div>
           <div class="costume-detail-desc" id="costumeDetailDesc">
-            Платье в пол или летящее миди в глубине изумруда с мягким шёлковым сиянием и золотыми акцентами.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. МЕСТО ПРОВЕДЕНИЯ -->
-    <section id="venue" class="reveal">
-      <div class="section-header">
-        <span class="section-arcana">Аркан V • Локация</span>
-        <h2 class="section-title gold-foil">Место проведения</h2>
-        <div class="ornate-divider"></div>
-      </div>
-
-      <div class="venue-box anim-astral">
-        <div class="venue-photo-frame shimmer-card">
-          <div class="venue-photo-inner">
-            <img src="images/усадьба.jpg" alt="Усадьба «Изумрудный замок»">
-            <div class="photo-caption-bar">
-              <div class="photo-caption-title">Усадьба «Изумрудный замок»</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="venue-info">
-          <span class="section-arcana" style="margin-bottom:0; opacity:1; transform:none;">Адрес торжества</span>
-          <h3>Усадьба «Изумрудный замок»</h3>
-          <div class="venue-address">
-            Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»
-          </div>
-          <div class="venue-note">
-            От метро «Парк Победы» в 14:45 отправится трансфер. На территории усадьбы есть парковка для гостей.
-          </div>
-          <div class="venue-actions">
-            <a href="https://yandex.ru/maps/?text=Рублёво-Успенское%20шоссе%2018%20км" target="_blank" rel="noopener" class="btn-outline-gold">
-              Построить маршрут
-            </a>
-            <button type="button" class="btn-outline-gold" id="copyAddressBtn">
-              Скопировать адрес
-            </button>
+            Глубокие изумрудные оттенки, благородный шёлк или классический костюм с золотыми акцентами.
           </div>
         </div>
       </div>
@@ -2257,13 +2257,11 @@
 
   function spawnShootingStar() {
     const isNarrow = width < 600;
-    // На узких экранах запускаем ближе к центру/левому краю, чтобы полёт был виден целиком
     const startX = isNarrow
       ? width * (0.12 + Math.random() * 0.58)
       : width * (0.08 + Math.random() * 0.76);
     const startY = height * (0.06 + Math.random() * 0.34);
 
-    // Более крутой угол на узком экране, чтобы звезда не уходила вбок за пределы экрана слишком быстро
     const angleDeg = isNarrow ? (48 + Math.random() * 22) : (32 + Math.random() * 20);
     const angle = angleDeg * (Math.PI / 180);
     const speed = isNarrow ? (4.4 + Math.random() * 2.6) : (6.2 + Math.random() * 4.0);
@@ -2467,7 +2465,6 @@
   function layoutFanCards() {
     const total = fanCards.length;
     const stageWidth = fanStage.clientWidth || 320;
-    // Ограничиваем боковой сдвиг так, чтобы крайние карты оставались в пределах сцены и рамки
     const maxShift = Math.max(20, (stageWidth - 132) * 0.34);
     const stepX = Math.min(31, maxShift);
 
@@ -2695,7 +2692,6 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  // Каждая карточка программы дня анимируется ровно тогда, когда сама попадает во вьюпорт
   const timelineObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -2709,7 +2705,6 @@
   );
   document.querySelectorAll('.timeline-item').forEach((item) => timelineObserver.observe(item));
 
-  // Сердечко-созвездие начинает рисоваться только когда блок виден целиком (threshold: 1.0)
   const heartObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
