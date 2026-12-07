@@ -116,8 +116,132 @@
     justify-content: center;
   }
 
+  body.is-loading {
+    overflow: hidden;
+  }
+
   input, textarea, button, select {
     font-family: var(--font-body);
+  }
+
+  /* =========================================================
+     ПРЕЛОАДЕР / ПЛЕЙСХОЛДЕР ЗАГРУЗКИ
+  ========================================================= */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    background: radial-gradient(circle at 50% 42%, #0c3528 0%, #041510 62%, #020907 100%);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+
+  .preloader-sigil {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .preloader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: var(--gold-bright);
+    border-right-color: rgba(212, 175, 55, 0.45);
+    animation: sigilSpin 3.4s linear infinite;
+  }
+
+  .preloader-ring-inner {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(247, 224, 139, 0.45);
+    animation: sigilSpinReverse 5.5s linear infinite;
+  }
+
+  .preloader-core {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8f1d38, #3d0a16 78%);
+    border: 1.5px solid var(--gold-primary);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), inset 0 0 14px rgba(255, 240, 179, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-script);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  @keyframes sigilSpin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes sigilSpinReverse {
+    to { transform: rotate(-360deg); }
+  }
+
+  .preloader-title {
+    font-family: var(--font-script);
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .preloader-status {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.04rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .preloader-bar-wrap {
+    width: min(260px, 78vw);
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(212, 175, 55, 0.16);
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .preloader-bar-fill {
+    height: 100%;
+    width: 8%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold-antique), var(--gold-bright), var(--gold-primary));
+    box-shadow: 0 0 12px rgba(247, 224, 139, 0.6);
+    transition: width 0.25s ease;
+  }
+
+  .preloader-percent {
+    margin-top: 10px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
   }
 
   #magic-canvas {
@@ -215,35 +339,129 @@
     height: 1px;
     margin: 0 auto;
     background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    transform: scaleX(0.2);
+    opacity: 0.35;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
   }
 
-  /* Плавное всплытие секций и элементов */
+  .reveal.visible .ornate-divider {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* =========================================================
+     ХАРАКТЕРНЫЕ АНИМАЦИИ ПОЯВЛЕНИЯ КОМПОНЕНТОВ
+  ========================================================= */
   .reveal {
     opacity: 0;
-    transform: translateY(42px);
-    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(36px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .reveal-item {
+  /* 1. Разворачивание свитка истории */
+  .anim-unroll {
     opacity: 0;
-    transform: translateY(28px) scale(0.98);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: perspective(900px) rotateX(-16deg) scaleY(0.84) translateY(24px);
+    transform-origin: top center;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .reveal.visible .reveal-item {
+  .reveal.visible .anim-unroll {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(900px) rotateX(0deg) scaleY(1) translateY(0);
+    transition-delay: 0.12s;
   }
-  .reveal.visible .reveal-item:nth-child(1) { transition-delay: 0.08s; }
-  .reveal.visible .reveal-item:nth-child(2) { transition-delay: 0.18s; }
-  .reveal.visible .reveal-item:nth-child(3) { transition-delay: 0.28s; }
-  .reveal.visible .reveal-item:nth-child(4) { transition-delay: 0.38s; }
-  .reveal.visible .reveal-item:nth-child(5) { transition-delay: 0.48s; }
+
+  /* 2. Раскрытие парных карт навстречу друг другу */
+  .anim-pair-left {
+    opacity: 0;
+    transform: translateX(-34px) rotate(-6deg) scale(0.94);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .anim-pair-right {
+    opacity: 0;
+    transform: translateX(34px) rotate(6deg) scale(0.94);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .anim-pair-left {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+    transition-delay: 0.22s;
+  }
+  .reveal.visible .anim-pair-right {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+    transition-delay: 0.32s;
+  }
+
+  /* 3. Проявка с золотым свечением (оракул даты и карточки) */
+  .anim-astral {
+    opacity: 0;
+    transform: scale(0.93) translateY(24px);
+    box-shadow: 0 0 0 rgba(247, 224, 139, 0);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 1.2s ease;
+  }
+  .reveal.visible .anim-astral {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65), 0 0 26px rgba(212, 175, 55, 0.16);
+    transition-delay: 0.14s;
+  }
+
+  /* 4. Хроника дня — появление поочерёдно справа с лёгким наклоном */
+  .anim-chronicle {
+    opacity: 0;
+    transform: translateX(26px) rotate(1.2deg);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .anim-chronicle {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  .reveal.visible .timeline-item:nth-child(1) .anim-chronicle { transition-delay: 0.10s; }
+  .reveal.visible .timeline-item:nth-child(2) .anim-chronicle { transition-delay: 0.22s; }
+  .reveal.visible .timeline-item:nth-child(3) .anim-chronicle { transition-delay: 0.34s; }
+  .reveal.visible .timeline-item:nth-child(4) .anim-chronicle { transition-delay: 0.46s; }
+  .reveal.visible .timeline-item:nth-child(5) .anim-chronicle { transition-delay: 0.58s; }
+
+  /* 5. Самоцветы палитры — всплытие с пружинкой */
+  .anim-gem {
+    opacity: 0;
+    transform: translateY(22px) scale(0.76) rotate(-14deg);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.34, 1.48, 0.64, 1);
+  }
+  .reveal.visible .palette-row .anim-gem:nth-child(1) { transition-delay: 0.08s; }
+  .reveal.visible .palette-row .anim-gem:nth-child(2) { transition-delay: 0.16s; }
+  .reveal.visible .palette-row .anim-gem:nth-child(3) { transition-delay: 0.24s; }
+  .reveal.visible .palette-row .anim-gem:nth-child(4) { transition-delay: 0.32s; }
+  .reveal.visible .anim-gem {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+
+  /* 6. Печать RSVP — эффектное приземление */
+  .anim-seal {
+    opacity: 0;
+    transform: scale(1.12) translateY(20px);
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible .anim-seal {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition-delay: 0.16s;
+  }
 
   /* Переливание золотого блика на картах с фото */
   .shimmer-card {
@@ -613,7 +831,6 @@
     border-radius: 20px;
     padding: 28px 16px;
     text-align: center;
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
   }
 
   .oracle-date-list {
@@ -696,6 +913,13 @@
     bottom: 8px;
     width: 1.5px;
     background: linear-gradient(180deg, transparent, var(--gold-primary) 12%, var(--gold-primary) 88%, transparent);
+    transform: scaleY(0.1);
+    transform-origin: top center;
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.visible .timeline::before {
+    transform: scaleY(1);
   }
 
   .timeline-item {
@@ -751,7 +975,7 @@
   }
 
   /* =========================================================
-     5. ДРЕСС-КОД
+     5. ДРЕСС-КОД + ОРАКУЛ ОБРАЗОВ (ВЕЕР КОСТЮМОВ)
   ========================================================= */
   .palette-row {
     display: grid;
@@ -792,6 +1016,7 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+    margin-bottom: 22px;
   }
 
   .dress-card {
@@ -833,6 +1058,181 @@
     color: var(--gold-primary);
   }
 
+  .costume-oracle {
+    background: linear-gradient(165deg, rgba(12, 46, 35, 0.9), rgba(5, 19, 14, 0.97));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 20px;
+    padding: 22px 14px 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    text-align: center;
+  }
+
+  .costume-oracle-header {
+    margin-bottom: 14px;
+  }
+
+  .costume-oracle-title {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .costume-oracle-sub {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .costume-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .costume-tab-btn {
+    padding: 10px 12px;
+    border-radius: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(4, 18, 14, 0.75);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.28s ease;
+  }
+
+  .costume-tab-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(74, 14, 28, 0.48));
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.22);
+  }
+
+  /* Веер-колода костюмов */
+  .fan-stage {
+    position: relative;
+    height: 236px;
+    width: 100%;
+    margin: 6px auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+  }
+
+  .fan-card {
+    position: absolute;
+    width: 132px;
+    height: 204px;
+    border-radius: 15px;
+    padding: 5px;
+    background: linear-gradient(155deg, #0d3a2c 0%, #051812 65%, #230911 100%);
+    border: 1.5px solid var(--gold-primary);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72);
+    cursor: pointer;
+    transform-origin: 50% 118%;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease,
+                opacity 0.6s ease;
+  }
+
+  .fan-card::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(247, 224, 139, 0.4);
+    border-radius: 11px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Состояние сложенной колоды */
+  .fan-stage:not(.fanned) .fan-card[data-idx="0"] {
+    transform: translateX(-8px) translateY(4px) rotate(-5deg);
+    z-index: 1;
+  }
+  .fan-stage:not(.fanned) .fan-card[data-idx="1"] {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+    z-index: 2;
+  }
+  .fan-stage:not(.fanned) .fan-card[data-idx="2"] {
+    transform: translateX(8px) translateY(-4px) rotate(5deg);
+    z-index: 3;
+  }
+
+  /* Состояние раскрытого веера */
+  .fan-stage.fanned .fan-card[data-idx="0"] {
+    transform: translateX(-88px) translateY(12px) rotate(-18deg) scale(0.94);
+    z-index: 1;
+  }
+  .fan-stage.fanned .fan-card[data-idx="1"] {
+    transform: translateX(0px) translateY(-4px) rotate(0deg) scale(1);
+    z-index: 2;
+  }
+  .fan-stage.fanned .fan-card[data-idx="2"] {
+    transform: translateX(88px) translateY(12px) rotate(18deg) scale(0.94);
+    z-index: 3;
+  }
+
+  .fan-card.active-card {
+    border-color: var(--gold-bright);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.85), 0 0 24px rgba(247, 224, 139, 0.42);
+    z-index: 6 !important;
+  }
+
+  .fan-stage.fanned .fan-card.active-card {
+    transform: translateY(-14px) rotate(0deg) scale(1.06) !important;
+  }
+
+  .fan-card-badge {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(4, 18, 13, 0.88);
+    border: 1px solid rgba(247, 224, 139, 0.55);
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.74rem;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+
+  .costume-detail-box {
+    background: rgba(4, 17, 13, 0.82);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .costume-detail-name {
+    font-family: var(--font-script);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .costume-detail-desc {
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    color: var(--text-light);
+    line-height: 1.48;
+  }
+
   /* =========================================================
      6. МЕСТО ПРОВЕДЕНИЯ
   ========================================================= */
@@ -841,11 +1241,35 @@
     border: 1px solid rgba(212, 175, 55, 0.45);
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
+  }
+
+  .venue-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    padding: 8px 8px 0;
+  }
+
+  .venue-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.4px solid rgba(212, 175, 55, 0.6);
+    background: #061b14;
+  }
+
+  .venue-photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
 
   .venue-info {
-    padding: 24px 18px;
+    padding: 22px 18px 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -884,8 +1308,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 20px;
-    min-height: 48px;
+    padding: 12px 18px;
+    min-height: 46px;
     width: 100%;
     border-radius: 50px;
     border: 1px solid var(--gold-primary);
@@ -893,7 +1317,7 @@
     color: var(--gold-bright);
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
@@ -1029,25 +1453,26 @@
   }
 
   /* =========================================================
-     8. ФИНАЛ (ЕДИНЫЙ ФОН ПРИГЛАШЕНИЯ + ПЛАВНОЕ СВЕДЕНИЕ КАРТ)
+     8. ФИНАЛ + СОЗВЕЗДИЕ
   ========================================================= */
   .finale {
-    min-height: 72svh;
+    min-height: 78svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 56px 16px 84px;
+    padding: 56px 16px 96px;
     position: relative;
   }
 
   .finale-union-stage {
     position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 370px;
     height: 216px;
-    margin: 0 auto 24px;
+    margin: 0 auto 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1109,7 +1534,35 @@
     transform: translate(64px, 0px) rotate(3deg);
   }
 
+  .constellation-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 14px;
+    padding: 8px 6px 4px;
+    text-align: center;
+  }
+
+  .constellation-caption {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-primary);
+    margin-bottom: 6px;
+  }
+
+  #constellation-canvas {
+    width: 100%;
+    height: 138px;
+    display: block;
+    margin: 0 auto;
+  }
+
   .finale-quote {
+    position: relative;
+    z-index: 2;
     font-family: var(--font-script);
     font-size: clamp(2.05rem, 9vw, 2.95rem);
     font-weight: 700;
@@ -1118,6 +1571,8 @@
   }
 
   .finale-sub {
+    position: relative;
+    z-index: 2;
     font-family: var(--font-body);
     font-size: 1.15rem;
     color: var(--text-muted);
@@ -1150,7 +1605,22 @@
   }
 </style>
 </head>
-<body>
+<body class="is-loading">
+
+<!-- ПЛЕЙСХОЛДЕР / ПРЕЛОАДЕР ДО ЗАГРУЗКИ ФОТО -->
+<div class="preloader" id="preloader" aria-live="polite">
+  <div class="preloader-sigil">
+    <div class="preloader-ring"></div>
+    <div class="preloader-ring-inner"></div>
+    <div class="preloader-core">В&amp;А</div>
+  </div>
+  <div class="preloader-title gold-foil">Книга судеб</div>
+  <div class="preloader-status" id="preloaderStatus">Проявляем звёзды и иллюстрации...</div>
+  <div class="preloader-bar-wrap">
+    <div class="preloader-bar-fill" id="preloaderBar"></div>
+  </div>
+  <div class="preloader-percent" id="preloaderPercent">0%</div>
+</div>
 
 <canvas id="magic-canvas"></canvas>
 <div class="vignette"></div>
@@ -1192,14 +1662,14 @@
 
     <!-- 2. НАША ИСТОРИЯ -->
     <section id="story" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан I • Предначертание</span>
         <h2 class="section-title gold-foil">Наша история</h2>
         <div class="ornate-divider"></div>
       </div>
 
       <div class="story-stack">
-        <div class="story-scroll reveal-item">
+        <div class="story-scroll anim-unroll">
           <p>
             Говорят, у каждой души в бескрайней Вселенной есть своя карта-близнец. Долгие годы мы шли навстречу друг другу сквозь туманы городов, случайные повороты и тишину ночей.
           </p>
@@ -1211,8 +1681,8 @@
           </p>
         </div>
 
-        <div class="cards-pair-mobile reveal-item">
-          <div class="tarot-flip-wrapper">
+        <div class="cards-pair-mobile">
+          <div class="tarot-flip-wrapper anim-pair-left">
             <div class="tarot-flip-inner">
               <div class="tarot-face shimmer-card">
                 <span class="card-numeral">IV • Король</span>
@@ -1229,7 +1699,7 @@
             </div>
           </div>
 
-          <div class="tarot-flip-wrapper">
+          <div class="tarot-flip-wrapper anim-pair-right">
             <div class="tarot-flip-inner">
               <div class="tarot-face shimmer-card">
                 <span class="card-numeral">III • Королева</span>
@@ -1251,46 +1721,46 @@
 
     <!-- 3. ДАТА И ОБРАТНЫЙ ОТСЧЁТ -->
     <section id="date" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан II • Час Встречи</span>
         <h2 class="section-title gold-foil">Дата и время</h2>
         <div class="ornate-divider"></div>
       </div>
 
-      <div class="oracle-panel reveal-item">
+      <div class="oracle-panel anim-astral">
         <div class="oracle-date-list">
-          <div class="oracle-stat reveal-item">
+          <div class="oracle-stat">
             <div class="oracle-stat-label">День торжества</div>
             <div class="oracle-stat-value">21 Августа 2027</div>
           </div>
-          <div class="oracle-stat reveal-item">
+          <div class="oracle-stat">
             <div class="oracle-stat-label">Сбор гостей</div>
             <div class="oracle-stat-value">16:00</div>
           </div>
-          <div class="oracle-stat reveal-item">
+          <div class="oracle-stat">
             <div class="oracle-stat-label">Место</div>
             <div class="oracle-stat-value">Усадьба «Изумрудный замок»</div>
           </div>
         </div>
 
-        <p class="reveal-item" style="font-size:1.05rem; color:var(--text-muted); margin-bottom:6px;">
+        <p style="font-size:1.05rem; color:var(--text-muted); margin-bottom:6px;">
           До начала нашего праздника осталось:
         </p>
 
         <div class="countdown-grid" id="countdown">
-          <div class="countdown-card reveal-item">
+          <div class="countdown-card">
             <span class="countdown-num" id="cd-days">000</span>
             <span class="countdown-unit">Дней</span>
           </div>
-          <div class="countdown-card reveal-item">
+          <div class="countdown-card">
             <span class="countdown-num" id="cd-hours">00</span>
             <span class="countdown-unit">Часов</span>
           </div>
-          <div class="countdown-card reveal-item">
+          <div class="countdown-card">
             <span class="countdown-num" id="cd-mins">00</span>
             <span class="countdown-unit">Минут</span>
           </div>
-          <div class="countdown-card reveal-item">
+          <div class="countdown-card">
             <span class="countdown-num" id="cd-secs">00</span>
             <span class="countdown-unit">Секунд</span>
           </div>
@@ -1300,52 +1770,52 @@
 
     <!-- 4. ПРОГРАММА ДНЯ -->
     <section id="program" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан III • Хроника Вечера</span>
         <h2 class="section-title gold-foil">Программа дня</h2>
         <div class="ornate-divider"></div>
       </div>
 
       <div class="timeline">
-        <div class="timeline-item reveal-item">
+        <div class="timeline-item">
           <div class="timeline-node"></div>
-          <div class="timeline-card">
+          <div class="timeline-card anim-chronicle">
             <div class="timeline-time">16:00</div>
             <div class="timeline-title">Сбор гостей</div>
             <div class="timeline-desc">Приветственный фуршет при свечах, живая музыка и прогулка по саду усадьбы.</div>
           </div>
         </div>
 
-        <div class="timeline-item reveal-item">
+        <div class="timeline-item">
           <div class="timeline-node"></div>
-          <div class="timeline-card">
+          <div class="timeline-card anim-chronicle">
             <div class="timeline-time">17:00</div>
             <div class="timeline-title">Церемония</div>
             <div class="timeline-desc">Торжественные клятвы и обмен кольцами под открытым небом.</div>
           </div>
         </div>
 
-        <div class="timeline-item reveal-item">
+        <div class="timeline-item">
           <div class="timeline-node"></div>
-          <div class="timeline-card">
+          <div class="timeline-card anim-chronicle">
             <div class="timeline-time">18:00</div>
             <div class="timeline-title">Праздничный ужин</div>
             <div class="timeline-desc">Вечерний ужин в зале, тёплые тосты и поздравления.</div>
           </div>
         </div>
 
-        <div class="timeline-item reveal-item">
+        <div class="timeline-item">
           <div class="timeline-node"></div>
-          <div class="timeline-card">
+          <div class="timeline-card anim-chronicle">
             <div class="timeline-time">20:30</div>
             <div class="timeline-title">Первый танец</div>
             <div class="timeline-desc">Первый танец молодожёнов в тёплом свете вечерних огней.</div>
           </div>
         </div>
 
-        <div class="timeline-item reveal-item">
+        <div class="timeline-item">
           <div class="timeline-node"></div>
-          <div class="timeline-card">
+          <div class="timeline-card anim-chronicle">
             <div class="timeline-time">21:30</div>
             <div class="timeline-title">Вечеринка и торт</div>
             <div class="timeline-desc">Танцы, коктейльный бар, подача свадебного торта и вечерний салют.</div>
@@ -1356,7 +1826,7 @@
 
     <!-- 5. ДРЕСС-КОД -->
     <section id="dresscode" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан IV • Палитра Вечера</span>
         <h2 class="section-title gold-foil">Дресс-код</h2>
         <div class="ornate-divider"></div>
@@ -1366,26 +1836,26 @@
       </div>
 
       <div class="palette-row">
-        <div class="swatch-item reveal-item" data-color-note="Изумрудный — глубина чувств, гармония и природная свежесть.">
+        <div class="swatch-item anim-gem" data-color-note="Изумрудный — глубина чувств, гармония и природная свежесть.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #1e7c5d, #062b1f);"></div>
           <span class="swatch-name">Изумрудный</span>
         </div>
-        <div class="swatch-item reveal-item" data-color-note="Золотой — тепло, благородство и торжественный свет.">
+        <div class="swatch-item anim-gem" data-color-note="Золотой — тепло, благородство и торжественный свет.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #fff0a8, #b88b1e);"></div>
           <span class="swatch-name">Золотой</span>
         </div>
-        <div class="swatch-item reveal-item" data-color-note="Бордовый — выразительность, глубина и вечерняя элегантность.">
+        <div class="swatch-item anim-gem" data-color-note="Бордовый — выразительность, глубина и вечерняя элегантность.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #8f1d38, #3b0814);"></div>
           <span class="swatch-name">Бордовый</span>
         </div>
-        <div class="swatch-item reveal-item" data-color-note="Чёрный — строгая классика и контраст для золотых акцентов.">
+        <div class="swatch-item anim-gem" data-color-note="Чёрный — строгая классика и контраст для золотых акцентов.">
           <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #2c302e, #050606);"></div>
           <span class="swatch-name">Чёрный</span>
         </div>
       </div>
 
       <div class="dress-stack">
-        <div class="dress-card reveal-item">
+        <div class="dress-card anim-pair-left">
           <h3>Для Дам</h3>
           <ul class="dress-list">
             <li>Вечерние платья в пол или элегантные миди из шёлка, бархата, атласа или шифона.</li>
@@ -1394,7 +1864,7 @@
           </ul>
         </div>
 
-        <div class="dress-card reveal-item">
+        <div class="dress-card anim-pair-right">
           <h3>Для Кавалеров</h3>
           <ul class="dress-list">
             <li>Классические костюмы или смокинги в чёрном, тёмно-изумрудном или бордовом тонах.</li>
@@ -1403,17 +1873,82 @@
           </ul>
         </div>
       </div>
+
+      <!-- ОРАКУЛ ОБРАЗОВ: ВЕЕР КОСТЮМОВ -->
+      <div class="costume-oracle anim-astral">
+        <div class="costume-oracle-header">
+          <div class="costume-oracle-title">Оракул образов</div>
+          <p class="costume-oracle-sub">
+            Раскройте веер карт и выберите наряд — карты плавно расходятся в дугу.
+          </p>
+        </div>
+
+        <div class="costume-tabs" role="tablist">
+          <button type="button" class="costume-tab-btn active" data-gender="ladies">Образы для дам</button>
+          <button type="button" class="costume-tab-btn" data-gender="gentlemen">Образы для кавалеров</button>
+        </div>
+
+        <div class="fan-stage" id="costumeFanStage">
+          <div class="fan-card shimmer-card active-card" data-idx="0">
+            <span class="fan-card-badge" id="fanBadge0">Образ I</span>
+            <div class="photo-card-inner">
+              <img src="images/1.jpg" alt="Вариант костюма I">
+              <div class="photo-caption-bar">
+                <div class="photo-caption-title" id="fanCaption0">Изумрудный шёлк</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fan-card shimmer-card" data-idx="1">
+            <span class="fan-card-badge" id="fanBadge1">Образ II</span>
+            <div class="photo-card-inner">
+              <img src="images/2.jpg" alt="Вариант костюма II">
+              <div class="photo-caption-bar">
+                <div class="photo-caption-title" id="fanCaption1">Бархат бордо</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fan-card shimmer-card" data-idx="2">
+            <span class="fan-card-badge" id="fanBadge2">Образ III</span>
+            <div class="photo-card-inner">
+              <img src="images/3.jpg" alt="Вариант костюма III">
+              <div class="photo-caption-bar">
+                <div class="photo-caption-title" id="fanCaption2">Золотая ночь</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="costume-detail-box">
+          <div class="costume-detail-name" id="costumeDetailName">Изумрудный шёлк</div>
+          <div class="costume-detail-desc" id="costumeDetailDesc">
+            Платье в пол или летящее миди в глубине изумруда с мягким переливом ткани и золотыми серьгами.
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline-gold" id="toggleFanBtn">Раскрыть веер образов</button>
+      </div>
     </section>
 
     <!-- 6. МЕСТО ПРОВЕДЕНИЯ -->
     <section id="venue" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан V • Локация</span>
         <h2 class="section-title gold-foil">Место проведения</h2>
         <div class="ornate-divider"></div>
       </div>
 
-      <div class="venue-box reveal-item">
+      <div class="venue-box anim-astral">
+        <div class="venue-photo-frame shimmer-card">
+          <div class="venue-photo-inner">
+            <img src="images/усадьба.jpg" alt="Усадьба «Изумрудный замок»">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Усадьба «Изумрудный замок»</div>
+            </div>
+          </div>
+        </div>
+
         <div class="venue-info">
           <span class="section-arcana" style="margin-bottom:0;">Адрес торжества</span>
           <h3>Усадьба «Изумрудный замок»</h3>
@@ -1437,7 +1972,7 @@
 
     <!-- 7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP) -->
     <section id="rsvp" class="reveal">
-      <div class="section-header reveal-item">
+      <div class="section-header">
         <span class="section-arcana">Аркан VI • Ответ на приглашение</span>
         <h2 class="section-title gold-foil">Подтверждение</h2>
         <div class="ornate-divider"></div>
@@ -1446,7 +1981,7 @@
         </p>
       </div>
 
-      <div class="rsvp-card reveal-item">
+      <div class="rsvp-card anim-seal">
         <form id="rsvpForm">
           <div class="form-group">
             <label class="form-label" for="guestName">Ваше имя и фамилия</label>
@@ -1498,9 +2033,9 @@
       </div>
     </section>
 
-    <!-- 8. ФИНАЛ -->
+    <!-- 8. ФИНАЛ + СОЗВЕЗДИЕ -->
     <footer class="finale reveal" id="finale">
-      <div class="finale-union-stage reveal-item">
+      <div class="finale-union-stage">
         <div class="finale-aura"></div>
 
         <div class="finale-photo-card finale-card-left shimmer-card">
@@ -1522,8 +2057,13 @@
         </div>
       </div>
 
-      <h2 class="finale-quote gold-foil reveal-item">До встречи в день нашей свадьбы</h2>
-      <p class="finale-sub reveal-item">
+      <div class="constellation-box">
+        <div class="constellation-caption">Созвездие Влюблённых • 21.08.2027</div>
+        <canvas id="constellation-canvas"></canvas>
+      </div>
+
+      <h2 class="finale-quote gold-foil">До встречи в день нашей свадьбы</h2>
+      <p class="finale-sub">
         С любовью ждём вас разделить этот день с нами.<br>
         Василиса и Александр • 21.08.2027
       </p>
@@ -1534,6 +2074,89 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  /* =========================================================
+     ПРЕЛОАДЕР ДО ЗАГРУЗКИ ФОТО И РЕСУРСОВ
+  ========================================================= */
+  (function initPreloader() {
+    const preloader = document.getElementById('preloader');
+    const barEl = document.getElementById('preloaderBar');
+    const percentEl = document.getElementById('preloaderPercent');
+    const statusEl = document.getElementById('preloaderStatus');
+    const imgs = Array.from(document.querySelectorAll('img'));
+
+    let loadedCount = 0;
+    let dismissed = false;
+    let currentPercent = 6;
+    let targetPercent = 12;
+
+    function updateProgressUI(val) {
+      const clamped = Math.min(100, Math.max(0, Math.round(val)));
+      barEl.style.width = clamped + '%';
+      percentEl.textContent = clamped + '%';
+    }
+
+    function hidePreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      targetPercent = 100;
+      updateProgressUI(100);
+      statusEl.textContent = 'Книга открыта';
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        document.body.classList.remove('is-loading');
+      }, 260);
+    }
+
+    if (imgs.length === 0) {
+      targetPercent = 100;
+      setTimeout(hidePreloader, 350);
+    } else {
+      imgs.forEach((img) => {
+        const markDone = () => {
+          loadedCount++;
+          const ratio = loadedCount / imgs.length;
+          targetPercent = Math.max(targetPercent, Math.round(ratio * 92));
+          if (loadedCount >= imgs.length) {
+            targetPercent = 100;
+            setTimeout(hidePreloader, 320);
+          }
+        };
+
+        if (img.complete) {
+          markDone();
+        } else {
+          img.addEventListener('load', markDone, { once: true });
+          img.addEventListener('error', markDone, { once: true });
+        }
+      });
+    }
+
+    const ticker = setInterval(() => {
+      if (dismissed) {
+        clearInterval(ticker);
+        return;
+      }
+      if (currentPercent < targetPercent) {
+        currentPercent += Math.max(1, (targetPercent - currentPercent) * 0.18);
+        updateProgressUI(currentPercent);
+      } else if (currentPercent < 88) {
+        currentPercent += 0.7;
+        updateProgressUI(currentPercent);
+      }
+    }, 45);
+
+    window.addEventListener('load', () => {
+      targetPercent = 100;
+      setTimeout(hidePreloader, 300);
+    });
+
+    // Страховка на случай медленной сети или отсутствия файлов заглушек
+    setTimeout(hidePreloader, 3600);
+  })();
+
+  /* =========================================================
+     ФОНОВЫЕ ЗВЁЗДЫ И ЗОЛОТАЯ ПЫЛЬ
+  ========================================================= */
   const canvas = document.getElementById('magic-canvas');
   const ctx = canvas.getContext('2d');
   let width, height;
@@ -1624,12 +2247,18 @@
   }
   animateCanvas();
 
+  /* =========================================================
+     ПЕРЕВОРОТ КАРТ ИСТОРИИ
+  ========================================================= */
   document.querySelectorAll('.tarot-flip-wrapper').forEach((card) => {
     card.addEventListener('click', () => {
       card.classList.toggle('flipped');
     });
   });
 
+  /* =========================================================
+     ОБРАТНЫЙ ОТСЧЁТ
+  ========================================================= */
   const weddingDate = new Date('2027-08-21T16:00:00').getTime();
 
   function updateCountdown() {
@@ -1647,12 +2276,228 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
+  /* =========================================================
+     ОРАКУЛ ОБРАЗОВ (ВЕЕР КОСТЮМОВ)
+  ========================================================= */
+  const costumeData = {
+    ladies: [
+      {
+        badge: 'Образ I',
+        title: 'Изумрудный шёлк',
+        desc: 'Платье в пол или элегантное миди в глубоком изумруде с мягким шёлковым сиянием и золотыми акцентами.'
+      },
+      {
+        badge: 'Образ II',
+        title: 'Бархат бордо',
+        desc: 'Благородный вечерний силуэт в оттенке спелого бордо с глубокой фактурой и утончённой драпировкой.'
+      },
+      {
+        badge: 'Образ III',
+        title: 'Золотая ночь',
+        desc: 'Воздушный образ с приглушённым золотым или чёрным акцентом, лаконичным клатчем и мерцающими украшениями.'
+      }
+    ],
+    gentlemen: [
+      {
+        badge: 'Образ I',
+        title: 'Классический смокинг',
+        desc: 'Строгий чёрный или тёмно-изумрудный костюм с белоснежной сорочкой, бабочкой и золотыми запонками.'
+      },
+      {
+        badge: 'Образ II',
+        title: 'Бархатный акцент',
+        desc: 'Глубокий бордовый или изумрудный пиджак с фактурой бархата в сочетании с классическими брюками.'
+      },
+      {
+        badge: 'Образ III',
+        title: 'Лунная классика',
+        desc: 'Тёмный костюм с тёмной сорочкой, шёлковым нагрудным платком или галстуком в тон палитре вечера.'
+      }
+    ]
+  };
+
+  let currentGender = 'ladies';
+  let activeCardIndex = 0;
+  let isFanOpen = false;
+
+  const fanStage = document.getElementById('costumeFanStage');
+  const toggleFanBtn = document.getElementById('toggleFanBtn');
+  const costumeDetailName = document.getElementById('costumeDetailName');
+  const costumeDetailDesc = document.getElementById('costumeDetailDesc');
+  const fanCards = Array.from(document.querySelectorAll('.fan-card'));
+
+  function syncCostumeUI() {
+    const list = costumeData[currentGender];
+    list.forEach((item, i) => {
+      document.getElementById('fanBadge' + i).textContent = item.badge;
+      document.getElementById('fanCaption' + i).textContent = item.title;
+      fanCards[i].classList.toggle('active-card', i === activeCardIndex);
+    });
+    const chosen = list[activeCardIndex] || list[0];
+    costumeDetailName.textContent = chosen.title;
+    costumeDetailDesc.textContent = chosen.desc;
+    fanStage.classList.toggle('fanned', isFanOpen);
+    toggleFanBtn.textContent = isFanOpen ? 'Сложить колоду' : 'Раскрыть веер образов';
+  }
+
+  document.querySelectorAll('.costume-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.costume-tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentGender = btn.dataset.gender;
+      activeCardIndex = 0;
+      isFanOpen = true;
+      syncCostumeUI();
+    });
+  });
+
+  fanCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.dataset.idx);
+      if (!isFanOpen) {
+        isFanOpen = true;
+        activeCardIndex = idx;
+      } else if (activeCardIndex === idx) {
+        activeCardIndex = (idx + 1) % fanCards.length;
+      } else {
+        activeCardIndex = idx;
+      }
+      syncCostumeUI();
+    });
+  });
+
+  toggleFanBtn.addEventListener('click', () => {
+    isFanOpen = !isFanOpen;
+    syncCostumeUI();
+  });
+
+  syncCostumeUI();
+
+  /* =========================================================
+     АНИМАЦИЯ ПОСТРОЕНИЯ СОЗВЕЗДИЯ В ФИНАЛЕ
+  ========================================================= */
+  const constCanvas = document.getElementById('constellation-canvas');
+  const cCtx = constCanvas.getContext('2d');
+
+  // Координаты звёзд созвездия (в нормализованных долях 0..1)
+  const rawStars = [
+    { nx: 0.14, ny: 0.68, r: 2.6, main: true },
+    { nx: 0.30, ny: 0.34, r: 2.2, main: false },
+    { nx: 0.50, ny: 0.54, r: 3.4, main: true }, // Центральная яркая звезда союза
+    { nx: 0.70, ny: 0.28, r: 2.3, main: false },
+    { nx: 0.86, ny: 0.64, r: 2.6, main: true },
+    { nx: 0.38, ny: 0.82, r: 2.0, main: false },
+    { nx: 0.62, ny: 0.80, r: 2.0, main: false }
+  ];
+
+  const constellationEdges = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [0, 5],
+    [5, 2],
+    [2, 6],
+    [6, 4],
+    [5, 6]
+  ];
+
+  let constellationProgress = 0;
+  let constellationActive = false;
+  let constPulse = 0;
+
+  function resizeConstellationCanvas() {
+    const rect = constCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    constCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+    constCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+    cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeConstellationCanvas);
+  resizeConstellationCanvas();
+
+  function drawConstellation() {
+    constPulse += 0.03;
+    if (constellationActive && constellationProgress < 1) {
+      constellationProgress = Math.min(1, constellationProgress + 0.014);
+    }
+
+    const rect = constCanvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    cCtx.clearRect(0, 0, w, h);
+
+    const pts = rawStars.map((s) => ({
+      x: s.nx * w,
+      y: s.ny * h,
+      r: s.r,
+      main: s.main
+    }));
+
+    // Пошаговая отрисовка соединительных линий созвездия
+    const totalEdges = constellationEdges.length;
+    const edgeSpan = constellationProgress * totalEdges;
+
+    for (let i = 0; i < totalEdges; i++) {
+      const localProg = Math.max(0, Math.min(1, edgeSpan - i));
+      if (localProg <= 0) continue;
+
+      const [aIdx, bIdx] = constellationEdges[i];
+      const pA = pts[aIdx];
+      const pB = pts[bIdx];
+      const curX = pA.x + (pB.x - pA.x) * localProg;
+      const curY = pA.y + (pB.y - pA.y) * localProg;
+
+      cCtx.save();
+      cCtx.strokeStyle = `rgba(247, 224, 139, ${0.42 + localProg * 0.35})`;
+      cCtx.lineWidth = 1.25;
+      cCtx.shadowColor = 'rgba(247, 224, 139, 0.55)';
+      cCtx.shadowBlur = 8;
+      cCtx.beginPath();
+      cCtx.moveTo(pA.x, pA.y);
+      cCtx.lineTo(curX, curY);
+      cCtx.stroke();
+      cCtx.restore();
+    }
+
+    // Отрисовка звёзд созвездия по мере прохождения линии
+    pts.forEach((pt, idx) => {
+      const starReveal = Math.max(0, Math.min(1, (constellationProgress * (pts.length + 1)) - idx));
+      if (starReveal <= 0) return;
+
+      const twinkle = 0.82 + Math.sin(constPulse + idx * 1.1) * 0.18;
+      const glowRadius = (pt.main ? 14 : 9) * starReveal * twinkle;
+
+      const glow = cCtx.createRadialGradient(pt.x, pt.y, 0.5, pt.x, pt.y, glowRadius);
+      glow.addColorStop(0, `rgba(255, 245, 196, ${0.95 * starReveal})`);
+      glow.addColorStop(0.45, `rgba(212, 175, 55, ${0.45 * starReveal})`);
+      glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+      cCtx.fillStyle = glow;
+      cCtx.beginPath();
+      cCtx.arc(pt.x, pt.y, glowRadius, 0, Math.PI * 2);
+      cCtx.fill();
+
+      cCtx.fillStyle = `rgba(255, 250, 224, ${starReveal})`;
+      cCtx.beginPath();
+      cCtx.arc(pt.x, pt.y, pt.r * starReveal, 0, Math.PI * 2);
+      cCtx.fill();
+    });
+
+    requestAnimationFrame(drawConstellation);
+  }
+  drawConstellation();
+
+  /* =========================================================
+     НАБЛЮДАТЕЛЬ ПОЯВЛЕНИЯ СЕКЦИЙ И ФИНАЛЬНОГО СОЗВЕЗДИЯ
+  ========================================================= */
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           if (entry.target.id === 'finale') {
+            constellationActive = true;
             setTimeout(() => {
               entry.target.classList.add('united');
             }, 300);
@@ -1664,6 +2509,9 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+  /* =========================================================
+     ТОСТ-УВЕДОМЛЕНИЯ И RSVP
+  ========================================================= */
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
