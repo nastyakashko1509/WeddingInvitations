@@ -3,26 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Приглашение на свадьбу — Аркан Судьбы | Василиса и Александр</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+<title>Приглашение на свадьбу — Василиса и Александр</title>
 <style>
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-SemiBoldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond Local';
+    src: url('fonts/CormorantGaramond-BoldItalic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Shelley Volante Local';
+    src: url('fonts/1shelleyvolante.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Shelley Volante Local';
+    src: url('fonts/1shelleyvolantebold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --emerald-deep: #041510;
     --emerald-dark: #072219;
     --emerald-mid: #0d3b2c;
-    --emerald-light: #165943;
     --gold-bright: #f7e08b;
     --gold-primary: #d4af37;
     --gold-antique: #aa8220;
-    --gold-dark: #6e5010;
     --burgundy: #4a0e1c;
-    --burgundy-glow: #7a1830;
-    --obsidian: #070908;
-    --parchment: #f5ebd6;
     --text-light: #f3ead8;
     --text-muted: #c2b89f;
+    --font-body: 'Cormorant Garamond Local', Georgia, serif;
+    --font-script: 'Shelley Volante Local', 'Cormorant Garamond Local', Georgia, serif;
   }
 
   * {
@@ -34,27 +100,26 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--emerald-deep);
+    background-color: #020b08;
     color: var(--text-light);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
+    font-family: var(--font-body);
+    font-size: 16px;
   }
 
   body {
     overflow-x: hidden;
-    background: radial-gradient(circle at 50% 20%, #0b2d22 0%, #041510 55%, #020a08 100%);
-    min-height: 100vh;
+    background: radial-gradient(circle at 50% 15%, #0b2d22 0%, #041510 55%, #020a08 100%);
+    min-height: 100svh;
     position: relative;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
   }
 
   input, textarea, button, select {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
+    font-family: var(--font-body);
   }
 
-  /* Animated Canvas Background */
   #magic-canvas {
     position: fixed;
     top: 0;
@@ -65,7 +130,6 @@
     pointer-events: none;
   }
 
-  /* Subtle Vignette & Mystical Mist Overlay */
   .vignette {
     position: fixed;
     inset: 0;
@@ -74,7 +138,18 @@
     z-index: 1;
   }
 
-  /* Gold Shimmer Typography */
+  /* Мобильный контейнер формата телефона */
+  .mobile-shell {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    min-height: 100svh;
+    background: rgba(4, 21, 16, 0.45);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+    overflow-x: hidden;
+  }
+
   .gold-foil {
     background: linear-gradient(
       120deg,
@@ -88,7 +163,6 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: goldShine 6s linear infinite;
-    text-shadow: 0 2px 18px rgba(212, 175, 55, 0.22);
   }
 
   @keyframes goldShine {
@@ -96,86 +170,65 @@
     100% { background-position: 220% center; }
   }
 
-  .display-font {
-    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    letter-spacing: 0.04em;
+  .script-font {
+    font-family: var(--font-script);
+    letter-spacing: 0.02em;
   }
 
-  /* Layout Container */
-  main {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    overflow-x: hidden;
+  .body-font {
+    font-family: var(--font-body);
   }
 
   section {
-    padding: 68px 16px;
-    max-width: 1120px;
-    margin: 0 auto;
+    padding: 54px 18px;
+    width: 100%;
     position: relative;
   }
 
-  /* Ornate Section Header */
   .section-header {
     text-align: center;
-    margin-bottom: 38px;
-  }
-  .section-arcana {
-    display: inline-block;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.98rem;
-    letter-spacing: 0.18em;
-    color: var(--gold-primary);
-    margin-bottom: 8px;
-    opacity: 0.95;
-  }
-  .section-title {
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(2rem, 6.5vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 14px;
-    padding: 0 4px;
-  }
-  .ornate-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin: 0 auto;
-    max-width: 280px;
-  }
-  .ornate-divider::before,
-  .ornate-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-  }
-  .ornate-divider span {
-    color: var(--gold-bright);
-    font-size: 1.1rem;
-    font-style: normal;
+    margin-bottom: 28px;
   }
 
-  /* Reveal Animations */
+  .section-arcana {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.15rem, 9.5vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .ornate-divider {
+    width: 150px;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  }
+
   .reveal {
     opacity: 0;
-    transform: translateY(28px) scale(0.98);
-    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
   /* =========================================================
-     1. HERO SECTION (MOBILE-FIRST OPTIMIZED)
+     1. ПЕРВЫЙ ЭКРАН (ФОТО ВМЕСТО РИСУНКОВ)
   ========================================================= */
   .hero {
     min-height: 100svh;
@@ -184,226 +237,158 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 36px 16px 48px;
+    padding: 36px 16px 44px;
     position: relative;
-    overflow: hidden;
-  }
-
-  /* Rotating Astrolabe / Zodiac Ring behind Hero Cards */
-  .astrolabe {
-    position: absolute;
-    width: min(560px, 88vw);
-    height: min(560px, 88vw);
-    border-radius: 50%;
-    border: 1px solid rgba(212, 175, 55, 0.18);
-    box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.08), 0 0 50px rgba(212, 175, 55, 0.08);
-    animation: spinSlow 65s linear infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .astrolabe::before {
-    content: '';
-    position: absolute;
-    inset: 22px;
-    border-radius: 50%;
-    border: 1px dashed rgba(212, 175, 55, 0.28);
-    animation: spinReverse 45s linear infinite;
-  }
-  .astrolabe::after {
-    content: '✦   ☽   ✧   ☀   ✦   ☾   ✧   ✵';
-    position: absolute;
-    top: -11px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: rgba(247, 224, 139, 0.55);
-    letter-spacing: 10px;
-    font-size: 0.8rem;
-    font-style: normal;
-    white-space: nowrap;
-  }
-
-  @keyframes spinSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes spinReverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
   }
 
   .hero-header-stack {
     position: relative;
     z-index: 2;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     opacity: 0;
-    animation: fadeDown 1.2s ease forwards 0.2s;
-    max-width: 100%;
-    padding: 0 6px;
+    animation: fadeDown 1.1s ease forwards 0.2s;
   }
 
   .hero-book-title {
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(1.2rem, 4.4vw, 1.55rem);
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-family: var(--font-script);
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+    font-weight: 700;
     color: var(--gold-bright);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .hero-arcana-names {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-body);
     font-style: italic;
-    font-size: clamp(1.12rem, 4vw, 1.45rem);
-    font-weight: 500;
-    line-height: 1.35;
+    font-size: 1.05rem;
+    line-height: 1.4;
     color: var(--gold-primary);
-    letter-spacing: 0.04em;
   }
 
-  /* Hero Tarot Cards Fan */
-  .hero-cards-stage {
+  .hero-photos-stage {
     position: relative;
     z-index: 2;
-    width: min(310px, 86vw);
-    height: 245px;
-    margin: 0 auto 24px;
+    width: 100%;
+    max-width: 340px;
+    height: 255px;
+    margin: 0 auto 22px;
     display: flex;
     align-items: center;
     justify-content: center;
-    perspective: 1200px;
+    perspective: 1100px;
   }
 
-  .hero-tarot-card {
+  .hero-photo-frame {
     position: absolute;
-    width: 154px;
-    height: 232px;
-    border-radius: 14px;
-    background: linear-gradient(155deg, #0b3326 0%, #051912 60%, #1d0910 100%);
+    width: 152px;
+    height: 238px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #0b3326 0%, #051912 65%, #1d0910 100%);
     border: 1.8px solid var(--gold-primary);
     box-shadow:
-      0 18px 42px rgba(0, 0, 0, 0.75),
-      0 0 22px rgba(212, 175, 55, 0.28),
-      inset 0 0 16px rgba(212, 175, 55, 0.25);
-    padding: 8px;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
-    cursor: pointer;
+      0 18px 38px rgba(0, 0, 0, 0.78),
+      0 0 22px rgba(212, 175, 55, 0.25);
+    padding: 7px;
     overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .hero-tarot-card::before {
+  .hero-photo-frame::before {
     content: '';
     position: absolute;
-    inset: 5px;
-    border: 1px solid rgba(247, 224, 139, 0.45);
-    border-radius: 9px;
+    inset: 4px;
+    border: 1px solid rgba(247, 224, 139, 0.42);
+    border-radius: 12px;
     pointer-events: none;
-  }
-
-  /* Shimmer sweep across hero cards */
-  .hero-tarot-card::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -120%;
-    width: 70%;
-    height: 200%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 244, 194, 0.28),
-      transparent
-    );
-    transform: rotate(25deg);
-    animation: cardSweep 5.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes cardSweep {
-    0%, 55% { left: -120%; }
-    100% { left: 160%; }
-  }
-
-  .hero-card-king {
-    opacity: 0;
-    transform: translate(-90px, 30px) rotate(-22deg) scale(0.8);
-    animation: dealKing 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.45s;
-    z-index: 2;
-  }
-
-  .hero-card-queen {
-    opacity: 0;
-    transform: translate(90px, 30px) rotate(22deg) scale(0.8);
-    animation: dealQueen 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.75s;
     z-index: 3;
   }
 
-  @keyframes dealKing {
-    to {
-      opacity: 1;
-      transform: translate(-46px, 4px) rotate(-10deg) scale(1);
-    }
+  .hero-photo-left {
+    opacity: 0;
+    transform: translate(-80px, 24px) rotate(-18deg) scale(0.85);
+    animation: dealLeft 1.3s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.4s;
+    z-index: 2;
   }
-  @keyframes dealQueen {
+
+  .hero-photo-right {
+    opacity: 0;
+    transform: translate(80px, 24px) rotate(18deg) scale(0.85);
+    animation: dealRight 1.3s cubic-bezier(0.2, 0.9, 0.25, 1) forwards 0.65s;
+    z-index: 3;
+  }
+
+  @keyframes dealLeft {
     to {
       opacity: 1;
-      transform: translate(46px, -4px) rotate(10deg) scale(1);
+      transform: translate(-52px, 4px) rotate(-7deg) scale(1);
     }
   }
 
-  .card-inner-art {
+  @keyframes dealRight {
+    to {
+      opacity: 1;
+      transform: translate(52px, -4px) rotate(7deg) scale(1);
+    }
+  }
+
+  .photo-card-inner {
+    position: relative;
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 4px;
-    position: relative;
-    z-index: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #061b14;
   }
 
-  .card-numeral {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.76rem;
-    color: var(--gold-bright);
-    letter-spacing: 0.14em;
+  .photo-card-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
   }
 
-  .card-label-bottom {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.9rem;
+  .photo-caption-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 6px 8px;
+    background: linear-gradient(to top, rgba(3, 14, 10, 0.92), rgba(3, 14, 10, 0));
+    text-align: center;
+    z-index: 2;
+  }
+
+  .photo-caption-title {
+    font-family: var(--font-script);
+    font-size: 1.32rem;
     font-weight: 700;
     color: var(--gold-bright);
-    letter-spacing: 0.08em;
+    line-height: 1.1;
   }
 
   .hero-title {
     position: relative;
     z-index: 2;
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(2.15rem, 8.2vw, 4.1rem);
+    font-family: var(--font-script);
+    font-size: clamp(2.35rem, 10.5vw, 3.35rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.12;
     margin-bottom: 10px;
     opacity: 0;
-    animation: fadeUp 1.2s ease forwards 1.1s;
-    padding: 0 4px;
+    animation: fadeUp 1.1s ease forwards 0.95s;
   }
 
   .hero-names {
     position: relative;
     z-index: 2;
-    font-size: clamp(1.25rem, 4.8vw, 1.95rem);
+    font-family: var(--font-body);
     font-style: italic;
+    font-size: 1.25rem;
     color: var(--text-light);
-    letter-spacing: 0.04em;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
     opacity: 0;
-    animation: fadeUp 1.2s ease forwards 1.35s;
+    animation: fadeUp 1.1s ease forwards 1.2s;
   }
 
   .magic-btn {
@@ -412,14 +397,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     padding: 15px 30px;
     min-height: 50px;
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.08rem;
+    font-family: var(--font-script);
+    font-size: 1.45rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
     color: #051711;
     background: linear-gradient(135deg, #f9e596 0%, #d4af37 50%, #b58922 100%);
     border: 1px solid #fff2bd;
@@ -427,12 +409,11 @@
     cursor: pointer;
     text-decoration: none;
     box-shadow:
-      0 10px 28px rgba(0, 0, 0, 0.5),
-      0 0 22px rgba(212, 175, 55, 0.42);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+      0 10px 26px rgba(0, 0, 0, 0.55),
+      0 0 20px rgba(212, 175, 55, 0.38);
+    transition: transform 0.3s ease;
     opacity: 0;
-    animation: fadeUp 1.2s ease forwards 1.6s;
-    overflow: hidden;
+    animation: fadeUp 1.1s ease forwards 1.4s;
   }
 
   .magic-btn:active {
@@ -440,39 +421,58 @@
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-16px); }
+    from { opacity: 0; transform: translateY(-14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   /* =========================================================
-     2. OUR STORY (INTERACTIVE FLIPPABLE TAROT CARDS)
+     2. НАША ИСТОРИЯ (ВЕРТИКАЛЬНАЯ МОБИЛЬНАЯ КОМПОНОВКА)
   ========================================================= */
-  .story-grid {
-    display: grid;
-    grid-template-columns: 1fr minmax(260px, 340px) 1fr;
-    gap: 28px;
+  .story-stack {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 22px;
   }
 
-  @media (max-width: 920px) {
-    .story-grid {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      gap: 24px;
-    }
+  .story-scroll {
+    background: linear-gradient(180deg, rgba(10, 42, 32, 0.78) 0%, rgba(5, 22, 16, 0.92) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 20px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.08);
+    width: 100%;
   }
 
-  /* 3D Interactive Tarot Card */
+  .story-scroll p {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+  .story-scroll p:last-child {
+    margin-bottom: 0;
+    color: var(--gold-bright);
+    font-style: italic;
+  }
+
+  .cards-pair-mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
   .tarot-flip-wrapper {
-    width: min(265px, 80vw);
-    height: 380px;
-    perspective: 1400px;
+    height: 245px;
+    perspective: 1200px;
     cursor: pointer;
-    position: relative;
   }
 
   .tarot-flip-inner {
@@ -480,7 +480,7 @@
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .tarot-flip-wrapper.flipped .tarot-flip-inner {
@@ -492,428 +492,333 @@
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 18px;
-    padding: 14px;
+    border-radius: 16px;
+    padding: 12px 10px;
     background: linear-gradient(160deg, #0b3427 0%, #041610 65%, #1f080f 100%);
-    border: 1.8px solid var(--gold-primary);
-    box-shadow:
-      0 20px 44px rgba(0, 0, 0, 0.7),
-      0 0 22px rgba(212, 175, 55, 0.22),
-      inset 0 0 20px rgba(212, 175, 55, 0.2);
+    border: 1.5px solid var(--gold-primary);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    overflow: hidden;
+    text-align: center;
   }
 
   .tarot-face::before {
     content: '';
     position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(247, 224, 139, 0.45);
-    border-radius: 12px;
+    inset: 5px;
+    border: 1px solid rgba(247, 224, 139, 0.38);
+    border-radius: 11px;
     pointer-events: none;
   }
 
   .tarot-back {
     transform: rotateY(180deg);
-    background: radial-gradient(circle at center, #2d0b16 0%, #071d16 70%, #040f0c 100%);
-    padding: 24px 18px;
-    text-align: center;
+    background: radial-gradient(circle at center, #2d0b16 0%, #071d16 75%, #040f0c 100%);
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
+    padding: 14px 10px;
+  }
+
+  .card-numeral {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-primary);
+  }
+
+  .card-person-name {
+    font-family: var(--font-script);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.1;
+  }
+
+  .card-quote-short {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: var(--text-light);
   }
 
   .card-hint {
-    font-size: 0.88rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--gold-bright);
-    opacity: 0.82;
-    letter-spacing: 0.04em;
-  }
-
-  .story-scroll {
-    background: linear-gradient(180deg, rgba(10, 42, 32, 0.75) 0%, rgba(5, 22, 16, 0.9) 100%);
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    border-radius: 20px;
-    padding: 28px 22px;
-    text-align: center;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 26px rgba(212, 175, 55, 0.08);
-    backdrop-filter: blur(8px);
-    width: 100%;
-  }
-
-  .story-scroll p {
-    font-size: 1.2rem;
-    line-height: 1.68;
-    color: var(--text-light);
-    margin-bottom: 16px;
-  }
-  .story-scroll p:last-child {
-    margin-bottom: 0;
-    color: var(--gold-bright);
+    opacity: 0.85;
   }
 
   /* =========================================================
-     3. DATE, PLACE & INTERACTIVE COUNTDOWN
+     3. ДАТА И ОБРАТНЫЙ ОТСЧЁТ
   ========================================================= */
   .oracle-panel {
-    background: linear-gradient(145deg, rgba(11, 44, 34, 0.82), rgba(5, 20, 15, 0.94));
+    background: linear-gradient(145deg, rgba(11, 44, 34, 0.84), rgba(5, 20, 15, 0.95));
     border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 22px;
-    padding: 34px 18px;
+    border-radius: 20px;
+    padding: 28px 16px;
     text-align: center;
-    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.65), inset 0 0 34px rgba(212, 175, 55, 0.1);
-    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
   }
 
-  .oracle-date-row {
+  .oracle-date-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 28px;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
   }
 
   .oracle-stat {
-    padding: 10px 20px;
-    border-right: 1px solid rgba(212, 175, 55, 0.25);
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
   }
   .oracle-stat:last-child {
-    border-right: none;
-  }
-  @media (max-width: 720px) {
-    .oracle-stat {
-      border-right: none;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-      width: 100%;
-      padding: 10px 8px;
-    }
-    .oracle-stat:last-child {
-      border-bottom: none;
-    }
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   .oracle-stat-label {
-    font-size: 0.95rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
     letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--gold-primary);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
+
   .oracle-stat-value {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.45rem;
+    font-family: var(--font-script);
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--text-light);
+    line-height: 1.15;
   }
 
   .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    max-width: 540px;
-    margin: 20px auto 0;
-    gap: 10px;
+    margin: 16px auto 0;
+    gap: 8px;
   }
 
   .countdown-card {
-    background: linear-gradient(180deg, rgba(4, 18, 14, 0.95), rgba(14, 48, 37, 0.8));
+    background: linear-gradient(180deg, rgba(4, 18, 14, 0.95), rgba(14, 48, 37, 0.82));
     border: 1px solid var(--gold-primary);
     border-radius: 14px;
-    padding: 16px 6px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(212, 175, 55, 0.16);
-    position: relative;
+    padding: 14px 4px;
   }
-  .countdown-card::after {
-    content: '✦';
-    position: absolute;
-    top: 5px;
-    right: 7px;
-    font-size: 0.6rem;
-    font-style: normal;
-    color: var(--gold-primary);
-    opacity: 0.6;
-  }
+
   .countdown-num {
     display: block;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(1.55rem, 6.2vw, 2.5rem);
+    font-family: var(--font-script);
+    font-size: 1.85rem;
     font-weight: 700;
     color: var(--gold-bright);
-    line-height: 1.1;
+    line-height: 1.05;
   }
+
   .countdown-unit {
     display: block;
-    margin-top: 5px;
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
     color: var(--text-muted);
   }
 
   /* =========================================================
-     4. TIMELINE (PROGRAM OF THE DAY)
+     4. ПРОГРАММА ДНЯ (МОБИЛЬНАЯ ЛИНИЯ)
   ========================================================= */
   .timeline {
     position: relative;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 8px 0;
+    padding: 4px 0;
   }
+
   .timeline::before {
     content: '';
     position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    transform: translateX(-50%);
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 1.5px;
     background: linear-gradient(180deg, transparent, var(--gold-primary) 12%, var(--gold-primary) 88%, transparent);
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
   }
 
   .timeline-item {
-    display: flex;
-    justify-content: flex-end;
-    padding-right: calc(50% + 34px);
     position: relative;
-    margin-bottom: 28px;
+    padding-left: 34px;
+    margin-bottom: 18px;
   }
-  .timeline-item:nth-child(even) {
-    justify-content: flex-start;
-    padding-right: 0;
-    padding-left: calc(50% + 34px);
+  .timeline-item:last-child {
+    margin-bottom: 0;
   }
 
   .timeline-node {
     position: absolute;
-    left: 50%;
-    top: 16px;
-    width: 36px;
-    height: 36px;
-    transform: translateX(-50%);
+    left: 5px;
+    top: 20px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
-    background: var(--emerald-deep);
-    border: 1.8px solid var(--gold-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold-bright);
-    font-size: 0.95rem;
-    font-style: normal;
-    box-shadow: 0 0 16px rgba(247, 224, 139, 0.5);
-    z-index: 2;
+    background: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(247, 224, 139, 0.65);
   }
 
   .timeline-card {
-    background: linear-gradient(155deg, rgba(12, 46, 35, 0.85), rgba(5, 20, 15, 0.94));
-    border: 1px solid rgba(212, 175, 55, 0.38);
+    background: linear-gradient(155deg, rgba(12, 46, 35, 0.86), rgba(5, 20, 15, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.36);
     border-radius: 16px;
-    padding: 18px 20px;
-    width: 100%;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    padding: 16px 18px;
   }
+
   .timeline-time {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.15rem;
+    font-family: var(--font-body);
     font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
     color: var(--gold-bright);
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
+
   .timeline-title {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.35rem;
+    font-family: var(--font-script);
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--text-light);
+    line-height: 1.15;
     margin-bottom: 6px;
   }
+
   .timeline-desc {
-    font-size: 1.1rem;
+    font-family: var(--font-body);
+    font-size: 1.08rem;
     color: var(--text-muted);
     line-height: 1.5;
   }
 
-  @media (max-width: 720px) {
-    .timeline::before {
-      left: 18px;
-    }
-    .timeline-item,
-    .timeline-item:nth-child(even) {
-      padding-left: 48px;
-      padding-right: 0;
-      justify-content: flex-start;
-      margin-bottom: 22px;
-    }
-    .timeline-node {
-      left: 18px;
-      width: 32px;
-      height: 32px;
-      font-size: 0.85rem;
-    }
-  }
-
   /* =========================================================
-     5. DRESS CODE
+     5. ДРЕСС-КОД
   ========================================================= */
   .palette-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    max-width: 520px;
-    margin: 0 auto 36px;
-    gap: 12px;
-  }
-
-  @media (max-width: 440px) {
-    .palette-row {
-      grid-template-columns: repeat(2, 1fr);
-      max-width: 280px;
-      gap: 18px;
-    }
+    gap: 10px;
+    margin-bottom: 26px;
   }
 
   .swatch-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-  .swatch-item:active {
-    transform: scale(0.95);
   }
 
   .swatch-gem {
-    width: 72px;
-    height: 72px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    border: 2px solid var(--gold-primary);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.18);
-    position: relative;
-  }
-  .swatch-gem::after {
-    content: '';
-    position: absolute;
-    inset: 5px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1.8px solid var(--gold-primary);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.16);
   }
 
   .swatch-name {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-body);
     font-style: italic;
-    font-size: 1.02rem;
+    font-size: 0.92rem;
     color: var(--gold-bright);
+    text-align: center;
   }
 
-  .dress-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-  @media (max-width: 760px) {
-    .dress-grid {
-      grid-template-columns: 1fr;
-    }
+  .dress-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
 
   .dress-card {
-    background: linear-gradient(160deg, rgba(11, 43, 33, 0.82), rgba(6, 20, 16, 0.94));
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    border-radius: 20px;
-    padding: 26px 20px;
+    background: linear-gradient(160deg, rgba(11, 43, 33, 0.84), rgba(6, 20, 16, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 18px;
+    padding: 22px 18px;
   }
+
   .dress-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.45rem;
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    font-weight: 700;
     color: var(--gold-bright);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    margin-bottom: 12px;
   }
-  .dress-card h3 span {
-    font-style: normal;
-  }
+
   .dress-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10px;
   }
+
   .dress-list li {
-    font-size: 1.15rem;
-    line-height: 1.52;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.5;
     color: var(--text-light);
-    padding-left: 20px;
+    padding-left: 16px;
     position: relative;
   }
+
   .dress-list li::before {
-    content: '✦';
+    content: '—';
     position: absolute;
     left: 0;
-    font-style: normal;
     color: var(--gold-primary);
   }
 
   /* =========================================================
-     6. VENUE (PLACE)
+     6. МЕСТО ПРОВЕДЕНИЯ
   ========================================================= */
   .venue-box {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    background: linear-gradient(150deg, rgba(10, 41, 31, 0.86), rgba(4, 17, 13, 0.96));
+    background: linear-gradient(150deg, rgba(10, 41, 31, 0.88), rgba(4, 17, 13, 0.96));
     border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 22px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.65);
-  }
-  @media (max-width: 840px) {
-    .venue-box {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .venue-art {
-    min-height: 240px;
-    position: relative;
-    background: radial-gradient(circle at 50% 35%, #195e47 0%, #062118 65%, #03100c 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65);
   }
 
   .venue-info {
-    padding: 28px 22px;
+    padding: 24px 18px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 14px;
+    gap: 12px;
   }
+
   .venue-info h3 {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.65rem;
+    font-family: var(--font-script);
+    font-size: 1.95rem;
+    font-weight: 700;
     color: var(--gold-bright);
+    line-height: 1.15;
   }
+
   .venue-address {
-    font-size: 1.2rem;
+    font-family: var(--font-body);
+    font-size: 1.14rem;
     line-height: 1.55;
     color: var(--text-light);
   }
+
   .venue-note {
-    font-size: 1.08rem;
+    font-family: var(--font-body);
+    font-size: 1.04rem;
+    line-height: 1.5;
     color: var(--text-muted);
   }
 
   .venue-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 10px;
     margin-top: 6px;
   }
@@ -922,120 +827,108 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 13px 22px;
-    min-height: 46px;
+    padding: 13px 20px;
+    min-height: 48px;
+    width: 100%;
     border-radius: 50px;
     border: 1px solid var(--gold-primary);
     background: rgba(212, 175, 55, 0.12);
     color: var(--gold-bright);
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.98rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.05rem;
     letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
   }
+
   .btn-outline-gold:active {
     background: var(--gold-primary);
     color: #051610;
   }
 
-  @media (max-width: 520px) {
-    .venue-actions .btn-outline-gold {
-      width: 100%;
-    }
-  }
-
   /* =========================================================
-     7. RSVP FORM
+     7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP)
   ========================================================= */
   .rsvp-card {
-    max-width: 640px;
-    margin: 0 auto;
-    background: linear-gradient(165deg, rgba(12, 45, 35, 0.86), rgba(5, 19, 14, 0.96));
-    border: 1px solid rgba(212, 175, 55, 0.5);
-    border-radius: 22px;
-    padding: 30px 20px;
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(212, 175, 55, 0.08);
+    background: linear-gradient(165deg, rgba(12, 45, 35, 0.88), rgba(5, 19, 14, 0.96));
+    border: 1px solid rgba(212, 175, 55, 0.48);
+    border-radius: 20px;
+    padding: 26px 18px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7);
   }
 
   .form-group {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
+
   .form-label {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-body);
     font-style: italic;
     font-size: 1.05rem;
-    letter-spacing: 0.04em;
     color: var(--gold-bright);
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
   .form-input,
   .form-textarea {
     width: 100%;
-    padding: 14px 16px;
-    background: rgba(3, 15, 11, 0.88);
+    padding: 13px 15px;
+    background: rgba(3, 15, 11, 0.9);
     border: 1px solid rgba(212, 175, 55, 0.4);
     border-radius: 12px;
     color: var(--text-light);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     outline: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
+
   .form-input:focus,
   .form-textarea:focus {
     border-color: var(--gold-bright);
-    box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
   }
 
   .radio-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  @media (max-width: 520px) {
-    .radio-cards {
-      grid-template-columns: 1fr;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .radio-pill input {
     display: none;
   }
+
   .radio-pill span {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 14px 14px;
+    padding: 13px 14px;
     min-height: 48px;
     border-radius: 12px;
     border: 1px solid rgba(212, 175, 55, 0.35);
-    background: rgba(3, 15, 11, 0.72);
+    background: rgba(3, 15, 11, 0.75);
     color: var(--text-muted);
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
     text-align: center;
   }
+
   .radio-pill input:checked + span {
     border-color: var(--gold-bright);
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(74, 14, 28, 0.45));
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(74, 14, 28, 0.42));
     color: var(--gold-bright);
-    box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
     font-weight: 700;
   }
 
   .guest-counter {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
+
   .counter-btn {
     width: 44px;
     height: 44px;
@@ -1044,174 +937,124 @@
     background: rgba(212, 175, 55, 0.14);
     color: var(--gold-bright);
     font-size: 1.35rem;
-    font-style: normal;
     cursor: pointer;
   }
-  .counter-btn:active {
-    background: var(--gold-primary);
-    color: #051610;
-  }
+
   .counter-val {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.45rem;
+    font-family: var(--font-script);
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--gold-bright);
-    min-width: 30px;
+    min-width: 26px;
     text-align: center;
   }
 
   .rsvp-success {
     display: none;
     text-align: center;
-    padding: 20px 8px;
-    animation: fadeUp 0.8s ease forwards;
+    padding: 16px 6px;
   }
-  .wax-seal {
-    width: 78px;
-    height: 78px;
-    margin: 0 auto 18px;
+
+  .monogram-ring {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #9e1f3d, #4a0e1c 75%);
-    border: 2px solid var(--gold-primary);
+    border: 1.8px solid var(--gold-primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.45rem;
+    font-family: var(--font-script);
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--gold-bright);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 175, 55, 0.4);
   }
 
   /* =========================================================
-     8. FINALE SCREEN
+     8. ФИНАЛ
   ========================================================= */
   .finale {
-    min-height: 78svh;
+    min-height: 72svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 60px 16px 90px;
-    position: relative;
+    padding: 52px 18px 80px;
   }
 
   .finale-union-stage {
     position: relative;
-    width: min(310px, 86vw);
-    height: 245px;
-    margin: 0 auto 28px;
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+    margin: 0 auto 24px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .finale-halo {
+  .finale-photo-card {
     position: absolute;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(247, 224, 139, 0.28) 0%, rgba(212, 175, 55, 0.06) 50%, transparent 72%);
-    animation: pulseHalo 4s ease-in-out infinite;
-  }
-
-  @keyframes pulseHalo {
-    0%, 100% { transform: scale(0.94); opacity: 0.7; }
-    50% { transform: scale(1.1); opacity: 1; }
-  }
-
-  .finale-card {
-    position: absolute;
-    width: 146px;
-    height: 222px;
+    width: 136px;
+    height: 204px;
     border-radius: 14px;
     background: linear-gradient(155deg, #0c3629 0%, #051811 65%, #230911 100%);
-    border: 1.8px solid var(--gold-bright);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 24px rgba(247, 224, 139, 0.35);
-    padding: 7px;
-    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .finale-card::before {
-    content: '';
-    position: absolute;
-    inset: 5px;
-    border: 1px solid rgba(247, 224, 139, 0.45);
-    border-radius: 9px;
+    border: 1.6px solid var(--gold-bright);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+    padding: 6px;
+    overflow: hidden;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .finale-card-left {
-    transform: translateX(-86px) rotate(-16deg);
+    transform: translateX(-76px) rotate(-12deg);
   }
   .finale-card-right {
-    transform: translateX(86px) rotate(16deg);
+    transform: translateX(76px) rotate(12deg);
   }
 
   .finale.united .finale-card-left {
-    transform: translateX(-30px) rotate(-5deg);
+    transform: translateX(-34px) rotate(-4deg);
   }
   .finale.united .finale-card-right {
-    transform: translateX(30px) rotate(5deg);
-  }
-
-  .golden-heart-emblem {
-    position: relative;
-    z-index: 5;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #2a0a13, #061b14);
-    border: 2px solid var(--gold-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 32px rgba(247, 224, 139, 0.85), inset 0 0 14px rgba(212, 175, 55, 0.5);
-    animation: heartBeat 2.4s ease-in-out infinite;
-  }
-
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    18% { transform: scale(1.14); }
-    34% { transform: scale(0.98); }
-    50% { transform: scale(1.09); }
+    transform: translateX(34px) rotate(4deg);
   }
 
   .finale-quote {
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(1.95rem, 7vw, 3.2rem);
+    font-family: var(--font-script);
+    font-size: clamp(2.2rem, 9.8vw, 3.1rem);
     font-weight: 700;
-    margin-bottom: 14px;
-    line-height: 1.22;
+    margin-bottom: 12px;
+    line-height: 1.15;
   }
 
   .finale-sub {
-    font-size: 1.25rem;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
     color: var(--text-muted);
-    max-width: 520px;
     line-height: 1.55;
   }
 
-  /* Toast Notification */
   .toast {
     position: fixed;
-    bottom: 22px;
+    bottom: 20px;
     left: 50%;
-    transform: translateX(-50%) translateY(30px);
+    transform: translateX(-50%) translateY(24px);
     background: rgba(7, 34, 25, 0.96);
     border: 1px solid var(--gold-bright);
     color: var(--gold-bright);
-    padding: 12px 22px;
+    padding: 12px 20px;
     border-radius: 30px;
-    font-size: 1.05rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
     text-align: center;
-    max-width: 90vw;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    max-width: 88vw;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.4s ease;
+    transition: all 0.35s ease;
     z-index: 200;
   }
   .toast.show {
@@ -1225,521 +1068,384 @@
 <canvas id="magic-canvas"></canvas>
 <div class="vignette"></div>
 
-<main>
-  <!-- =========================================================
-       1. ПЕРВЫЙ ЭКРАН
-  ========================================================= -->
-  <header class="hero" id="top">
-    <div class="astrolabe"></div>
-
-    <div class="hero-header-stack">
-      <div class="hero-book-title">✦ Книга судеб ✦</div>
-      <div class="hero-arcana-names">Старший аркан любви — Василиса и Александр</div>
-    </div>
-
-    <div class="hero-cards-stage" id="heroCards">
-      <!-- Карта Короля -->
-      <div class="hero-tarot-card hero-card-king">
-        <div class="card-inner-art">
-          <span class="card-numeral">IV • Rex</span>
-          <svg width="92" height="138" viewBox="0 0 120 180" fill="none">
-            <defs>
-              <linearGradient id="goldGrad1" x1="0" y1="0" x2="120" y2="180" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fff0b3"/>
-                <stop offset="50%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#8c6715"/>
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="46" r="24" stroke="url(#goldGrad1)" stroke-width="1" stroke-dasharray="3 3"/>
-            <path d="M36 42L42 24L52 34L60 18L68 34L78 24L84 42H36Z" stroke="url(#goldGrad1)" stroke-width="1.8" fill="rgba(212,175,55,0.18)"/>
-            <circle cx="60" cy="14" r="2.5" fill="#fff0b3"/>
-            <circle cx="60" cy="60" r="14" stroke="url(#goldGrad1)" stroke-width="1.6"/>
-            <path d="M32 135C32 102 44 84 60 84C76 84 88 102 88 135" stroke="url(#goldGrad1)" stroke-width="1.8" fill="rgba(212,175,55,0.12)"/>
-            <line x1="60" y1="92" x2="60" y2="158" stroke="url(#goldGrad1)" stroke-width="1.8"/>
-            <line x1="48" y1="106" x2="72" y2="106" stroke="url(#goldGrad1)" stroke-width="1.8"/>
-            <path d="M60 163L63 169L69 170L64 174L65 180L60 177L55 180L56 174L51 170L57 169L60 163Z" fill="url(#goldGrad1)"/>
-          </svg>
-          <span class="card-label-bottom">Король</span>
-        </div>
+<div class="mobile-shell">
+  <main>
+    <!-- 1. ПЕРВЫЙ ЭКРАН -->
+    <header class="hero" id="top">
+      <div class="hero-header-stack">
+        <div class="hero-book-title">Книга судеб</div>
+        <div class="hero-arcana-names">Старший аркан любви Василисы и Александра</div>
       </div>
 
-      <!-- Карта Королевы -->
-      <div class="hero-tarot-card hero-card-queen">
-        <div class="card-inner-art">
-          <span class="card-numeral">III • Regina</span>
-          <svg width="92" height="138" viewBox="0 0 120 180" fill="none">
-            <defs>
-              <linearGradient id="goldGrad2" x1="0" y1="0" x2="120" y2="180" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fff0b3"/>
-                <stop offset="50%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#8c6715"/>
-              </linearGradient>
-            </defs>
-            <path d="M65 14C56 14 49 21 49 30C49 39 56 46 65 46C59 43 56 37 56 30C56 23 59 17 65 14Z" fill="url(#goldGrad2)"/>
-            <path d="M38 46L46 31L54 40L60 26L66 40L74 31L82 46H38Z" stroke="url(#goldGrad2)" stroke-width="1.8" fill="rgba(212,175,55,0.18)"/>
-            <circle cx="60" cy="63" r="13.5" stroke="url(#goldGrad2)" stroke-width="1.6"/>
-            <path d="M30 138C33 103 45 85 60 85C75 85 87 103 90 138" stroke="url(#goldGrad2)" stroke-width="1.8" fill="rgba(212,175,55,0.12)"/>
-            <path d="M48 112H72L68 128C66 133 54 133 52 128L48 112Z" stroke="url(#goldGrad2)" stroke-width="1.6" fill="rgba(212,175,55,0.2)"/>
-            <line x1="60" y1="132" x2="60" y2="148" stroke="url(#goldGrad2)" stroke-width="1.6"/>
-            <line x1="50" y1="148" x2="70" y2="148" stroke="url(#goldGrad2)" stroke-width="1.6"/>
-            <circle cx="60" cy="102" r="3" fill="#fff0b3"/>
-          </svg>
-          <span class="card-label-bottom">Королева</span>
-        </div>
-      </div>
-    </div>
-
-    <h1 class="hero-title gold-foil">Приглашение на свадьбу</h1>
-    <div class="hero-names">Василиса &amp; Александр • 21 августа 2027</div>
-
-    <a href="#story" class="magic-btn" id="openInviteBtn">
-      <span>✦ Открыть приглашение ✦</span>
-    </a>
-  </header>
-
-  <!-- =========================================================
-       2. НАША ИСТОРИЯ
-  ========================================================= -->
-  <section id="story" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан I • Предначертание</span>
-      <h2 class="section-title gold-foil">Наша история</h2>
-      <div class="ornate-divider"><span>❖</span></div>
-    </div>
-
-    <div class="story-grid">
-      <!-- Интерактивная карта Короля -->
-      <div class="tarot-flip-wrapper">
-        <div class="tarot-flip-inner">
-          <div class="tarot-face">
-            <span class="card-numeral">IV • Король Изумрудов</span>
-            <svg width="132" height="196" viewBox="0 0 140 210" fill="none">
-              <circle cx="70" cy="68" r="46" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="4 4"/>
-              <path d="M42 54L50 32L61 45L70 24L79 45L90 32L98 54H42Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
-              <circle cx="70" cy="76" r="17" stroke="#f7e08b" stroke-width="1.8"/>
-              <path d="M34 166C36 124 50 104 70 104C90 104 104 124 106 166" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.14)"/>
-              <path d="M70 114L74 124L84 128L74 132L70 142L66 132L56 128L66 124L70 114Z" fill="#f7e08b"/>
-              <line x1="70" y1="146" x2="70" y2="188" stroke="#d4af37" stroke-width="1.6"/>
-            </svg>
-            <div style="text-align:center;">
-              <div class="display-font" style="color:var(--gold-bright); font-size:1.3rem; font-weight:700;">Александр</div>
-              <div class="card-hint">Нажмите, чтобы открыть тайну</div>
+      <div class="hero-photos-stage">
+        <div class="hero-photo-frame hero-photo-left">
+          <div class="photo-card-inner">
+            <img src="imajes/men.jpg" alt="Александр">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Александр</div>
             </div>
           </div>
-          <div class="tarot-face tarot-back">
-            <span class="card-numeral">✦ Откровение Короля ✦</span>
-            <p style="font-size:1.18rem; line-height:1.6; color:var(--text-light);">
-              «Среди тысяч случайных дорог я искал ту единственную звезду, рядом с которой даже тишина звучит как музыка. В день нашей встречи колода судьбы сложилась навсегда».
-            </p>
-            <span class="card-hint">Вернуть карту ↻</span>
-          </div>
         </div>
-      </div>
 
-      <!-- Романтичный свиток -->
-      <div class="story-scroll">
-        <div style="font-size:1.4rem; color:var(--gold-bright); margin-bottom:10px; font-style:normal;">☽ ✦ ☾</div>
-        <p>
-          Говорят, у каждой души в бескрайней Вселенной есть своя карта-близнец. Долгие годы мы шли навстречу друг другу сквозь туманы городов, случайные повороты и шёпот ночных звёзд.
-        </p>
-        <p>
-          И однажды магия случилась: среди миллионов лиц мы узнали друг друга с первого взгляда. Не по воле жребия, а по велению сердца мы выбрали быть рядом — в радости, в тайне и в вечности.
-        </p>
-        <p>
-          Теперь мы открываем новую главу нашей сказки и зовём вас стать её свидетелями.
-        </p>
-      </div>
-
-      <!-- Интерактивная карта Королевы -->
-      <div class="tarot-flip-wrapper">
-        <div class="tarot-flip-inner">
-          <div class="tarot-face">
-            <span class="card-numeral">III • Королева Звёзд</span>
-            <svg width="132" height="196" viewBox="0 0 140 210" fill="none">
-              <circle cx="70" cy="68" r="46" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="4 4"/>
-              <path d="M76 18C65 18 57 26 57 37C57 48 65 56 76 56C69 52 65 45 65 37C65 29 69 22 76 18Z" fill="#f7e08b"/>
-              <path d="M44 58L53 40L62 50L70 34L78 50L87 40L96 58H44Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
-              <circle cx="70" cy="79" r="16.5" stroke="#f7e08b" stroke-width="1.8"/>
-              <path d="M32 168C36 125 50 105 70 105C90 105 104 125 108 168" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.14)"/>
-              <path d="M70 120C70 120 56 111 56 122C56 131 70 140 70 140C70 140 84 131 84 122C84 111 70 120 70 120Z" fill="#f7e08b"/>
-            </svg>
-            <div style="text-align:center;">
-              <div class="display-font" style="color:var(--gold-bright); font-size:1.3rem; font-weight:700;">Василиса</div>
-              <div class="card-hint">Нажмите, чтобы открыть тайну</div>
+        <div class="hero-photo-frame hero-photo-right">
+          <div class="photo-card-inner">
+            <img src="imajes/women.jpg" alt="Василиса">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Василиса</div>
             </div>
           </div>
-          <div class="tarot-face tarot-back">
-            <span class="card-numeral">✦ Откровение Королевы ✦</span>
-            <p style="font-size:1.18rem; line-height:1.6; color:var(--text-light);">
-              «Мне не нужны были предсказания оракулов, чтобы понять: рядом с тобой любой вечер становится волшебством. Я выбираю тебя сегодня, завтра и во всех возможных мирах».
-            </p>
-            <span class="card-hint">Вернуть карту ↻</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title gold-foil">Приглашение на свадьбу</h1>
+      <div class="hero-names">Василиса и Александр • 21 августа 2027</div>
+
+      <a href="#story" class="magic-btn">Открыть приглашение</a>
+    </header>
+
+    <!-- 2. НАША ИСТОРИЯ -->
+    <section id="story" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан I • Предначертание</span>
+        <h2 class="section-title gold-foil">Наша история</h2>
+        <div class="ornate-divider"></div>
+      </div>
+
+      <div class="story-stack">
+        <div class="story-scroll">
+          <p>
+            Говорят, у каждой души в бескрайней Вселенной есть своя карта-близнец. Долгие годы мы шли навстречу друг другу сквозь туманы городов, случайные повороты и тишину ночей.
+          </p>
+          <p>
+            И однажды среди миллионов лиц мы узнали друг друга с первого взгляда. Не по воле жребия, а по велению сердца мы выбрали быть рядом — в радости, в тайне и в вечности.
+          </p>
+          <p>
+            Теперь мы открываем новую главу нашей истории и зовём вас разделить её с нами.
+          </p>
+        </div>
+
+        <div class="cards-pair-mobile">
+          <div class="tarot-flip-wrapper">
+            <div class="tarot-flip-inner">
+              <div class="tarot-face">
+                <span class="card-numeral">IV • Король</span>
+                <div class="card-person-name">Александр</div>
+                <span class="card-hint">Нажмите, чтобы прочесть</span>
+              </div>
+              <div class="tarot-face tarot-back">
+                <span class="card-numeral">Слово Александра</span>
+                <p class="card-quote-short">
+                  «Среди тысяч дорог я искал ту единственную, рядом с которой даже тишина звучит как музыка».
+                </p>
+                <span class="card-hint">Назад</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tarot-flip-wrapper">
+            <div class="tarot-flip-inner">
+              <div class="tarot-face">
+                <span class="card-numeral">III • Королева</span>
+                <div class="card-person-name">Василиса</div>
+                <span class="card-hint">Нажмите, чтобы прочесть</span>
+              </div>
+              <div class="tarot-face tarot-back">
+                <span class="card-numeral">Слово Василисы</span>
+                <p class="card-quote-short">
+                  «Рядом с тобой любой вечер становится особенным. Я выбираю тебя сегодня, завтра и всегда».
+                </p>
+                <span class="card-hint">Назад</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- =========================================================
-       3. ДАТА И МЕСТО + ОБРАТНЫЙ ОТСЧЁТ
-  ========================================================= -->
-  <section id="date" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан II • Час Волшебства</span>
-      <h2 class="section-title gold-foil">Дата и время</h2>
-      <div class="ornate-divider"><span>☀</span></div>
-    </div>
-
-    <div class="oracle-panel">
-      <div class="oracle-date-row">
-        <div class="oracle-stat">
-          <div class="oracle-stat-label">День таинства</div>
-          <div class="oracle-stat-value">21 Августа 2027</div>
-        </div>
-        <div class="oracle-stat">
-          <div class="oracle-stat-label">Сбор гостей</div>
-          <div class="oracle-stat-value">16:00</div>
-        </div>
-        <div class="oracle-stat">
-          <div class="oracle-stat-label">Место</div>
-          <div class="oracle-stat-value">Усадьба «Изумрудный замок»</div>
-        </div>
+    <!-- 3. ДАТА И ОБРАТНЫЙ ОТСЧЁТ -->
+    <section id="date" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан II • Час Встречи</span>
+        <h2 class="section-title gold-foil">Дата и время</h2>
+        <div class="ornate-divider"></div>
       </div>
 
-      <p style="font-size:1.18rem; color:var(--text-muted); margin-bottom:6px;">
-        До момента, когда две карты соединятся в одну судьбу, осталось:
-      </p>
-
-      <div class="countdown-grid" id="countdown">
-        <div class="countdown-card">
-          <span class="countdown-num" id="cd-days">000</span>
-          <span class="countdown-unit">Дней</span>
-        </div>
-        <div class="countdown-card">
-          <span class="countdown-num" id="cd-hours">00</span>
-          <span class="countdown-unit">Часов</span>
-        </div>
-        <div class="countdown-card">
-          <span class="countdown-num" id="cd-mins">00</span>
-          <span class="countdown-unit">Минут</span>
-        </div>
-        <div class="countdown-card">
-          <span class="countdown-num" id="cd-secs">00</span>
-          <span class="countdown-unit">Секунд</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       4. ПРОГРАММА ДНЯ
-  ========================================================= -->
-  <section id="program" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан III • Хроника Вечера</span>
-      <h2 class="section-title gold-foil">Программа дня</h2>
-      <div class="ornate-divider"><span>✧</span></div>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-node">✦</div>
-        <div class="timeline-card">
-          <div class="timeline-time">16:00</div>
-          <div class="timeline-title">Сбор гостей</div>
-          <div class="timeline-desc">Игристое при свечах, предсказания от таролога, живая арфа и знакомство в изумрудном саду усадьбы.</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node">♛</div>
-        <div class="timeline-card">
-          <div class="timeline-time">17:00</div>
-          <div class="timeline-title">Церемония</div>
-          <div class="timeline-desc">Торжественные клятвы под аркой из золотых звёзд и обмен кольцами под открытым небом.</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node">🍷</div>
-        <div class="timeline-card">
-          <div class="timeline-time">18:00</div>
-          <div class="timeline-title">Праздничный ужин</div>
-          <div class="timeline-desc">Королевский пир в хрустальном зале, тёплые тосты и магия вечернего застолья.</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node">☾</div>
-        <div class="timeline-card">
-          <div class="timeline-time">20:30</div>
-          <div class="timeline-title">Первый танец</div>
-          <div class="timeline-desc">Первый танец Короля и Королевы в сиянии золотых искр и лунного света.</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-node">✨</div>
-        <div class="timeline-card">
-          <div class="timeline-time">21:30</div>
-          <div class="timeline-title">Начало вечеринки</div>
-          <div class="timeline-desc">Танцы до полуночи, авторские эликсиры в баре, свадебный торт и ночной фейерверк.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       5. ДРЕСС-КОД
-  ========================================================= -->
-  <section id="dresscode" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан IV • Одеяния Двора</span>
-      <h2 class="section-title gold-foil">Дресс-код</h2>
-      <div class="ornate-divider"><span>❖</span></div>
-      <p style="max-width:600px; margin:14px auto 0; font-size:1.15rem; color:var(--text-muted);">
-        Мы будем счастливы, если ваши наряды поддержат мистическую палитру нашего вечера. Нажмите на оттенок, чтобы узнать его символ.
-      </p>
-    </div>
-
-    <div class="palette-row">
-      <div class="swatch-item" data-color-note="Изумрудный — цвет магии леса, глубины чувств и гармонии.">
-        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #1e7c5d, #062b1f);"></div>
-        <span class="swatch-name">Изумрудный</span>
-      </div>
-      <div class="swatch-item" data-color-note="Золотой — сияние звёзд, благородство и тепло солнечного света.">
-        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #fff0a8, #b88b1e);"></div>
-        <span class="swatch-name">Золотой</span>
-      </div>
-      <div class="swatch-item" data-color-note="Бордовый — бархатная страсть, королевское достоинство и тайна.">
-        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #8f1d38, #3b0814);"></div>
-        <span class="swatch-name">Бордовый</span>
-      </div>
-      <div class="swatch-item" data-color-note="Чёрный — бесконечность ночного неба, на котором ярче всего горят звёзды.">
-        <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #2c302e, #050606);"></div>
-        <span class="swatch-name">Чёрный</span>
-      </div>
-    </div>
-
-    <div class="dress-grid">
-      <div class="dress-card">
-        <h3><span>♛</span> Для Дам</h3>
-        <ul class="dress-list">
-          <li>Вечерние платья в пол или элегантные миди из шёлка, бархата, атласа или шифона.</li>
-          <li>Благородные оттенки изумруда, спелого граната, ночного обсидиана и жидкого золота.</li>
-          <li>Украшения со звёздными и лунными мотивами, золотые серьги, изящные клатчи.</li>
-          <li>Примеры образов: бархатное платье-комбинация цвета бордо, изумрудное платье с открытыми плечами, чёрный костюм с золотой вышивкой.</li>
-        </ul>
-      </div>
-
-      <div class="dress-card">
-        <h3><span>♚</span> Для Кавалеров</h3>
-        <ul class="dress-list">
-          <li>Классические костюмы или смокинги в чёрном, глубоком изумрудном или тёмно-бордовом цвете.</li>
-          <li>Белоснежные или чёрные сорочки, дополненные шёлковым галстуком или бабочкой.</li>
-          <li>Акцентные детали: золотые запонки, бутоньерка, бархатный пиджак или карманный платок.</li>
-          <li>Примеры образов: чёрный смокинг с золотыми запонками, тёмно-изумрудный костюм-тройка, классический костюм с бордовым галстуком.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       6. МЕСТО ПРОВЕДЕНИЯ
-  ========================================================= -->
-  <section id="venue" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан V • Обитель Чудес</span>
-      <h2 class="section-title gold-foil">Место проведения</h2>
-      <div class="ornate-divider"><span>☽</span></div>
-    </div>
-
-    <div class="venue-box">
-      <div class="venue-art">
-        <svg viewBox="0 0 500 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="moonGlow" cx="50%" cy="28%" r="45%">
-              <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95"/>
-              <stop offset="35%" stop-color="#d4af37" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#062118" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="castleWall" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#134e3b"/>
-              <stop offset="100%" stop-color="#041510"/>
-            </linearGradient>
-          </defs>
-          <rect width="500" height="360" fill="#051c14"/>
-          <circle cx="250" cy="105" r="150" fill="url(#moonGlow)"/>
-          <circle cx="250" cy="95" r="38" fill="#f9e79f" opacity="0.92"/>
-          <circle cx="264" cy="87" r="33" fill="#0b3527"/>
-          <g fill="#fff0b3">
-            <circle cx="90" cy="60" r="2"/><circle cx="145" cy="40" r="1.5"/>
-            <circle cx="370" cy="52" r="2.2"/><circle cx="420" cy="88" r="1.5"/>
-            <circle cx="115" cy="125" r="1.5"/><circle cx="395" cy="135" r="2"/>
-          </g>
-          <path d="M120 310V195L145 160L170 195V310H120Z" fill="url(#castleWall)" stroke="#d4af37" stroke-width="1.3"/>
-          <path d="M330 310V195L355 160L380 195V310H330Z" fill="url(#castleWall)" stroke="#d4af37" stroke-width="1.3"/>
-          <path d="M170 310V175L250 120L330 175V310H170Z" fill="url(#castleWall)" stroke="#f7e08b" stroke-width="1.6"/>
-          <line x1="145" y1="160" x2="145" y2="138" stroke="#f7e08b" stroke-width="1.5"/>
-          <line x1="355" y1="160" x2="355" y2="138" stroke="#f7e08b" stroke-width="1.5"/>
-          <line x1="250" y1="120" x2="250" y2="92" stroke="#f7e08b" stroke-width="1.8"/>
-          <path d="M235 310V255C235 242 265 242 265 255V310H235Z" fill="#f7e08b" opacity="0.85"/>
-          <path d="M196 225V200C196 192 212 192 212 200V225H196Z" fill="#f7e08b" opacity="0.75"/>
-          <path d="M288 225V200C288 192 304 192 304 200V225H288Z" fill="#f7e08b" opacity="0.75"/>
-          <path d="M242 185V162C242 154 258 154 258 162V185H242Z" fill="#fff2bd" opacity="0.9"/>
-          <path d="M0 310Q130 285 250 310T500 310V360H0Z" fill="#03110c"/>
-          <path d="M242 310L215 360H285L258 310Z" fill="rgba(212,175,55,0.28)"/>
-        </svg>
-      </div>
-
-      <div class="venue-info">
-        <span class="section-arcana" style="margin-bottom:0;">Локация торжества</span>
-        <h3>Усадьба «Изумрудный замок»</h3>
-        <div class="venue-address">
-          Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»
-        </div>
-        <div class="venue-note">
-          Для гостей от метро «Парк Победы» в 14:45 отправится комфортабельный трансфер. На территории усадьбы предусмотрена охраняемая парковка.
-        </div>
-        <div class="venue-actions">
-          <a href="https://yandex.ru/maps/?text=Рублёво-Успенское%20шоссе%2018%20км" target="_blank" rel="noopener" class="btn-outline-gold">
-            <span>✦ Построить маршрут</span>
-          </a>
-          <button type="button" class="btn-outline-gold" id="copyAddressBtn">
-            <span>Скопировать адрес</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP)
-  ========================================================= -->
-  <section id="rsvp" class="reveal">
-    <div class="section-header">
-      <span class="section-arcana">Аркан VI • Печать Согласия</span>
-      <h2 class="section-title gold-foil">Подтверждение присутствия</h2>
-      <div class="ornate-divider"><span>✦</span></div>
-      <p style="max-width:560px; margin:14px auto 0; font-size:1.15rem; color:var(--text-muted);">
-        Пожалуйста, впишите своё имя в книгу гостей до 1 августа 2027 года, чтобы мы приготовили для вас место за праздничным столом.
-      </p>
-    </div>
-
-    <div class="rsvp-card">
-      <form id="rsvpForm">
-        <div class="form-group">
-          <label class="form-label" for="guestName">Ваше имя и фамилия</label>
-          <input class="form-input" type="text" id="guestName" required placeholder="Например: Елена Прекрасная">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Придёте ли вы на наш праздник?</label>
-          <div class="radio-cards">
-            <label class="radio-pill">
-              <input type="radio" name="attendance" value="yes" checked>
-              <span>✦ С радостью приду</span>
-            </label>
-            <label class="radio-pill">
-              <input type="radio" name="attendance" value="no">
-              <span>☾ К сожалению, не смогу</span>
-            </label>
+      <div class="oracle-panel">
+        <div class="oracle-date-list">
+          <div class="oracle-stat">
+            <div class="oracle-stat-label">День торжества</div>
+            <div class="oracle-stat-value">21 Августа 2027</div>
+          </div>
+          <div class="oracle-stat">
+            <div class="oracle-stat-label">Сбор гостей</div>
+            <div class="oracle-stat-value">16:00</div>
+          </div>
+          <div class="oracle-stat">
+            <div class="oracle-stat-label">Место</div>
+            <div class="oracle-stat-value">Усадьба «Изумрудный замок»</div>
           </div>
         </div>
 
-        <div class="form-group" id="companionsGroup">
-          <label class="form-label">Количество сопровождающих (кроме вас)</label>
-          <div class="guest-counter">
-            <button type="button" class="counter-btn" id="decGuest">−</button>
-            <span class="counter-val" id="guestCount">0</span>
-            <button type="button" class="counter-btn" id="incGuest">+</button>
-            <span style="color:var(--text-muted); font-size:1.1rem;" id="guestCountLabel">Я буду один / одна</span>
+        <p style="font-size:1.05rem; color:var(--text-muted); margin-bottom:6px;">
+          До начала нашего праздника осталось:
+        </p>
+
+        <div class="countdown-grid" id="countdown">
+          <div class="countdown-card">
+            <span class="countdown-num" id="cd-days">000</span>
+            <span class="countdown-unit">Дней</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-unit">Часов</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-unit">Минут</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-unit">Секунд</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ПРОГРАММА ДНЯ -->
+    <section id="program" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан III • Хроника Вечера</span>
+        <h2 class="section-title gold-foil">Программа дня</h2>
+        <div class="ornate-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">16:00</div>
+            <div class="timeline-title">Сбор гостей</div>
+            <div class="timeline-desc">Приветственный фуршет при свечах, живая музыка и прогулка по саду усадьбы.</div>
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="guestWishes">Пожелания или комментарии</label>
-          <textarea class="form-textarea" id="guestWishes" rows="3" placeholder="Предпочтения по напиткам, аллергии или тёплые слова для молодожёнов..."></textarea>
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">17:00</div>
+            <div class="timeline-title">Церемония</div>
+            <div class="timeline-desc">Торжественные клятвы и обмен кольцами под открытым небом.</div>
+          </div>
         </div>
 
-        <div style="text-align:center; margin-top:26px;">
-          <button type="submit" class="magic-btn" style="opacity:1; animation:none; width:100%; max-width:300px;">
-            <span>✦ Скрепить печатью ✦</span>
-          </button>
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">18:00</div>
+            <div class="timeline-title">Праздничный ужин</div>
+            <div class="timeline-desc">Вечерний ужин в зале, тёплые тосты и поздравления.</div>
+          </div>
         </div>
-      </form>
 
-      <div class="rsvp-success" id="rsvpSuccess">
-        <div class="wax-seal">В&amp;А</div>
-        <h3 class="display-font gold-foil" style="font-size:1.7rem; margin-bottom:12px;">Ваша карта принята!</h3>
-        <p id="rsvpSuccessText" style="font-size:1.2rem; line-height:1.6; color:var(--text-light); margin-bottom:20px;"></p>
-        <button type="button" class="btn-outline-gold" id="editRsvpBtn">Изменить ответ</button>
-      </div>
-    </div>
-  </section>
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">20:30</div>
+            <div class="timeline-title">Первый танец</div>
+            <div class="timeline-desc">Первый танец молодожёнов в тёплом свете вечерних огней.</div>
+          </div>
+        </div>
 
-  <!-- =========================================================
-       8. ФИНАЛЬНЫЙ ЭКРАН
-  ========================================================= -->
-  <footer class="finale reveal" id="finale">
-    <div class="finale-union-stage">
-      <div class="finale-halo"></div>
-
-      <!-- Левая карта (Король) -->
-      <div class="finale-card finale-card-left">
-        <div class="card-inner-art">
-          <span class="card-numeral">IV • Rex</span>
-          <svg width="76" height="112" viewBox="0 0 120 180" fill="none">
-            <path d="M36 42L42 24L52 34L60 18L68 34L78 24L84 42H36Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
-            <circle cx="60" cy="62" r="14" stroke="#f7e08b" stroke-width="1.8"/>
-            <path d="M32 138C32 104 44 86 60 86C76 86 88 104 88 138" stroke="#f7e08b" stroke-width="1.8" fill="rgba(212,175,55,0.15)"/>
-          </svg>
-          <span class="card-label-bottom">Александр</span>
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">21:30</div>
+            <div class="timeline-title">Вечеринка и торт</div>
+            <div class="timeline-desc">Танцы, коктейльный бар, подача свадебного торта и вечерний салют.</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Правая карта (Королева) -->
-      <div class="finale-card finale-card-right">
-        <div class="card-inner-art">
-          <span class="card-numeral">III • Regina</span>
-          <svg width="76" height="112" viewBox="0 0 120 180" fill="none">
-            <path d="M38 46L46 31L54 40L60 26L66 40L74 31L82 46H38Z" stroke="#f7e08b" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
-            <circle cx="60" cy="64" r="13.5" stroke="#f7e08b" stroke-width="1.8"/>
-            <path d="M30 138C33 104 45 86 60 86C75 86 87 104 90 138" stroke="#f7e08b" stroke-width="1.8" fill="rgba(212,175,55,0.15)"/>
-          </svg>
-          <span class="card-label-bottom">Василиса</span>
+    <!-- 5. ДРЕСС-КОД -->
+    <section id="dresscode" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан IV • Палитра Вечера</span>
+        <h2 class="section-title gold-foil">Дресс-код</h2>
+        <div class="ornate-divider"></div>
+        <p style="margin:14px auto 0; font-size:1.08rem; line-height:1.5; color:var(--text-muted);">
+          Нажмите на оттенок, чтобы прочесть его значение в палитре вечера.
+        </p>
+      </div>
+
+      <div class="palette-row">
+        <div class="swatch-item" data-color-note="Изумрудный — глубина чувств, гармония и природная свежесть.">
+          <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #1e7c5d, #062b1f);"></div>
+          <span class="swatch-name">Изумрудный</span>
+        </div>
+        <div class="swatch-item" data-color-note="Золотой — тепло, благородство и торжественный свет.">
+          <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #fff0a8, #b88b1e);"></div>
+          <span class="swatch-name">Золотой</span>
+        </div>
+        <div class="swatch-item" data-color-note="Бордовый — выразительность, глубина и вечерняя элегантность.">
+          <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #8f1d38, #3b0814);"></div>
+          <span class="swatch-name">Бордовый</span>
+        </div>
+        <div class="swatch-item" data-color-note="Чёрный — строгая классика и контраст для золотых акцентов.">
+          <div class="swatch-gem" style="background: radial-gradient(circle at 30% 30%, #2c302e, #050606);"></div>
+          <span class="swatch-name">Чёрный</span>
         </div>
       </div>
 
-      <!-- Золотое сердце в центре соединения -->
-      <div class="golden-heart-emblem">
-        <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
-          <defs>
-            <linearGradient id="heartGold" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff5c0"/>
-              <stop offset="50%" stop-color="#d4af37"/>
-              <stop offset="100%" stop-color="#9e7418"/>
-            </linearGradient>
-          </defs>
-          <path d="M16 28.5C16 28.5 3.5 20.2 3.5 11.4C3.5 7.2 6.8 4 10.8 4C13.2 4 15.1 5.2 16 6.8C16.9 5.2 18.8 4 21.2 4C25.2 4 28.5 7.2 28.5 11.4C28.5 20.2 16 28.5 16 28.5Z" fill="url(#heartGold)"/>
-        </svg>
-      </div>
-    </div>
+      <div class="dress-stack">
+        <div class="dress-card">
+          <h3>Для Дам</h3>
+          <ul class="dress-list">
+            <li>Вечерние платья в пол или элегантные миди из шёлка, бархата, атласа или шифона.</li>
+            <li>Оттенки изумруда, бордо, чёрного и приглушённого золота.</li>
+            <li>Лаконичные украшения и изящные клатчи.</li>
+          </ul>
+        </div>
 
-    <h2 class="finale-quote gold-foil">И жили они долго и счастливо</h2>
-    <p class="finale-sub">
-      С любовью и трепетом ждём вас, чтобы разделить этот волшебный вечер.<br>
-      Василиса и Александр • 21.08.2027
-    </p>
-  </footer>
-</main>
+        <div class="dress-card">
+          <h3>Для Кавалеров</h3>
+          <ul class="dress-list">
+            <li>Классические костюмы или смокинги в чёрном, тёмно-изумрудном или бордовом тонах.</li>
+            <li>Белые или тёмные сорочки с галстуком или бабочкой.</li>
+            <li>Аккуратные детали: запонки, нагрудный платок или бархатный пиджак.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. МЕСТО ПРОВЕДЕНИЯ -->
+    <section id="venue" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан V • Локация</span>
+        <h2 class="section-title gold-foil">Место проведения</h2>
+        <div class="ornate-divider"></div>
+      </div>
+
+      <div class="venue-box">
+        <div class="venue-info">
+          <span class="section-arcana" style="margin-bottom:0;">Адрес торжества</span>
+          <h3>Усадьба «Изумрудный замок»</h3>
+          <div class="venue-address">
+            Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»
+          </div>
+          <div class="venue-note">
+            От метро «Парк Победы» в 14:45 отправится трансфер. На территории усадьбы есть парковка для гостей.
+          </div>
+          <div class="venue-actions">
+            <a href="https://yandex.ru/maps/?text=Рублёво-Успенское%20шоссе%2018%20км" target="_blank" rel="noopener" class="btn-outline-gold">
+              Построить маршрут
+            </a>
+            <button type="button" class="btn-outline-gold" id="copyAddressBtn">
+              Скопировать адрес
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (RSVP) -->
+    <section id="rsvp" class="reveal">
+      <div class="section-header">
+        <span class="section-arcana">Аркан VI • Ответ на приглашение</span>
+        <h2 class="section-title gold-foil">Подтверждение</h2>
+        <div class="ornate-divider"></div>
+        <p style="margin:14px auto 0; font-size:1.08rem; line-height:1.5; color:var(--text-muted);">
+          Пожалуйста, отправьте ваш ответ до 1 августа 2027 года.
+        </p>
+      </div>
+
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="guestName">Ваше имя и фамилия</label>
+            <input class="form-input" type="text" id="guestName" required placeholder="Например: Елена Волкова">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Придёте ли вы на праздник?</label>
+            <div class="radio-cards">
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="yes" checked>
+                <span>С радостью приду</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="no">
+                <span>К сожалению, не смогу</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="companionsGroup">
+            <label class="form-label">Сопровождающие гости (кроме вас)</label>
+            <div class="guest-counter">
+              <button type="button" class="counter-btn" id="decGuest">−</button>
+              <span class="counter-val" id="guestCount">0</span>
+              <button type="button" class="counter-btn" id="incGuest">+</button>
+              <span style="color:var(--text-muted); font-size:1.05rem;" id="guestCountLabel">Я буду один / одна</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="guestWishes">Пожелания или комментарии</label>
+            <textarea class="form-textarea" id="guestWishes" rows="3" placeholder="Пожелания, предпочтения по меню или важные детали..."></textarea>
+          </div>
+
+          <div style="text-align:center; margin-top:22px;">
+            <button type="submit" class="magic-btn" style="opacity:1; animation:none; width:100%;">
+              Отправить ответ
+            </button>
+          </div>
+        </form>
+
+        <div class="rsvp-success" id="rsvpSuccess">
+          <div class="monogram-ring">В&amp;А</div>
+          <h3 class="script-font gold-foil" style="font-size:1.95rem; margin-bottom:10px;">Ответ получен</h3>
+          <p id="rsvpSuccessText" style="font-size:1.12rem; line-height:1.58; color:var(--text-light); margin-bottom:18px;"></p>
+          <button type="button" class="btn-outline-gold" id="editRsvpBtn">Изменить ответ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ФИНАЛ -->
+    <footer class="finale reveal" id="finale">
+      <div class="finale-union-stage">
+        <div class="finale-photo-card finale-card-left">
+          <div class="photo-card-inner">
+            <img src="imajes/men.jpg" alt="Александр">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Александр</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finale-photo-card finale-card-right">
+          <div class="photo-card-inner">
+            <img src="imajes/women.jpg" alt="Василиса">
+            <div class="photo-caption-bar">
+              <div class="photo-caption-title">Василиса</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="finale-quote gold-foil">До встречи в день нашей свадьбы</h2>
+      <p class="finale-sub">
+        С любовью ждём вас разделить этот день с нами.<br>
+        Василиса и Александр • 21.08.2027
+      </p>
+    </footer>
+  </main>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-  /* =========================================================
-     1. MOVING MAGICAL CANVAS BACKGROUND (AMBIENT STARS, GOLD DUST, RUNES)
-  ========================================================= */
+  // Спокойный звёздно-золотой фон без стикеров и иконок
   const canvas = document.getElementById('magic-canvas');
   const ctx = canvas.getContext('2d');
   let width, height;
@@ -1753,48 +1459,28 @@
 
   const stars = [];
   const goldDust = [];
-  const floatingRunes = [];
-  const runeSymbols = ['✦', '✧', '☽', '☾', '✵', '❖', '♡'];
 
-  const isMobile = window.innerWidth < 768;
-  const starCount = isMobile ? 75 : 110;
-  const dustCount = isMobile ? 42 : 65;
-  const runeCount = isMobile ? 10 : 14;
-
-  for (let i = 0; i < starCount; i++) {
+  for (let i = 0; i < 65; i++) {
     stars.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.8 + 0.4,
+      r: Math.random() * 1.6 + 0.4,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.015 + Math.random() * 0.025,
-      vx: (Math.random() - 0.5) * 0.08,
-      vy: (Math.random() - 0.5) * 0.08
+      speed: 0.012 + Math.random() * 0.02,
+      vx: (Math.random() - 0.5) * 0.06,
+      vy: (Math.random() - 0.5) * 0.06
     });
   }
 
-  for (let i = 0; i < dustCount; i++) {
+  for (let i = 0; i < 36; i++) {
     goldDust.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.2 + 0.8,
-      vy: -(0.18 + Math.random() * 0.42),
-      vx: (Math.random() - 0.5) * 0.28,
-      alpha: 0.25 + Math.random() * 0.65,
+      r: Math.random() * 2 + 0.7,
+      vy: -(0.16 + Math.random() * 0.35),
+      vx: (Math.random() - 0.5) * 0.22,
+      alpha: 0.2 + Math.random() * 0.55,
       wobble: Math.random() * Math.PI * 2
-    });
-  }
-
-  for (let i = 0; i < runeCount; i++) {
-    floatingRunes.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      symbol: runeSymbols[i % runeSymbols.length],
-      size: 12 + Math.random() * 12,
-      vy: -(0.12 + Math.random() * 0.2),
-      rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.008,
-      alpha: 0.12 + Math.random() * 0.2
     });
   }
 
@@ -1803,50 +1489,19 @@
     tick += 0.01;
     ctx.clearRect(0, 0, width, height);
 
-    // Subtle drifting aurora / emerald nebula waves
-    const grad1 = ctx.createRadialGradient(
-      width * (0.3 + Math.sin(tick * 0.4) * 0.12),
-      height * (0.35 + Math.cos(tick * 0.3) * 0.1),
-      20,
-      width * 0.3,
-      height * 0.35,
-      width * 0.55
+    const grad = ctx.createRadialGradient(
+      width * (0.5 + Math.sin(tick * 0.35) * 0.1),
+      height * (0.3 + Math.cos(tick * 0.25) * 0.08),
+      15,
+      width * 0.5,
+      height * 0.3,
+      width * 0.6
     );
-    grad1.addColorStop(0, 'rgba(22, 92, 68, 0.22)');
-    grad1.addColorStop(1, 'rgba(4, 21, 16, 0)');
-    ctx.fillStyle = grad1;
+    grad.addColorStop(0, 'rgba(22, 92, 68, 0.2)');
+    grad.addColorStop(1, 'rgba(4, 21, 16, 0)');
+    ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    const grad2 = ctx.createRadialGradient(
-      width * (0.75 + Math.cos(tick * 0.35) * 0.1),
-      height * (0.65 + Math.sin(tick * 0.45) * 0.1),
-      20,
-      width * 0.75,
-      height * 0.65,
-      width * 0.45
-    );
-    grad2.addColorStop(0, 'rgba(212, 175, 55, 0.08)');
-    grad2.addColorStop(1, 'rgba(4, 21, 16, 0)');
-    ctx.fillStyle = grad2;
-    ctx.fillRect(0, 0, width, height);
-
-    // Glowing Crescent Moon in upper sky
-    const moonX = width * 0.84 + Math.sin(tick * 0.25) * 10;
-    const moonY = height * 0.12 + Math.cos(tick * 0.2) * 8;
-    ctx.save();
-    ctx.shadowColor = 'rgba(247, 224, 139, 0.45)';
-    ctx.shadowBlur = 22;
-    ctx.fillStyle = 'rgba(249, 232, 162, 0.35)';
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(moonX + 8, moonY - 5, 19, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Twinkling Stars
     for (const s of stars) {
       s.phase += s.speed;
       s.x += s.vx;
@@ -1856,73 +1511,43 @@
       if (s.y < 0) s.y = height;
       if (s.y > height) s.y = 0;
 
-      const alpha = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.75;
+      const alpha = 0.2 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
       ctx.fillStyle = `rgba(255, 244, 200, ${alpha})`;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Rising Gold Dust
     for (const p of goldDust) {
-      p.wobble += 0.025;
+      p.wobble += 0.02;
       p.y += p.vy;
-      p.x += p.vx + Math.sin(p.wobble) * 0.25;
+      p.x += p.vx + Math.sin(p.wobble) * 0.2;
       if (p.y < -10) {
         p.y = height + 10;
         p.x = Math.random() * width;
       }
-      ctx.save();
-      ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
-      ctx.shadowBlur = 8;
       ctx.fillStyle = `rgba(247, 224, 139, ${p.alpha})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
-    }
-
-    // Floating Mystical Symbols
-    for (const r of floatingRunes) {
-      r.y += r.vy;
-      r.rot += r.vRot;
-      if (r.y < -30) {
-        r.y = height + 30;
-        r.x = Math.random() * width;
-      }
-      ctx.save();
-      ctx.translate(r.x, r.y);
-      ctx.rotate(r.rot);
-      ctx.font = `${r.size}px serif`;
-      ctx.fillStyle = `rgba(212, 175, 55, ${r.alpha})`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(r.symbol, 0, 0);
-      ctx.restore();
     }
 
     requestAnimationFrame(animateCanvas);
   }
   animateCanvas();
 
-  /* =========================================================
-     2. INTERACTIVE 3D TAROT CARDS (FLIP ON TAP)
-  ========================================================= */
+  // Переворот карточек истории
   document.querySelectorAll('.tarot-flip-wrapper').forEach((card) => {
     card.addEventListener('click', () => {
       card.classList.toggle('flipped');
     });
   });
 
-  /* =========================================================
-     3. LIVE WEDDING COUNTDOWN (21 AUGUST 2027, 16:00)
-  ========================================================= */
+  // Обратный отсчёт до 21 августа 2027, 16:00
   const weddingDate = new Date('2027-08-21T16:00:00').getTime();
 
   function updateCountdown() {
-    const now = Date.now();
-    const diff = Math.max(0, weddingDate - now);
-
+    const diff = Math.max(0, weddingDate - Date.now());
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((diff / 1000 / 60) % 60);
@@ -1936,54 +1561,45 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  /* =========================================================
-     4. SCROLL REVEAL & FINALE CARD UNION ANIMATION
-  ========================================================= */
+  // Появление блоков при прокрутке
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           if (entry.target.id === 'finale') {
-            setTimeout(() => {
-              entry.target.classList.add('united');
-            }, 350);
+            setTimeout(() => entry.target.classList.add('united'), 300);
           }
         }
       });
     },
-    { threshold: 0.18 }
+    { threshold: 0.15 }
   );
-
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  /* =========================================================
-     5. DRESS CODE SWATCHES & COPY ADDRESS TOAST
-  ========================================================= */
+  // Уведомления
   const toastEl = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
   }
 
   document.querySelectorAll('.swatch-item').forEach((swatch) => {
     swatch.addEventListener('click', () => {
-      showToast('✦ ' + swatch.dataset.colorNote);
+      showToast(swatch.dataset.colorNote);
     });
   });
 
   document.getElementById('copyAddressBtn').addEventListener('click', () => {
     const addr = 'Московская область, Рублёво-Успенское шоссе, 18-й км, владение 7, «Изумрудный замок»';
     navigator.clipboard?.writeText(addr);
-    showToast('✦ Адрес усадьбы скопирован');
+    showToast('Адрес скопирован');
   });
 
-  /* =========================================================
-     6. INTERACTIVE RSVP FORM
-  ========================================================= */
+  // Форма RSVP
   let companions = 0;
   const guestCountEl = document.getElementById('guestCount');
   const guestCountLabel = document.getElementById('guestCountLabel');
@@ -2029,9 +1645,9 @@
 
     if (attending) {
       const total = 1 + companions;
-      rsvpSuccessText.innerHTML = `Благодарим вас, <strong>${name}</strong>! Звёзды уже вписали ваше имя в хроники праздника (число гостей: <strong>${total}</strong>). До встречи 21 августа 2027 года в «Изумрудном замке»!`;
+      rsvpSuccessText.innerHTML = `Благодарим вас, <strong>${name}</strong>! Будем рады видеть вас (гостей: <strong>${total}</strong>) 21 августа 2027 года в «Изумрудном замке».`;
     } else {
-      rsvpSuccessText.innerHTML = `Благодарим за отклик, <strong>${name}</strong>! Нам будет очень не хватать вас в этот вечер, но мы обязательно почувствуем тепло ваших пожеланий.`;
+      rsvpSuccessText.innerHTML = `Благодарим за ответ, <strong>${name}</strong>! Нам будет очень не хватать вас в этот день.`;
     }
   });
 
